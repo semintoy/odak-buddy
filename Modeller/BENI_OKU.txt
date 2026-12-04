@@ -1,0 +1,19 @@
+ODAK BUDDY - MODELLER
+=====================
+Her model kendi klasorunde. Her klasorde:
+  DENE_<ad>.bat         o modelle CANLI DENEME (kamera acilir, hicbir sey kaydedilmez)
+  EGIT.bat              yalnizca o modeli yeniden egitir (veri seti sadece okunur)
+  canli.py              modelin canli programdaki kodu (A'da yok: kurallar state_classifier.py icinde)
+  model_*               egitilmis model
+  sonuclar/             metrikler ve karisiklik matrisi
+  <ad>_Model_Raporu.docx  ne, nasil calisir, egitim, sonuclar, neden, kodlar
+
+  A_Kurallar                 A    elle yazilmis aci kurallari              dogrulama %81,3
+  B_Klasik_Goruntu_Isleme    B    CLAHE/Otsu/HOG/LBP/solvePnP + SVM          %78,6   (B+K %80,1)
+  C_MediaPipe_RF             C    MediaPipe olculeri + Random Forest         %89,1   (C+K %89,1)
+  D_CNN                      D    MobileNetV3 CNN, dogrudan goruntu          %81,8
+  C2sn_Zaman_Penceresi       C2sn 13 olcum + son 2 sn, Random Forest       %93,4   <- CANLI SISTEMDE BU
+
+Canli sistemin modelini degistirmek: config.py icinde KARAR_MODELI = "C2sn" (A, B, BK, C, CK, D).
+Ortak program kok klasorde: main.py (kamera, MediaPipe, YOLO, ekran), model_karar.py (ortak karar kismi).
+Bu klasoru yeniden uretmek: python claude_devam/model_klasorleri.py

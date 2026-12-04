@@ -1,0 +1,28 @@
+CLAUDE'DA BU KONUSMAYA DEVAM ETMEK
+==================================
+
+A) claude.ai'de (tarayici / masaustu uygulamasi) PROJE olarak
+-------------------------------------------------------------
+1. claude.ai'ye gir. Sol menuden "Projects" (Projeler) > "Create project" (Proje olustur).
+2. Proje adi: Odak Buddy
+3. Projenin sag tarafinda "Project knowledge" (Proje bilgisi / kutuphane) bolumunde "+" > "Upload files".
+   Bu klasorden su iki dosyayi yukle:
+      00_DEVAM_NOTU.md
+      01_KAYNAK_KODLAR.md
+   (Istersen Word kilavuzunu da yukleyebilirsin: ..\Odak_Buddy_Kullanim_ve_Kayit_Kilavuzu.docx)
+4. "Project instructions" (Proje talimatlari / "Set custom instructions") alanina
+   02_PROJE_TALIMATI.txt dosyasinin icindekileri kopyalayip yapistir.
+5. Proje icinde yeni bir sohbet ac ve ornegin sunu yaz:
+      "Devam notunu ve kodlari oku. K00 denemesini yaptim, sonuc su: ..."
+
+B) Claude Code'da (bu bilgisayarda)
+-----------------------------------
+Proje klasorunde Claude Code'u ac. CLAUDE.md otomatik okunur ve
+devam notuna yonlendirir. Ekstra bir sey yapman gerekmez.
+
+KOD DEGISTIKTEN SONRA PAKETI GUNCELLEMEK
+----------------------------------------
+Proje klasorunde terminalde:
+   python claude_devam/paketi_guncelle.py
+Sonra claude.ai projesindeki eski 01_KAYNAK_KODLAR.md dosyasini silip yenisini yukle.
+(Claude Code'da calisirken bunu Claude'a yaptirabilirsin.)

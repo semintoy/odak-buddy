@@ -1,0 +1,71 @@
+*ODAK BUDDY – MALZEME LİSTESİ* (Raspberry Pi 5 4GB elimizde)
+Hiçbir parça lehim gerektirmiyor, hepsi takıp çıkarmalı.
+⚠️ Robotistan'da çoğu ürün şu an stokta yok görünüyor; fiyatlar yaklaşık ve KDV dahil. Trendyol'da satıcının *Robotistan* olmasına dikkat.
+
+━━━━━━━━━━━━━━━
+*A) ŞART OLANLAR*
+━━━━━━━━━━━━━━━
+
+*1) KAMERA* (birini seçiyoruz)
+
+▪️ *En kolay, önerim: Logitech C270 USB webcam* (~1.150–1.440 TL)
+USB'ye takıp kullanıyoruz, ayrı kablo gerekmiyor. Laptop kamerasına en çok benzeyen seçenek bu, toplayacağımız veriyle de en uyumlu.
+https://www.trendyol.com/logitech/c270-hd-720p-mikrofonlu-web-kamerasi-siyah-960-001063-p-2378692
+
+▪️ *Resmi ve uygun fiyatlı: Camera Module V2* (~1.117 TL) + Pi 5 kablosu
+https://www.robotistan.com/raspberry-pi-camera-modul-camera-modul-for-raspberry-pi
+
+▪️ *En iyisi ama pahalı: Camera Module 3, standart* (~2.235 TL) + Pi 5 kablosu
+https://www.robotistan.com/raspberrypi-camera-module
+
+❌ "Sensör", "Wide" ya da "NoIR" yazan kameraları ALMAYIN.
+
+*2) PI 5 KAMERA KABLOSU* (sadece V2 veya Module 3 alırsak, webcam'de gerekmez)
+Pi 5'in kamera girişi farklı, kameranın kutusundan çıkan kablo Pi 5'e takılmıyor.
+500 mm (~235 TL, önerilen): https://www.robotistan.com/raspberry-pi-camera-cable-standard-mini-500mm-en
+200 mm (~88 TL): https://www.robotistan.com/raspberry-pi-camera-cable-standard-mini-200mm-en
+
+*3) GÜÇ ADAPTÖRÜ 27W (5V 5A)*
+Telefon şarj aleti olmaz, Pi 5 yeterli güç alamaz.
+Resmi (~457 TL): https://www.robotistan.com/27w-usb-c-power-supply-for-raspberry-pi-5-en
+Shrinton, alternatif (~450 TL): https://www.robotistan.com/shrinton
+Trendyol, satıcı Robotistan (~632 TL): https://www.trendyol.com/robotistan/raspberry-pi-5-icin-27w-usb-c-guc-adaptoru-p-1061806303
+
+*4) MICROSD KART 32 GB*
+Evde kullanılmayan 16 GB veya üstü bir kart varsa o da olur.
+SanDisk Ultra, Trendyol (~830–960 TL): https://www.trendyol.com/sandisk/32gb-sdsqunr-032g-gn3mn-ultra-microsdxc-32gb-100mb-s-class-10-uhs-i-hafiza-karti-p-755515231
+SanDisk, Robotistan (~1.614 TL): https://www.robotistan.com/sandisk-32gb-microsdhc-memory-card-class10-120mb-sn-reading-rate
+
+*5) EKRAN BAĞLANTISI (Pi 5'te micro HDMI girişi var)*
+Micro HDMI – HDMI kablo (~130 TL): https://www.robotistan.com/hdmi-erkek-mikro-hdmi-erkek-altin-uclu-kablo-1
+Monitörün kendi HDMI kablosu varsa sadece adaptör yeter (~45–140 TL): https://www.robotistan.com/odseven-raspberry-pi-4-micro-hdmi-adapter-micro-hdmi-4k-compatible
+
+*6) SOĞUTMA*
+MediaPipe işlemciyi sürekli çalıştırıyor; soğutma olmazsa Pi ısınıp yavaşlıyor.
+Active Cooler, önerilen (~327 TL): https://www.robotistan.com/raspberry-pi-active-cooler-en
+Trendyol, satıcı Robotistan (~372 TL): https://www.trendyol.com/pd/raspberry-pi/5-aktif-sogutucu-p-794571222?boutiqueId=61&merchantId=119338
+Çok ucuz, fansız alternatif (~15 TL, daha az etkili): https://www.robotistan.com/aluminum-heat-sink-kit
+
+━━━━━━━━━━━━━━━
+*B) OLSA İYİ OLUR*
+━━━━━━━━━━━━━━━
+
+▪️ *Pi 5 kutusu* (kısa devre ve toza karşı korur)
+Resmi kutu, fanlı; alırsak Active Cooler'a gerek kalmaz (~793 TL): https://www.robotistan.com/raspberry-pi-5-licensed-box-black
+Robotistan LT-5BE (~308 TL): https://www.trendyol.com/pd/robotistan/lt-5be-raspberry-pi-5-muhafaza-kutusu-p-806025498
+
+▪️ *Klavye ve fare* (programdaki tuşlar için; evde USB klavye varsa o yeter)
+https://www.robotistan.com/logitech-mk270-wireless-keyboard-mouse-kit
+
+▪️ *Çift taraflı köpük bant* (kamerayı laptopun üstüne sabitlemek için, kırtasiyede bulunur)
+
+Gerekmeyenler: SD kart okuyucu (laptopta var), monitör (zaten var).
+
+━━━━━━━━━━━━━━━
+*TOPLAM (yaklaşık)*
+━━━━━━━━━━━━━━━
+💰 En uygun (C270 webcam + Shrinton adaptör + SD + HDMI adaptör + Active Cooler): *~2.900–3.100 TL*
+💰 Resmi kamera V2 ile: *~3.100–3.300 TL*
+💰 Camera Module 3 ile tam set: *~4.300 TL*
+
+👉 Önerim: *en uygun paket.* Kablo takma derdi olmuyor ve webcam laptop kamerasına en çok benzeyen seçenek.

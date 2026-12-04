@@ -1,0 +1,9 @@
+# Programi CALISTIRMAK icin (kayit, panel, kare inceleme, egitilmis B/C modelleri)
+mediapipe          # yuz landmark'lari (projede 1.2.3)
+opencv-python      # goruntu isleme + YOLO ve CNN'i ONNX ile calistirma
+numpy
+pynput             # etiket panelinde tuslari her pencerede dinlemek icin
+scikit-learn       # model B / C (SVM, Random Forest)
+joblib
+# Raspberry Pi'de picamera2 pip ile degil apt ile kurulur:
+#   sudo apt install -y python3-picamera2

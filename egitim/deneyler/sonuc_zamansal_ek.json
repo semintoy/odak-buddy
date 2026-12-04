@@ -1,0 +1,20 @@
+{
+  "pencere 3 sn, RF": {
+    "cv_dogruluk": 0.9393939393939394,
+    "cv_makro_f1": 0.9483524759108687,
+    "test_dogruluk": 0.9942979330007128,
+    "test_makro_f1": 0.9954360605887039
+  },
+  "pencere 5 sn, RF": {
+    "cv_dogruluk": 0.9543646488753887,
+    "cv_makro_f1": 0.9608438027809314,
+    "test_dogruluk": 0.9942979330007128,
+    "test_makro_f1": 0.9954360605887039
+  },
+  "pencereler 1+2+5 sn, RF": {
+    "cv_dogruluk": 0.949519056917625,
+    "cv_makro_f1": 0.9567083384843272,
+    "test_dogruluk": 0.9942979330007128,
+    "test_makro_f1": 0.9954360605887039
+  }
+}

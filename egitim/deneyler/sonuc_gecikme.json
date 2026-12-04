@@ -1,0 +1,30 @@
+{
+  "tek kare": {
+    "gecis_sayisi": 48,
+    "medyan_gecikme_sn": 0.0,
+    "ortalama_gecikme_sn": 0.4297872340425532,
+    "yuzde90_gecikme_sn": 1.9199999999999988,
+    "12sn_icinde_gecemedi": 1
+  },
+  "1 sn": {
+    "gecis_sayisi": 48,
+    "medyan_gecikme_sn": 0.7,
+    "ortalama_gecikme_sn": 0.6291666666666668,
+    "yuzde90_gecikme_sn": 1.280000000000007,
+    "12sn_icinde_gecemedi": 0
+  },
+  "2 sn": {
+    "gecis_sayisi": 48,
+    "medyan_gecikme_sn": 0.7,
+    "ortalama_gecikme_sn": 0.9791666666666666,
+    "yuzde90_gecikme_sn": 1.8,
+    "12sn_icinde_gecemedi": 0
+  },
+  "5 sn": {
+    "gecis_sayisi": 48,
+    "medyan_gecikme_sn": 0.9,
+    "ortalama_gecikme_sn": 2.154166666666667,
+    "yuzde90_gecikme_sn": 4.8,
+    "12sn_icinde_gecemedi": 0
+  }
+}

@@ -1,0 +1,35 @@
+# ODAK BUDDY - GitHub'a GITMEYECEK dosyalar
+# Kural: yuz fotografi, yuz noktasi (landmark) ve kisisel veri GitHub'a ASLA gitmez.
+
+# 1) Kayitlar (katilimci yuz fotograflari + landmark .npy) - kisisel veri
+logs/
+logs_deneme/
+logs_bekleyen/
+logs_silinen/
+logs_yedek_*/
+kod_yedek_*/
+
+# 2) Gercek yuz iceren gorseller ve bu gorselleri iceren Word dosyalari
+claude_devam/rapor_gorseller/
+egitim/sonuclar/B_adim_adim.png
+Odak_Buddy_Proje_Raporu.docx
+Odak_Buddy_Hocaya_Anlatim_Rehberi.docx
+Modeller/B_Klasik_Goruntu_Isleme/B_Model_Raporu.docx
+
+# 3) Ara dosyalar (yeniden uretilebilir; goruntuler_D.npy yuz goruntuleri icerir)
+egitim/veri/*.npy
+egitim/veri/ornekler.csv
+egitim/sonuclar/tahminler_*.npy
+egitim/modeller/model_D.pt
+egitim/deneyler/aday_model_*
+claude_devam/01_KAYNAK_KODLAR.md
+
+# 4) Genel
+__pycache__/
+*.pyc
+~$*
+*.tmp
+calibration_*.csv
+venv/
+.venv/
+models/yolo11n.pt

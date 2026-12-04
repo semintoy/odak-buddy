@@ -1,0 +1,9 @@
+# Modelleri yeniden EGITMEK, rapor/rehber uretmek icin (calistirma paketlerine ek olarak)
+-r requirements.txt
+torch              # CNN (model D) egitimi
+torchvision        # MobileNetV3 + ImageNet agirliklari
+onnx               # modelleri ONNX'e aktarma
+onnxruntime
+matplotlib         # grafikler
+python-docx        # rapor / kilavuz / rehber uretimi
+ultralytics        # (istege bagli) YOLO'yu yeniden ONNX'e aktarmak icin

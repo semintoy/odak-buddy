@@ -1,0 +1,10 @@
+{
+  "mediapipe_ms": 12.934831666643731,
+  "B_oznitelik_ms": 4.195491666905582,
+  "B_tahmin_ms": 6.717850000131875,
+  "C_oznitelik_ms": 0.07734333339612931,
+  "C_tahmin_ms": 13.887563333264552,
+  "D_onnx_opencv_ms": 7.252066666357375,
+  "yolo_onnx_opencv_ms": 43.6639000006835,
+  "not": "Intel i7-7700HQ, tek is parcacigi (cv2.setNumThreads(1)); Raspberry Pi 5'te ~2-4 kat yavas beklenir."
+}

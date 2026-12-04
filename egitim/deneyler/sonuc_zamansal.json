@@ -1,0 +1,60 @@
+{
+  "sonuclar": {
+    "tek kare, RF (temel)": {
+      "cv_dogruluk": 0.8902147971360382,
+      "cv_makro_f1": 0.9070043925514693,
+      "test_dogruluk": 0.9657875980042766,
+      "test_makro_f1": 0.9710049319030157
+    },
+    "tek kare, RF + 1 sn cogunluk oyu": {
+      "cv_dogruluk": 0.8991104361032762,
+      "cv_makro_f1": 0.9148176895258937,
+      "test_dogruluk": 0.9689950106913756,
+      "test_makro_f1": 0.9742730648840354
+    },
+    "pencere 1 sn, RF": {
+      "cv_dogruluk": 0.9231214290880162,
+      "cv_makro_f1": 0.9344901079419593,
+      "test_dogruluk": 0.9832501781895937,
+      "test_makro_f1": 0.9862469141179286
+    },
+    "pencere 1 sn, gradyan artirma": {
+      "cv_dogruluk": 0.9192160266145947,
+      "cv_makro_f1": 0.9314026103756884,
+      "test_dogruluk": 0.9825374198146828,
+      "test_makro_f1": 0.9855313958984881
+    },
+    "pencere 1 sn, RF + 1 sn cogunluk oyu": {
+      "cv_dogruluk": 0.9252187748607796,
+      "cv_makro_f1": 0.9362870118114948,
+      "test_dogruluk": 0.985032074126871,
+      "test_makro_f1": 0.9879364473346504
+    },
+    "pencere 2 sn, RF": {
+      "cv_dogruluk": 0.933535835683807,
+      "cv_makro_f1": 0.9427336596707176,
+      "test_dogruluk": 0.9939415538132573,
+      "test_makro_f1": 0.9951507654536502
+    },
+    "pencere 2 sn, gradyan artirma": {
+      "cv_dogruluk": 0.9362117596007811,
+      "cv_makro_f1": 0.9459655411967883,
+      "test_dogruluk": 0.9907341411261582,
+      "test_makro_f1": 0.9923579177153228
+    },
+    "pencere 2 sn, RF + 1 sn cogunluk oyu": {
+      "cv_dogruluk": 0.934186736096044,
+      "cv_makro_f1": 0.9434968862724004,
+      "test_dogruluk": 0.9932287954383464,
+      "test_makro_f1": 0.9945801473304292
+    },
+    "tek kare, gradyan artirma": {
+      "cv_dogruluk": 0.8827656035293266,
+      "cv_makro_f1": 0.901181545769251,
+      "test_dogruluk": 0.955096222380613,
+      "test_makro_f1": 0.9617322489443857
+    }
+  },
+  "sure_sn": 368.84903860092163,
+  "satir": 16633
+}

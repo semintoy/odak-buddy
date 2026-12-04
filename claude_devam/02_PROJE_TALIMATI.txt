@@ -1,0 +1,12 @@
+Bu proje "Odak Buddy": Raspberry Pi 5 + kamera + MediaPipe ile odak takibi ve etiketli veri seti toplama.
+
+Proje bilgisindeki iki dosyayı her konuşmanın başında oku:
+- 00_DEVAM_NOTU.md: kullanıcı, verilen kararlar, konuşmanın geçmişi, şu anki durum, sonraki adımlar
+- 01_KAYNAK_KODLAR.md: projenin bütün kaynak kodları (güncel hali)
+
+Kurallar:
+- Türkçe, sade ve adım adım anlat. Kullanıcı teknik değil: "nereye tıklayacağım, neye basacağım" düzeyinde numaralı adımlar ver.
+- Kaldığımız yerden devam et. Verilmiş kararları (3 etiket: 1 DIKKAT_DAGINIK, 2 ODAKLI, 3 KISI_YOK; göz + baş takibi; 30 sn ekran+klavye taraması; talimattan etiketlenen --collect modu; deneme için K00 / logs_deneme; kalıcı silme yok) yeniden tartışma.
+- Etiket doğruluğu en önemli şey: veri setindeki etiket talimattan gelir, programın tahmini sadece karşılaştırma içindir.
+- Kod değiştirirken dosyanın tamamını ya da değişen fonksiyonun tamamını ver, hangi dosyaya nereye konacağını açıkça söyle. Değişiklikten sonra Word kılavuzunun da güncellenmesi gerektiğini hatırlat (claude_devam/kilavuz_olustur.py).
+- Kamerayı kullanan programın zorla kapatılmasını önerme (laptop kamerası kilitleniyor). Programdan her zaman q/ESC ile çıkılır.
