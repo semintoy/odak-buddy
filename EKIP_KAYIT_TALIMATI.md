@@ -8,7 +8,8 @@ Bu talimat, veri setine **aynı yöntemle, aynı kurallarla** kayıt eklemeniz i
 
 1. **Python 3.14'ü kurun:** [python.org/downloads](https://www.python.org/downloads/)
    - Kurulumun ilk ekranında **"Add python.exe to PATH"** kutusunu **işaretleyin**.
-2. **Projeyi indirin:** bu GitHub sayfasında yeşil **Code** düğmesi → **Download ZIP**.
+2. **Projeyi indirin:** proje sahibinin gönderdiği **linke** tıklayın → **İndir**. Böylece `odak-buddy.zip` dosyası iner.
+   (GitHub erişiminiz varsa: yeşil **Code** düğmesi → **Download ZIP**. İkisinin içeriği aynı.)
 3. ZIP'e sağ tıklayın → **Tümünü ayıkla** → Masaüstüne çıkarın.
 4. Klasördeki **`0_KURULUM.bat`** dosyasına çift tıklayın.
    - "Modelleri yeniden eğitmek de istiyor musun?" sorusuna **H** deyin.
@@ -125,6 +126,6 @@ Proje sahibi gelen klasörleri kendi `logs` klasörüne kopyalar. Fotoğrafsız 
 
 ## G. Proje güncellenirse
 
-GitHub'dan yeni ZIP'i indirin ve içindekileri **eski klasörün üstüne kopyalayın** ("Dosyaları değiştir" deyin). ZIP'te `logs` klasörü olmadığı için **kayıtlarınız silinmez**.
+Aynı linkten (ya da GitHub.dan) yeni ZIP.i indirin ve içindekileri **eski klasörün üstüne kopyalayın** ("Dosyaları değiştir" deyin). ZIP'te `logs` klasörü olmadığı için **kayıtlarınız silinmez**.
 
 Sorun olursa siyah penceredeki hata mesajının ekran görüntüsünü proje sahibine gönderin.
