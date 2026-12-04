@@ -257,7 +257,7 @@ B([
     "**Etiket yokken hiçbir şey kaydedilmez.**",
     "**Ekran:** solda kamera görüntüsü üzerinde MediaPipe yüz ağı (478 nokta), iris halkaları, baş yönü oku (turuncu), bakış yönü okları (yeşil) ve YOLO kutuları (katılımcı mavi, telefon kırmızı; arka plandaki kişi ve telefonlar gri, bunlar sayılmaz) çizilir; üstte açılar ve telefon güveni yazar. Sağda etiketin yüz ifadesi görünür. Çizimler sadece ekrandadır; kaydedilen fotoğraflar çizimsiz (ham) kalır.",
     "**.9. nasıl çalışır?** Her etiket değişikliği yeni bir **bölüm** başlatır. Örnek: .1. → bölüm 1, .2. → bölüm 2, .3. → bölüm 3. Şimdi .9. yazarsanız **sadece bölüm 3 (.3.)** silinir ve etiket kapanır; .1. ve .2. kayıtları durur. Bir kez daha .9. yazarsanız bölüm 2 (.2.) da silinir; bir daha yazarsanız bölüm 1. Ekranda hangi bölümün silindiği yazar. Yanlışlıkla silerseniz `python veri_yonet.py gorev-geri K001 <bölüm no>` ile fotoğraflarıyla birlikte geri gelir.",
-    "**Her açılışta önce 30 saniyelik tarama** yapılır (deneme, gerçek kayıt ve serbest modun hepsinde).",
+    "**Her açılışta önce 30 saniyelik tarama** yapılır (deneme, gerçek kayıt ve canlı modun hepsinde).",
     "Ekranın üstünde her etiketten ne kadar süre kaydettiğiniz görünür. Etiketleri dengeli toplamaya çalışın.",
     "**Kombinasyondaki rakam = veri setindeki etiket numarası** (kullanıcının kararı): .1. yazınca veri setine 1 ODAKLI, .3. yazınca 3 DIKKAT_DAGINIK_ASAGI olarak geçer. Ayrıca 3 sınıflı model için `ana_etiket` sütunu vardır (2 ve 3 → DIKKAT_DAGINIK).",
     "Tuşlar **her pencerede** dinlenir (pynput kütüphanesi kurulu): Word'de, tarayıcıda çalışırken de .1. .2. .3. .4. yazabilirsiniz; program penceresine tıklamanız gerekmez. Dinleyici sadece son birkaç tuşu bellekte tutar, hiçbir yere kaydetmez.",
@@ -309,8 +309,7 @@ N([
     "Bitirmek için **ESC** → kayıttan eminseniz **GERÇEK VERİ SETİ** (G), emin değilseniz **DENEME** (D), kayıt çöpse **SİL** (S, iki kez).",
     "Siyah pencere \"Yeni bir katilimci kaydedilsin mi?\" diye sorar: sıradaki kişi için **E**, bitirmek için **H** tuşuna basın.",
 ])
-NOTE("Talimatlı mod istenirse (program sırayla \"sola bak\", \"telefona bak\" der, etiketi kendisi yazar): "
-     "`python main.py --collect --kisi K001`. Ayrıntılar bölüm 6'da.")
+NOTE("Herkesin aynı şekilde kayıt yapması için hazırlık listesi ve kişi başı 10 dakikalık senaryo bölüm 6'da.")
 
 H("C. Yanlış yaparsanız: silme ve düzeltme", 2)
 T(["Ne zaman?", "Ne yapmalı?"], [
@@ -347,8 +346,8 @@ N([
     "Bu oturumda yapılan düzenlemeler (sırasıyla)",
     "Program nasıl karar veriyor?",
     "Programı başlatma",
-    "Serbest mod: deneme ve test",
-    "Katılımcılarla veri toplama (--collect)",
+    "Canlı mod: programın kendi kararı",
+    "Etiket paneliyle veri toplama: hazırlık ve senaryo",
     "Verilerin kaydedilmesi",
     "Deneme kayıtları, silme ve düzeltme",
     "Ayarlar (config.py)",
@@ -390,7 +389,7 @@ P("**Sorun:** Laptop kamerası açılışta takılıyor ya da siyah görüntü v
 P("**Çözüm:** Aygıt Yöneticisi'nden **HP HD Camera** kaldırıldı ve bilgisayar yeniden başlatıldı. "
   "Kamera yeniden yüklendi ve durumu \"OK\" görünüyor. Kod tarafında kamera Windows'ta **DirectShow** ile açılıyor "
   "(bu kamera başka yöntemle görüntü vermiyor).")
-NOTE("**Kural:** Programı her zaman pencere seçiliyken **q** (toplama modunda **ESC**) tuşuyla kapatın. "
+NOTE("**Kural:** Programı her zaman pencere seçiliyken **q** ya da **ESC** tuşuyla kapatın. "
      "Pencereyi X ile ya da terminalde Ctrl+C ile kapatmayın; kamera yine kilitlenir.")
 
 H("2.2 İlk test: ekranın sadece sol yarısı \"odaklı\" sayılıyordu", 2)
@@ -413,7 +412,7 @@ B([
     "Bir anlık başka yere bakmalar bölgeyi bozmasın diye en uçtaki %1'lik ölçümler atılır.",
     "Klavyeye bakmak artık **odaklı** sayılır.",
     "Bu 30 saniyenin verisi oturum klasörüne `calibration_<saat>.csv` olarak, hepsi **1 ODAKLI** etiketiyle kaydedilir.",
-    "Serbest modda **k** tuşu taramayı yeniden başlatır.",
+    "Canlı modda **k** tuşu taramayı yeniden başlatır.",
 ])
 
 H("2.4 Göz takibi (asıl ölçü) + baş kontrolü", 2)
@@ -431,24 +430,25 @@ P("Önce veri seti 3 etiketle (1 DIKKAT_DAGINIK, 2 ODAKLI, 3 KISI_YOK) kuruldu. 
   "isteğiyle **numaralar tuşlarla aynı yapıldı**: **1 ODAKLI, 2 DIKKAT_DAGINIK, 3 DIKKAT_DAGINIK_ASAGI, 4 KISI_YOK**. "
   "Fotoğraf klasörleri `1_ODAKLI`, `2_DIKKAT_DAGINIK`, `3_DIKKAT_DAGINIK_ASAGI`, `4_KISI_YOK`. 3 sınıf için `ana_etiket` sütunu eklendi.")
 
-H("2.6 Yönlendirmeli veri toplama modu", 2)
+H("2.6 Yönlendirmeli veri toplama modu (sonra kaldırıldı)", 2)
 P("10–15 kişiyle çalışılacağı ve etiket doğruluğunun çok yüksek olması istendiği için eklendi. "
   "Ayrıca ekrana ve klavyeye bakarken bazı yerlerde yanlışlıkla kızgın yüz çıkıyordu; bu yüzden "
   "etiketlerin programın tahmininden değil, **verilen talimattan** gelmesine karar verildi. "
-  "Program kişiye sırayla ne yapacağını söyler ve etiketi o talimattan yazar. Ayrıntılar bölüm 6'da.")
+  "Program kişiye sırayla ne yapacağını söyler ve etiketi o talimattan yazardı. Sonra daha basit olan etiket paneli "
+  "geldi ve bütün kayıtlar panelle yapıldı; talimatlı mod hiç kullanılmadığı için 5 Aralık'ta koddan kaldırıldı.")
 
 H("2.7 Yanlış \"kızgın\" yüzü azaltma", 2)
 B([
     "Göz açısına yumuşatma eklendi (`EYE_SMOOTH = 0.5`).",
     "Odaklı bölgenin kenar payı 5°'den **7°**'ye çıkarıldı.",
-    "Toplama modunda bu konu etiketleri hiç etkilemez, çünkü etiket talimattan gelir. Toplanan veriyle bir model eğitildiğinde ekrandaki yüz de daha doğru olacaktır.",
+    "Veri setinde etiket elle girildiği için bu konu etiketleri etkilemez. Sonra eğitilen model (C2sn) ekrandaki yüzü kurallardan daha doğru belirliyor.",
 ])
 
 H("2.8 Etiket paneli (son hali, varsayılan)", 2)
 P("Kullanıcının isteğiyle en basit yöntem eklendi: 30 sn taramadan sonra kişi durumunu kendisi "
   "**.1. .2. .3. .4.** kombinasyonlarıyla etiketler (yanlışlıkla basılmasın diye nokta–rakam–nokta). "
-  "Deneme ve gerçek kayıt aynı panelde yapılır; .bat dosyaları artık bu paneli açar. Talimatlı mod (--collect) "
-  "seçenek olarak duruyor. Kullanıcının onayıyla pynput kuruldu; tuşlar her pencerede dinleniyor. "
+  "Deneme ve gerçek kayıt aynı panelde yapılır; .bat dosyaları artık bu paneli açar. Talimatlı mod "
+  "sonradan kaldırıldı. Kullanıcının onayıyla pynput kuruldu; tuşlar her pencerede dinleniyor. "
   ".9. geriye doğru bölüm bölüm siler; silinen fotoğraflar çöp klasörüne gider ve geri alınabilir. "
   "Program her açılışta 30 sn taramayla başlar.")
 
@@ -498,13 +498,11 @@ N([
 ])
 H("4.2 Komutlar", 2)
 T(["Ne için", "Komut"], [
-    ["Deneme / test (serbest mod, pencerede)", "`python main.py --windowed`"],
-    ["Etiket paneliyle kayıt (.bat dosyalarının yaptığı)", "`python main.py --panel --kisi K001 --windowed`"],
-    ["Talimatlı veri toplama", "`python main.py --collect --kisi K001`"],
-    ["**Deneme** toplaması (asıl veriye karışmaz)", "`python main.py --collect --kisi K00`"],
-    ["Serbest modda deneme kaydı", "`python main.py --windowed --deneme`"],
-    ["Toplama, tam ekran yerine pencerede", "`python main.py --collect --kisi K001 --windowed`"],
-    ["Kayıt yapmadan sadece deneme", "`python main.py --windowed --no-record`"],
+    ["Canlı mod: programın kendi kararı, kayıt yok (6_CANLI_DENE.bat)", "`python main.py --windowed`"],
+    ["Canlı modda başka bir modeli denemek (Modeller/*/DENE_*.bat)", "`python main.py --windowed --karar C`"],
+    ["Etiket paneliyle gerçek kayıt (2_KAYIT_BASLAT.bat)", "`python main.py --panel --kisi K001 --windowed`"],
+    ["Etiket paneliyle deneme kaydı (1_DENEME_BASLAT.bat)", "`python main.py --panel --kisi K00 --windowed`"],
+    ["Başka bir kamerayla (ör. USB webcam)", "sonuna `--source 1` ekleyin ya da `config.KAMERA = 1`"],
 ], [7.0, 9.6])
 P("**Tam ekran:** `--windowed` yazılmazsa program tam ekran açılır. Tam ekran, ekranın tamamını kullandığı "
   "için veri toplamada daha uygundur.")
@@ -515,26 +513,26 @@ CODE([
     "sudo apt install -y python3-picamera2 python3-venv",
     "python3 -m venv --system-site-packages venv",
     "source venv/bin/activate",
-    "pip install mediapipe opencv-python ultralytics pynput",
+    "pip install -r requirements.txt",
     "python main.py",
 ])
-P("Pi'de program kamera modülünü (Picamera2) kendiliğinden kullanır ve kayıtlara cihaz olarak `pi` yazar.")
+P("Pi'de kayıt yapılmaz: Pi yalnızca canlı modda çalışıp yüz ifadesi gösterir. Pi kamera modülü takılıysa program "
+  "onu kendiliğinden kullanır, yoksa USB webcam'i açar.")
 
 # ---------------------------------------------------------------- 5
-H("5. Serbest mod: deneme ve test")
-P("`python main.py --windowed` ile açılır. Önce 30 saniyelik tarama yapılır, sonra ekranda yüz ifadesi görünür "
-  "ve kayıt kendiliğinden başlar.")
+H("5. Canlı mod: programın kendi kararı")
+P("`6_CANLI_DENE.bat` ya da `python main.py --windowed` ile açılır. Önce 30 saniyelik tarama yapılır, sonra ekrandaki "
+  "yüzü **eğitilmiş model** (C2sn) belirler. Alt yazıda karar veren model ve güveni yazar. **Hiçbir şey kaydedilmez.** "
+  "Raspberry Pi'de de program bu modda çalışacak.")
 H("5.1 Tuşlar", 2)
-T(["Tuş", "İşlev", "Gerekli mi?"], [
-    ["**q** / ESC", "Çıkış (her zaman böyle kapatın)", "Evet"],
-    ["**d**", "Değerleri ve kararın nedenini (göz / baş) gösterir; tekrar basınca kapanır", "İsteğe bağlı, testte faydalı"],
-    ["**k**", "30 saniyelik taramayı baştan yapar", "Tarama kötü geçtiyse"],
-    ["**p**", "Kamera önizlemesini gizler / gösterir", "Hayır"],
-    ["**1 / 2 / 3 / 4**", "Elle gerçek etiket: 1 ODAKLI, 2 DIKKAT_DAGINIK, 3 DIKKAT_DAGINIK_ASAGI, 4 KISI_YOK (serbest modda tek tuş)", "İsteğe bağlı"],
-    ["**0**", "Elle etiketi kaldırır; karar yeniden programa geçer", "İsteğe bağlı"],
-], [2.6, 9.6, 4.4])
-P("Elle etiket, sen değiştirene kadar ekranın altında yazılı kalır. Fotoğraflar o etiketin klasörüne gider ve "
-  "CSV'de `elle_etiket` sütununa yazılır.")
+T(["Tuş", "İşlev"], [
+    ["**q** / ESC", "Çıkış (her zaman böyle kapatın)"],
+    ["**k**", "30 saniyelik taramayı baştan yapar (tarama kötü geçtiyse)"],
+    ["**b**", "Kamera görüntüsünü büyütür / küçültür"],
+    ["**l**", "Yüz ağı (landmark) çizimini açar / kapatır"],
+    ["**p**", "Kamera görüntüsünü gizler / gösterir"],
+    ["**d**", "Ölçümleri (bakış ve baş açıları, odaklı bölgenin sınırları, fps) gösterir"],
+], [3.0, 13.6])
 H("5.2 Test listesi", 2)
 T(["Ne yap", "Beklenen yüz"], [
     ["Ekranın her yerine bak (sol, sağ, köşeler)", "Gülen"],
@@ -549,74 +547,38 @@ T(["Ne yap", "Beklenen yüz"], [
 ], [12.0, 4.6])
 
 # ---------------------------------------------------------------- 6
-H("6. Katılımcılarla veri toplama (--collect)")
-P("Bu modda program kişiye sırayla ne yapacağını söyler ve **etiketi talimattan yazar**. Kimsenin tuşa "
-  "basması gerekmez, yanlış tuşa basma veya unutma olmaz ve **her katılımcı aynı adımlardan geçer**. "
-  "Etiketler bu yüzden kesin doğrudur. Programın kendi tahmini de kayda yazılır ama sadece karşılaştırma içindir; etikete karışmaz.")
-
+H("6. Etiket paneliyle veri toplama: hazırlık ve senaryo")
+P("Adım adım kayıt \"Hızlı başlangıç → B\" bölümünde. Burada herkesin **aynı şekilde** kayıt yapması için hazırlık "
+  "listesi ve kişi başı senaryo var (ekip için aynısı GitHub'daki `EKIP_KAYIT_TALIMATI.md` dosyasında).")
 H("6.1 Hazırlık kontrol listesi", 2)
 B([
-    "Katılımcıya bir kod verin: **K001, K002, K003 …** Hangi kodun kime ait olduğunu ayrı bir kâğıtta/dosyada tutun (bkz. bölüm 11, kişisel veri).",
-    "Katılımcının yüzü kameraya dönük ve iyi aydınlatılmış olsun; arkada güçlü ışık (pencere) olmasın.",
-    "Telefonunu yanında bulundursun (\"telefona bak\" görevi için).",
-    "Bilgisayarın sesi açık olsun: görev değişince **bip** sesi çalar.",
-    "Kişi kalkıp gidebilecek şekilde yeri boş olsun (\"kişi yok\" görevi için).",
-    "İlk kez yapıyorsanız önce kendinizle deneme yapın: `--kisi K00`. K00 kayıtları otomatik olarak ayrı `logs_deneme` klasörüne gider (bölüm 8).",
+    "Katılımcıya bir kod verin (K001, K002 …; ekipte herkesin kendi kod aralığı var). Kod–isim eşleşmesini ayrı bir kâğıtta tutun (bölüm 11, kişisel veri). Onamını alın.",
+    "Kamera ekranın üstünde ortada; kişi ekrandan 50–70 cm uzakta, normal oturuşla.",
+    "Yüz aydınlık olsun; arkada güçlü ışık (pencere) olmasın.",
+    "Telefonu yanında olsun. Kağıt / kitap kullanılmasın (kağıda bakmak telefona bakmaya çok benzer).",
+    "Kayıt sırasında laptop ve kamera oynatılmasın.",
 ])
-
-H("6.2 Adım adım", 2)
-N([
-    "Terminali açın ve `python main.py --collect --kisi K001` yazın (kodu her kişi için değiştirin).",
-    "**30 saniyelik tarama:** Katılımcı ekranı ve klavyeyi gözleriyle baştan başa tarar. Bu sırada ekran ve klavye dışına, telefona bakmaz.",
-    "**Başlangıç ekranı:** Katılımcı hazır olunca **BOŞLUK** tuşuna basar.",
-    "**Görevler** sırayla gelir (aşağıdaki tablo). Her görevde bip sesi çalar; katılımcı talimatı uygular.",
-    "Ekranda \"HAZIRLAN…\" yazarken kayıt yapılmaz; \"KAYIT … sn\" yazınca kayıt başlar.",
-    "Bütün görevler bitince \"BİTTİ – teşekkürler!\" yazar ve program kapanır. Toplam süre yaklaşık **5 dakikadır**.",
-])
-
-H("6.3 Görev listesi", 2)
-T(["#", "Görev", "Talimat", "Hazırlık (kayıt yok)", "Kayıt", "Etiket"], [
-    ["1", "okuma", "Ekrandaki metni sessizce oku", "1,5 sn", "30 sn", "1 ODAKLI"],
-    ["2", "yazma", "Cümleyi klavyeye bakarak yaz", "1,5 sn", "25 sn", "1 ODAKLI"],
-    ["3", "ekran_tara", "Ekranın farklı yerlerine bak", "1,5 sn", "15 sn", "1 ODAKLI"],
-    ["4", "bas_saga", "Başını sağa çevir, odada bir şeye bak", "2 sn", "15 sn", "2 DIKKAT_DAGINIK"],
-    ["5", "bas_sola", "Başını sola çevir, odada bir şeye bak", "2 sn", "15 sn", "2 DIKKAT_DAGINIK"],
-    ["6", "goz_saga", "Başı oynatmadan sadece gözle sağa, ekranın dışına bak", "2 sn", "10 sn", "2 DIKKAT_DAGINIK"],
-    ["7", "goz_sola", "Başı oynatmadan sadece gözle sola, ekranın dışına bak", "2 sn", "10 sn", "2 DIKKAT_DAGINIK"],
-    ["8", "telefon", "Telefona bak (yoksa kucağına)", "3 sn", "25 sn", "3 DIKKAT_DAGINIK_ASAGI"],
-    ["9", "yukari", "Tavana / yukarı bak", "2 sn", "10 sn", "2 DIKKAT_DAGINIK"],
-    ["10", "uyuklama", "Gözlerini kapat, başını hafif düşür", "2 sn", "15 sn", "3 DIKKAT_DAGINIK_ASAGI"],
-    ["11", "ekran_tara2", "Tekrar ekranın farklı yerlerine bak", "1,5 sn", "15 sn", "1 ODAKLI"],
-    ["12", "kisi_yok", "Kalk, kameranın görüş alanından çık; bip sesinde dön", "5 sn", "20 sn", "4 KISI_YOK"],
-    ["13", "okuma2", "Geri gel, metni tekrar oku", "3 sn", "20 sn", "1 ODAKLI"],
-], [0.8, 2.4, 6.2, 2.4, 1.6, 3.2])
-P("Kişi başına kabaca: **ODAKLI ≈ 2 dk + 30 sn tarama**, **DIKKAT_DAGINIK ≈ 1,7 dk**, **KISI_YOK ≈ 20 sn**. "
-  "Görevlerin sırası, talimatları ve süreleri `config.py` içindeki `COLLECT_PROTOCOL` listesinden değiştirilebilir.")
-P("Not: OpenCV ekrana Türkçe harf (ş, ğ, ı, ö, ü, ç) yazamadığı için ekrandaki talimatlar Türkçe harfsiz yazılır. "
-  "Yazma görevinde de katılımcı Türkçe harf kullanmamalıdır.")
-
-H("6.4 Toplama sırasında operatörün (sizin) tuşları", 2)
-T(["Tuş", "Ne zaman", "Ne olur"], [
-    ["**BOŞLUK**", "Başlangıç ekranında", "Görevler başlar"],
-    ["**r**", "Katılımcı talimata uymadıysa (örn. \"sola bak\" dendi, sağa baktı)",
-     "Görev baştan başlar; hatalı kısmın fotoğrafları silinir, CSV satırları `gecerli = 0` işaretlenir"],
-    ["**ESC**", "Yarıda bırakmak gerekirse", "Program kapanır; o ana kadarki geçerli veri kalır"],
-], [2.4, 6.6, 7.6])
-NOTE("**Yazma görevinde** bütün tuşlar yazıya gider (r de dahil); bu görevde sadece **ESC** çalışır.")
-
-H("6.5 Doğruluk için alınan önlemler", 2)
+H("6.2 Kişi başı senaryo (~10 dakika)", 2)
+T(["Sıra", "Komut", "Süre", "Kişi ne yapar?"], [
+    ["1", ".1.", "4 dk", "Ekranda okur, klavyeyle yazar, ekranın farklı yerlerine ve klavyeye bakar"],
+    ["2", ".2.", "2 dk", "Sağa, sola, yukarı bakar; yanındakiyle konuşur gibi döner"],
+    ["3", ".3.", "2 dk", "Telefona bakar (bir süre kucakta, bir süre masada); bir süre uyukluyor gibi başı öne düşer"],
+    ["4", ".4.", "1 dk", "Kalkar, kameranın görmediği yere gider"],
+    ["5", ".1.", "1 dk", "Geri oturur, ekrana bakarak çalışır"],
+], [1.2, 1.6, 1.6, 12.2])
+H("6.3 Doğruluk için alınan önlemler", 2)
 B([
-    "Etiket **talimattan** gelir; programın tahmini etikete karışmaz.",
-    "Her görevin ilk 1,5–5 saniyesi kaydedilmez; kişi pozisyon alırken çekilen kareler veriyi kirletmez.",
-    "Uyulmayan görev **r** ile tekrarlanır, hatalı kısmı geçersiz sayılır.",
+    "Etiket **kişiden** gelir; programın tahmini etikete karışmaz (yalnızca karşılaştırma için ayrı sütunlarda).",
+    "Önce etiket yazılır, sonra davranış yapılır. Komuttan sonraki ilk 1,5–4 saniye kaydedilmez (pozisyon alma).",
+    "Bölüm bitince son 1,5 saniye atılır (kişi yeni komutu yazarken klavyeye bakar).",
+    "Yanlış bölüm **.9.** ile hemen silinir; kayıttan sonra hatalı kareler `5_KARE_INCELE.bat` ile tek tek silinir.",
     "Her katılımcı için taze, kişiye özel 30 sn tarama yapılır.",
-    "Kamera görüntüsü bozulursa (siyah ekran vb.) o görev geçersiz sayılıp baştan başlar.",
-    "Fotoğraflar yarım saniyede bir çekilir; dosya adında kişi kodu ve görev adı yazar.",
+    "Kamera görüntüsü bozulursa (siyah / donmuş) açık bölüm geçersiz sayılır.",
 ])
 
 # ---------------------------------------------------------------- 7
 H("7. Verilerin kaydedilmesi")
-P("Kayıt **kendiliğinden** yapılır. Programın her açılışında `logs` klasöründe yeni bir oturum klasörü oluşur:")
+P("Etiket paneliyle yapılan her kayıt bir oturum klasörüdür. Kayıt sürerken `logs_bekleyen/` içinde durur, ESC sonrası seçime göre taşınır:")
 CODE([
     "logs/                                ← ASIL veri seti (sadece gerçek katılımcılar)",
     "└── session_20261202_153857_K01/     ← tarih_saat_kişi kodu",
@@ -630,33 +592,36 @@ CODE([
     "        ├── 3_DIKKAT_DAGINIK_ASAGI/  K01_03_p3_asagi_<ms>.jpg   (+ .npy)",
     "        └── 4_KISI_YOK/              K01_04_p4_yok_<ms>.jpg     (+ .npy)",
     "",
-    "logs_deneme/                         ← deneme kayıtları (K00 veya --deneme)",
+    "logs_deneme/                         ← deneme kayıtları (K00 ya da kayıt sonunda DENEME seçimi)",
     "logs_silinen/                        ← silinenler (çöp kutusu, geri alınabilir)",
     "logs_bekleyen/                       ← kayıt sürerken burada; ESC sonrası seçime göre taşınır",
 ])
 B([
-    "**.jpg:** kamera fotoğrafı. Toplama modunda 0,5 sn'de bir, serbest modda 2 sn'de bir.",
+    "**.jpg:** kamera fotoğrafı, yarım saniyede bir.",
     "**.npy:** aynı karedeki 478 yüz noktası (x, y, z). Model eğitiminde fotoğraf yerine bu da kullanılabilir.",
-    "Fotoğraf, varsa elle/talimat etiketinin klasörüne; yoksa programın kararının klasörüne gider.",
+    "Fotoğraf, panelde yazılan etiketin klasörüne gider.",
     "CSV her satırdan sonra diske yazılır; program beklenmedik kapansa da veri kaybolmaz.",
     "Program kapanınca terminale etiketlere göre satır sayısı özeti yazılır.",
 ])
 
 H("7.1 labels.csv sütunları", 2)
 T(["Sütun", "Açıklama"], [
-    ["kisi, mod", "Katılımcı kodu; `toplama` veya `serbest`"],
-    ["gorev, gorev_no", "Toplama modundaki görev adı ve sıra numarası (tekrarlanan görev yeni numara alır)"],
-    ["gecerli", "**1** = kullan, **0** = tekrar edilmiş / yarıda kalmış görev (eğitimde kullanma)"],
+    ["kisi, mod", "Katılımcı kodu; kayıt yöntemi (`panel`)"],
+    ["gorev, gorev_no", "Bölümün etiketi (ör. `p1_odakli`) ve sıra numarası (her etiket değişikliği yeni bölüm)"],
+    ["gecerli", "**1** = kullan, **0** = silinmiş bölüm (eğitimde kullanma)"],
     ["timestamp, datetime", "Zaman"],
     ["etiket_no, etiket, ana_etiket", "Programın kararı (1–4) ve 3 sınıflı karşılığı"],
-    ["elle_etiket_no, elle_etiket, elle_ana_etiket", "**Gerçek etiket**: toplama modunda talimattan, serbest modda tuşla. Eğitimde bu kullanılır."],
+    ["elle_etiket_no, elle_etiket, elle_ana_etiket", "**Gerçek etiket**: panelde yazılan. Eğitimde bu kullanılır."],
     ["detay, anlik_detay", "İç durum: SAGA / SOLA / ASAGI_BAKIYOR … (yumuşatılmış ve anlık)"],
     ["reason", "Kararı neyin verdiği: göz / baş / gözler kapalı"],
     ["face_present", "Yüz görünüyor mu (1/0)"],
     ["gaze_yaw_deg, gaze_pitch_deg", "Bakış açısı (baş + göz), derece. yaw +: kişinin soluna; pitch +: aşağı"],
     ["eye_yaw_deg, eye_pitch_deg, eyes_valid", "Gözün baş içindeki açısı ve iris ölçümünün geçerli olup olmadığı"],
     ["yaw_deg, pitch_deg, roll_deg", "Baş açıları, derece"],
-    ["yaw_ratio, pitch_ratio, dyaw, dpitch", "Eski yöntemle baş yönü (karşılaştırma için)"],
+    ["yolo_ok, phone_conf, person_count, other_persons, other_phones", "YOLO: telefon güveni, katılımcı görünüyor mu, arka plandaki kişi/telefon sayısı"],
+    ["netlik", "Karenin netliği (Laplacian varyansı); düşükse bulanık olabilir"],
+    ["model_detay", "Eğitilmiş modelin kararı (ekrandaki yüz)"],
+    ["(Not)", "5 Aralık öncesi kayıtlarda ayrıca `yaw_ratio, pitch_ratio, dyaw, dpitch` (eski baş yönü ölçüsü) vardır; hiçbir model kullanmadığı için kaldırıldı."],
     ["blink_left, blink_right, look_down, eyes_closed_long", "Göz kırpma, gözle aşağı bakma, uzun süre göz kapalı"],
     ["image_file", "O satıra ait fotoğraf (varsa)"],
 ], [5.6, 11.0])
@@ -680,16 +645,13 @@ T(["Soru", "Cevap"], [
 ], [5.0, 11.6])
 H("8.2 Deneme nasıl yapılır?", 2)
 B([
-    "Katılımcı kodu olarak **K00** yazın: `python main.py --collect --kisi K00`. K00 her zaman denemedir.",
-    "Başka bir kodla deneme yapmak isterseniz sonuna `--deneme` ekleyin: `python main.py --collect --kisi K005 --deneme`.",
-    "Deneme olduğunda başlangıç ekranında sarı renkte **DENEME VERİ TOPLAMA** yazar ve terminalde `[DENEME]` uyarısı çıkar.",
-    "K00 kayıtları asıl veri setine taşınamaz (araç buna izin vermez).",
-    "İlk testten kalan eski oturum (`session_20261202_151524`) da `logs_deneme/` klasörüne taşındı; `logs/` şu an boş ve sadece gerçek katılımcılar için.",
+    "`1_DENEME_BASLAT.bat` ya da kod olarak **K00**: K00 her zaman denemedir, gerçek veri setine kaydedilemez.",
+    "Gerçek bir kodla yapılan kayıttan emin değilseniz, kayıt sonunda **DENEME** (D) seçin; sonra kontrol edip `python veri_yonet.py tasi K001 --asil` ile gerçek veri setine alabilirsiniz.",
 ])
 H("8.3 Kayıt sırasında hata yaparsanız", 2)
 B([
-    "**r** tuşu: Görev baştan başlar, hatalı kısmın fotoğrafları silinir ve CSV satırları `gecerli = 0` olur.",
-    "**ESC**: Kayıt yarıda kalır; o ana kadarki veri durur. Sonradan tamamen silebilirsiniz.",
+    "**.9.**: Açık ya da son bölüm silinir (fotoğrafları çöpe gider, CSV satırları `gecerli = 0` olur). Tekrar .9. bir öncekini siler.",
+    "**ESC → SİL**: Bütün kayıt çöpe gider (geri alınabilir).",
 ])
 H("8.4 Kayıttan sonra: veri_yonet.py aracı", 2)
 P("Terminalde proje klasöründeyken çalıştırılır. **Hiçbir şey kalıcı olarak silinmez**: silinenler "
@@ -767,8 +729,9 @@ T(["Ayar", "Değer", "Ne işe yarar"], [
     ["ABSENT_SECONDS", "2 sn", "Yüz bu kadar görünmezse kişi yok"],
     ["SMOOTH_WINDOW_SEC", "1 sn", "Ekrandaki yüzün titrememesi için yumuşatma süresi"],
     ["LOG_HZ", "5", "CSV'ye saniyede kaç satır yazılır"],
-    ["IMAGE_EVERY_SEC / COLLECT_IMAGE_EVERY_SEC", "2 / 0,5 sn", "Fotoğraf sıklığı (serbest / toplama)"],
-    ["COLLECT_PROTOCOL", "13 görev", "Toplama modunun görevleri, talimatları ve süreleri"],
+    ["IMAGE_EVERY_SEC", "0,5 sn", "Fotoğraf (+ yüz noktaları) sıklığı"],
+    ["KARAR_MODELI", "C2sn", "Ekrandaki yüzü belirleyen model (A, B, BK, C, CK, D, C2sn)"],
+    ["PANEL_LABELS", "4 etiket", "Panel etiketleri ve her birinin hazırlık süresi"],
     ["MIRRORED", "False", "Kamera ayna görüntüsü veriyorsa ve sağ/sol ters çıkıyorsa True yapın"],
 ], [6.4, 2.6, 7.6])
 
@@ -784,14 +747,14 @@ T(["Belirti", "Ne yapmalı"], [
      "**k** ile taramayı yeniden yapın; köşelere ve klavyenin uçlarına mutlaka uğrayın. Sürerse `GAZE_YAW_MARGIN_DEG` / `GAZE_PITCH_MARGIN_DEG` değerini 1–2 artırın. **d** ile kararın göz mü baş mı olduğuna bakın."],
     ["Sağa bakınca \"sola\" diyor", "`config.py` içinde `MIRRORED = True` yapın."],
     ["Tuşlar çalışmıyor", "Programın penceresine bir kez tıklayın (terminal seçiliyse tuşlar ona gider)."],
-    ["Bip sesi gelmiyor", "Bilgisayarın sesini açın. Görevler süre dolunca yine de kendiliğinden ilerler."],
+    ["Bip sesi gelmiyor", "Bilgisayarın sesini açın. Ses yalnızca uyarı içindir, kayıt etkilenmez."],
 ], [5.4, 11.2])
 
 # ---------------------------------------------------------------- 10
 H("11. Önemli uyarılar ve sonraki adımlar")
 H("11.1 Uyarılar", 2)
 B([
-    "Programı her zaman **q** (toplama modunda **ESC**) ile kapatın; X veya Ctrl+C kamerayı kilitler.",
+    "Programı her zaman **q** ya da **ESC** ile kapatın; X veya Ctrl+C kamerayı kilitler.",
     "Toplanan fotoğraflar katılımcıların **yüzünü** içerir; bu kişisel veridir. Katılımcılardan önceden yazılı izin (onam) alın, verinin ne için kullanılacağını söyleyin ve dosyalarda isim yerine **K001, K002** gibi kodlar kullanın. Kod–isim eşleşmesini ayrı ve güvenli bir yerde tutun.",
     "Klavyeye bakmak odaklı sayıldığı için klavye hizasında tutulan telefon ayırt edilemez.",
     "Kod henüz **Raspberry Pi üzerinde denenmedi**; Pi'de hız (FPS) ve eşikler yeniden kontrol edilmeli.",
@@ -799,11 +762,9 @@ B([
 ])
 H("11.2 Sonraki adımlar", 2)
 N([
-    "Kendinizle deneme toplaması (`--kisi K00`); görev süreleri ve talimatlar uygun mu kontrol edin, `python veri_yonet.py goster K00` ile sonucu inceleyin.",
-    "10–15 katılımcıyla veri toplama (K001 … K015).",
-    "Raspberry Pi 5 üzerinde kurulum ve test; Pi kamerasını laptop kamerasının üstüne yerleştirme.",
-    "Toplanan veriyle bir model eğitme (kişi bazında eğitim/test ayrımıyla) ve kural tabanlı sistemle karşılaştırma.",
-    "Veri yetmezse hazır veri setlerinden destek (BIWI, MPIIFaceGaze, UTA-RLDD, DAiSEE; ayrıntılar `PROJE_NOTLARI.md`).",
+    "Ekiple daha çok katılımcı kaydı (her üye kendi kod aralığıyla); kayıtlar proje sahibinde toplanır.",
+    "Yeni kayıtlarla modelleri yeniden eğitme (`4_MODEL_EGIT.bat`).",
+    "Raspberry Pi 5 kurulumu: yalnızca canlı mod, tam ekran \"sadece yüz\" görünümü, açılışta kendiliğinden başlama.",
 ])
 
 H("12. Veri seti ve model eğitimi")
@@ -859,12 +820,12 @@ B([
     "YOLO artık **ONNX** biçiminde (`models\\yolo11n.onnx`) ve **OpenCV DNN** ile çalışır; Pi'de PyTorch/ultralytics kurmaya gerek yoktur (`config.py` → `YOLO_BACKEND = \"onnx\"`). Aynı sonuçları verir, 3 kat daha hızlıdır.",
     "CNN (D) da ONNX olarak kaydedilir (`egitim\\modeller\\model_D.onnx`).",
     "Pi'ye gereken kurulum: `sudo apt install python3-picamera2`, `pip install mediapipe opencv-python pynput scikit-learn joblib`.",
-    "**Kamera gerekli:** Pi'nin karar verebilmesi için kendi kamerası olmalı. En kolayı bir **USB web kamerası** (720p yeterli); Pi kamera modülü de olur, program ikisini de kendisi bulur. Kamerayı dizüstü kamerasına benzer konuma koyun (ekranın üstü, göz hizası). Mümkünse Pi'de 1–2 kişilik kısa bir kayıtla deneyin.",
+    "**Kamera gerekli:** Pi'nin karar verebilmesi için kendi kamerası olmalı. En kolayı bir **USB web kamerası** (720p yeterli); Pi kamera modülü de olur, program ikisini de kendisi bulur. Kamerayı dizüstü kamerasına benzer konuma koyun (ekranın üstü, göz hizası). Pi'de kayıt yapılmaz; Pi yalnızca canlı modda yüz ifadesi gösterir.",
 ])
 
 H("Proje dosyaları", 2)
 T(["Dosya", "Görevi"], [
-    ["main.py", "Ana program: kamera döngüsü, kalibrasyon, ekran, tuşlar"],
+    ["main.py", "Ana program: 30 sn kalibrasyon, canlı mod (kayıt yok) ya da etiket paneli (kayıt)"],
     ["1_DENEME_BASLAT.bat", "Çift tıkla: K00 deneme, etiket paneli (logs_deneme)"],
     ["2_KAYIT_BASLAT.bat", "Çift tıkla: katılımcı kodu sorar, etiket paneliyle gerçek kayıt (logs); arka arkaya birden fazla kişi"],
     ["3_VERI_DUZENLE.bat", "Çift tıkla: kayıtları listeler, silme/düzeltme komutlarını gösterir"],
@@ -874,24 +835,21 @@ T(["Dosya", "Görevi"], [
     ["0_KURULUM.bat", "Çift tıkla: gerekli kütüphaneleri kurar (yeni bilgisayarda bir kere)"],
     ["README.md, EKIP_KAYIT_TALIMATI.md", "GitHub sayfası: projenin açıklaması ve ekip için kayıt talimatı"],
     ["6_CANLI_DENE.bat", "Çift tıkla: programın KENDİ kararıyla yüz gösterdiği canlı mod; hiçbir şey kaydedilmez. Kararı eğitilmiş 2 sn modeli verir"],
-    ["model_karar.py", "Ekrandaki yüzü belirleyen eğitilmiş model (13 ölçüm + son 2 sn, Random Forest); başka modele geçmek için config.KARAR_MODELI (A, B, BK, C, CK, D, C2sn)"],
+    ["model_karar.py", "Ekrandaki yüzü hangi modelin belirleyeceğini seçer ve modeli `Modeller/` klasöründen yükler (config.KARAR_MODELI: A, B, BK, C, CK, D, C2sn)"],
     ["Modeller/", "Her model ayrı klasörde: DENE_*.bat (o modelle canlı deneme), EGIT.bat, canli.py, model dosyası, Word raporu (kodlar ekte)"],
-    ["egitim/", "Model eğitimi: ozellikler.py (B/C öznitelikleri), veri_hazirla.py, egit_klasik.py (A/B/C), egit_cnn.py (D), sonuc_raporu.py, adim_adim_gorsel.py"],
+    ["egitim/", "Model eğitimi: ozellikler.py (B/C öznitelikleri, Laplacian), veri_hazirla.py, egit_klasik.py (A/B/C), egit_cnn.py (D), egit_zaman.py (C2sn), bolme.py, sonuc_raporu.py; deneyler/ (zaman, gecikme, landmark, hata analizi)"],
     ["models/yolo11n.onnx", "YOLO'nun ONNX hali (OpenCV DNN ile, PyTorch'suz)"],
     ["panel.py", "Etiket paneli (--panel): .1. .2. .3. .4. ile elle etiket"],
     ["phone_detector.py", "YOLO11n ile telefon ve kişi tespiti (arka planda)"],
     ["overlay.py", "Kamera görüntüsüne landmark, iris, baş/bakış okları ve YOLO kutularını çizer"],
-    ["models/yolo11n.pt", "YOLO11 nano modeli (COCO)"],
     ["Odak_Buddy_Proje_Raporu.docx", "Ders için teknik proje raporu (claude_devam/rapor_olustur.py üretir)"],
-    ["collect.py", "Yönlendirmeli veri toplama modu (--collect)"],
-    ["config.py", "Tüm ayarlar, etiketler, görev listesi"],
+    ["config.py", "Tüm ayarlar: klasörler, kamera, etiketler, eşikler, kayıt, panel"],
     ["camera.py", "Pi'de Picamera2, bilgisayarda webcam (Windows'ta DirectShow)"],
     ["focus_detector.py", "MediaPipe ile baş açısı, iris → göz açısı, göz kırpma"],
     ["state_classifier.py", "30 sn tarama kalibrasyonu, kurallar, yumuşatma"],
     ["faces.py", "Gülen, kızgın, şaşkın yüz çizimleri"],
     ["data_logger.py", "CSV, fotoğraf ve oturum bilgisi kaydı"],
     ["models/face_landmarker.task", "MediaPipe yüz modeli"],
-    ["PROJE_NOTLARI.md, README.md", "Kısa notlar ve kurulum"],
 ], [5.2, 11.4])
 
 PAGEBREAK()

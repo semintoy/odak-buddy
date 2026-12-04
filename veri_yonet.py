@@ -11,13 +11,14 @@ Kullanim (proje klasorunde, terminalde):
   python veri_yonet.py gorev-geri K001 4            gecersiz yapilan gorevi geri al
   python veri_yonet.py kare-sil K001 <kare.jpg> ...  tek tek kare sil (bolumun kalani kalir)
   python veri_yonet.py kare-geri K001 <kare.jpg> ... silinen kareyi geri al
-  python veri_yonet.py etiket-degistir K001 4 2     4 numarali gorevin etiketini 2 (ODAKLI) yap
+  python veri_yonet.py etiket-degistir K001 4 2     4 numarali gorevin etiketini 1 (ODAKLI) yap
   python veri_yonet.py sil K001                     tum oturumu logs_silinen/ klasorune tasi
   python veri_yonet.py geri-al K001                 silinen oturumu geri getir
   python veri_yonet.py kod-degistir <oturum> K001 --asil   katilimci kodunu degistir (+ gercek veri setine al)
   python veri_yonet.py tasi K00 --asil             oturumu deneme <-> asil arasinda tasi
                                                    (--asil: asil veri setine, --deneme: denemeye)
 
+"Gorev" = etiket panelindeki bolum (her .1. .2. .3. .4. komutu yeni bir bolum baslatir).
 Oturum yerine klasor adinin bir parcasi yazilabilir (K001, 153857, session_20261202_153857_K01).
 Ayni kisinin birden fazla oturumu varsa tam klasor adi istenir.
 """
@@ -100,7 +101,7 @@ def task_images(sess, gorev_no):
     return out
 
 
-def check_collect(rows, sess):
+def check_bolum_bilgisi(rows, sess):
     if not rows or "gorev_no" not in rows[0]:
         sys.exit(f"{sess.name}: bu oturum eski formatta / gorev bilgisi yok. "
                  "Sadece tamamen silinebilir (sil).")
@@ -145,7 +146,7 @@ def cmd_goster(a):
     sess = find(a.oturum, latest_ok=True)
     info = read_info(sess)
     _, rows = read_rows(sess)
-    check_collect(rows, sess)
+    check_bolum_bilgisi(rows, sess)
     print(f"\n{sess.relative_to(config.BASE_DIR)}  kisi={info.get('kisi')}  "
           f"deneme={info.get('deneme', False)}\n")
     by = defaultdict(list)
@@ -173,7 +174,7 @@ def cmd_goster(a):
 def cmd_gorev_sil(a):
     sess = find(a.oturum)
     fields, rows = read_rows(sess)
-    check_collect(rows, sess)
+    check_bolum_bilgisi(rows, sess)
     info = read_info(sess)
     trash = config.SILINEN_DIR / sess.name
     for no in a.gorev_no:
@@ -199,7 +200,7 @@ def cmd_gorev_sil(a):
 def cmd_gorev_geri(a):
     sess = find(a.oturum)
     fields, rows = read_rows(sess)
-    check_collect(rows, sess)
+    check_bolum_bilgisi(rows, sess)
     info = read_info(sess)
     trash = config.SILINEN_DIR / sess.name
     # tek tek silinmis kareler (kare-sil) bolum geri alinsa da silinmis kalir
@@ -235,7 +236,7 @@ def cmd_etiket_degistir(a):
         sys.exit("Etiket 1, 2, 3 ya da 4 olmali (1 ODAKLI, 2 DIKKAT_DAGINIK, "
                  "3 DIKKAT_DAGINIK_ASAGI, 4 KISI_YOK)")
     fields, rows = read_rows(sess)
-    check_collect(rows, sess)
+    check_bolum_bilgisi(rows, sess)
     hit = [r for r in rows if r["gorev_no"] == str(a.gorev_no)]
     if not hit:
         sys.exit(f"gorev {a.gorev_no} bulunamadi")

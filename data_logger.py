@@ -1,4 +1,13 @@
-"""Etiketli veri kaydi: her oturum icin CSV + etiket klasorlerinde ornek kareler."""
+"""Veri seti kaydi (etiket paneli kullanir).
+
+Her kayit bir oturum klasorudur:  logs/session_<tarih>_<saat>_<kisi>/
+  labels.csv           saniyede LOG_HZ satir: elle etiket + olcumler + programin tahmini
+  session_info.json    kisi, cihaz, kamera, kalibrasyon, gecersiz bolumler
+  calibration_*.csv    30 sn taramanin olcumleri (hepsi ODAKLI)
+  frames/<no>_<ETIKET>/<kisi>_<bolum>_<gorev>_<ms>.jpg   IMAGE_EVERY_SEC'de bir fotograf
+                       + ayni adla .npy (478x3 yuz noktasi) ve varsa .yolo.json (kutular)
+Kayit once logs_bekleyen/ klasorune yazilir; kayit bitince main.finalize_session tasir.
+"""
 import csv
 import json
 import platform
@@ -11,39 +20,33 @@ import config
 from egitim.ozellikler import netlik
 
 COLUMNS = [
-    # etiket / etiket_no: ana etiket (1 DIKKAT_DAGINIK, 2 ODAKLI, 3 KISI_YOK)
-    # elle_etiket: kisinin tusla girdigi gercek durum (varsa) - egitimde bu oncelikli
-    # detay: ic durum (SAGA/SOLA/ASAGI_BAKIYOR...) - ayrinti kaybolmasin diye
-    # kisi: katilimci kodu; gorev / gorev_no: toplama modundaki gorev; gecerli: 0 = tekrar edilen
-    # ya da yarida kalan gorev (egitimde kullanma)
-    "kisi", "mod", "gorev", "gorev_no", "gecerli",
-    # ana_etiket / elle_ana_etiket: 3 sinif (ODAKLI / DIKKAT_DAGINIK / KISI_YOK)
-    "timestamp", "datetime", "etiket_no", "etiket", "elle_etiket_no", "elle_etiket",
-    "elle_ana_etiket", "ana_etiket",
+    # kim / hangi bolum: gecerli = 0 ise bolum sonradan silinmis (egitimde kullanilmaz)
+    "kisi", "mod", "gorev", "gorev_no", "gecerli", "timestamp", "datetime",
+    # programin (kuralin) tahmini: etiket_no/etiket 4 sinif, ana_etiket 3 sinif, detay 6 ic durum
+    "etiket_no", "etiket",
+    # GERCEK etiket: kisinin panelde yazdigi (.1. .2. .3. .4.) - egitimde bu kullanilir
+    "elle_etiket_no", "elle_etiket", "elle_ana_etiket", "ana_etiket",
     "detay", "anlik_detay",
+    # MediaPipe olcumleri (derece; bakis = bas + goz)
     "face_present", "gaze_yaw_deg", "gaze_pitch_deg", "eye_yaw_deg", "eye_pitch_deg", "eyes_valid",
-    "yaw_deg", "pitch_deg", "roll_deg", "yaw_ratio", "pitch_ratio", "dyaw", "dpitch", "reason",
+    "yaw_deg", "pitch_deg", "roll_deg", "reason",
     "blink_left", "blink_right", "look_down", "eyes_closed_long",
+    # YOLO (yalnizca katilimci sayilir) ve kare netligi (Laplacian varyansi)
     "yolo_ok", "phone_conf", "person_count", "other_persons", "other_phones", "netlik", "image_file",
-    # model_detay: egitilmis modelin karari (ekrandaki yuz); etiket/detay sutunlari kuralin tahmini
+    # egitilmis modelin karari (ekrandaki yuz)
     "model_detay",
 ]
 
 
 class DataLogger:
-    def __init__(self, calibration, camera_info, device_name, kisi="", mod="serbest", deneme=False,
-                 root=None):
-        self.kisi, self.mod, self.deneme = kisi, mod, deneme
-        self.image_every = (config.COLLECT_IMAGE_EVERY_SEC if mod in ("toplama", "panel")
-                            else config.IMAGE_EVERY_SEC)
-        self.invalid = {}           # gorev_no -> neden
-        self.images = {}            # gorev_no -> [dosya yollari]
+    def __init__(self, calibration, camera_info, device_name, kisi, deneme=False):
+        self.kisi, self.deneme = kisi, deneme
+        self.mod = "panel"
+        self.invalid = {}           # gorev_no -> silinme nedeni
+        self.images = {}            # gorev_no -> [kaydedilen fotograflar]
         self.camera_info, self.device_name = camera_info, device_name
         self.started = datetime.now().isoformat(timespec="seconds")
-        name = datetime.now().strftime("session_%Y%m%d_%H%M%S")
-        if kisi:
-            name += f"_{kisi}"
-        self.dir = (root or config.LOG_DIR) / name
+        self.dir = config.BEKLEYEN_DIR / datetime.now().strftime(f"session_%Y%m%d_%H%M%S_{kisi}")
         self.dir.mkdir(parents=True, exist_ok=True)
         self.cal = calibration
         self._write_session_info(camera_info, device_name)
@@ -84,8 +87,6 @@ class DataLogger:
 
     def save_calibration_samples(self, cal):
         """30 sn'lik ekran+klavye taramasi = kesin ODAKLI etiketli veri."""
-        if not cal.samples:
-            return  # kayitli kalibrasyon yuklendiyse ornek yok
         path = self.dir / f"calibration_{datetime.now():%H%M%S}.csv"
         with open(path, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
@@ -96,29 +97,26 @@ class DataLogger:
                             *(f"{x:.4f}" for x in row[1:])])
         print(f"[kayit] kalibrasyon taramasi: {path.name} ({len(cal.samples)} ornek)")
 
-    def log(self, now, frame, f, label, raw_label, manual_class, eyes_closed_long, reason="",
-            model_label="", gorev="", gorev_no=""):
-        """label/raw_label: kuralin ic durumu (5'li). manual_class: elle girilen ana etiket ya da None.
-        model_label: egitilmis modelin karari (model kullanilmiyorsa bos)."""
-        etiket = config.CLASS_FOR_LABEL[label]
+    def log(self, now, frame, f, label, raw_label, manual_class, eyes_closed_long, reason, model_label,
+            gorev, gorev_no):
+        """Bir satir yazar (en fazla LOG_HZ kez/sn). label/raw_label: kuralin ic durumu,
+        manual_class: panelde yazilan gercek etiket, model_label: egitilmis modelin karari."""
         if now - self.last_row_t < 1.0 / config.LOG_HZ:
             return
         self.last_row_t = now
+        etiket = config.CLASS_FOR_LABEL[label]
 
         image_file = ""
-        if config.SAVE_IMAGES and now - self.last_img_t >= self.image_every:
+        if now - self.last_img_t >= config.IMAGE_EVERY_SEC:
             self.last_img_t = now
-            img_class = manual_class or etiket
-            img_label = f"{config.CLASS_NO[img_class]}_{img_class}"   # orn. 1_ODAKLI
+            img_label = f"{config.CLASS_NO[manual_class]}_{manual_class}"   # orn. 1_ODAKLI
             folder = self.dir / "frames" / img_label
             folder.mkdir(parents=True, exist_ok=True)
-            stem = f"{self.kisi}_{gorev_no:02d}_{gorev}_{int(now * 1000)}" if gorev else                 f"{self.kisi + '_' if self.kisi else ''}{int(now * 1000)}"
-            cv2.imwrite(str(folder / f"{stem}.jpg"), frame,
-                        [cv2.IMWRITE_JPEG_QUALITY, config.JPEG_QUALITY])
-            if config.SAVE_LANDMARKS and f.landmarks is not None:
+            stem = f"{self.kisi}_{gorev_no:02d}_{gorev}_{int(now * 1000)}"
+            cv2.imwrite(str(folder / f"{stem}.jpg"), frame, [cv2.IMWRITE_JPEG_QUALITY, config.JPEG_QUALITY])
+            if f.landmarks is not None:
                 np.save(folder / f"{stem}.npy", f.landmarks)
-            if f.yolo_ok and (f.phone_boxes or f.person_boxes or f.other_person_boxes
-                              or f.other_phone_boxes):
+            if f.yolo_ok and (f.phone_boxes or f.person_boxes or f.other_person_boxes or f.other_phone_boxes):
                 (folder / f"{stem}.yolo.json").write_text(json.dumps(
                     {"phone": f.phone_boxes, "person": f.person_boxes,
                      "other_person": f.other_person_boxes, "other_phone": f.other_phone_boxes}),
@@ -126,7 +124,7 @@ class DataLogger:
             image_file = f"frames/{img_label}/{stem}.jpg"
             self.images.setdefault(gorev_no, []).append(folder / stem)
 
-        self.counts[manual_class or etiket] += 1
+        self.counts[manual_class] += 1
         self.writer.writerow({
             "kisi": self.kisi,
             "mod": self.mod,
@@ -137,9 +135,9 @@ class DataLogger:
             "datetime": datetime.fromtimestamp(now).isoformat(timespec="milliseconds"),
             "etiket_no": config.CLASS_NO[etiket],
             "etiket": etiket,
-            "elle_etiket_no": config.CLASS_NO[manual_class] if manual_class else "",
-            "elle_etiket": manual_class or "",
-            "elle_ana_etiket": config.MAIN_CLASS[manual_class] if manual_class else "",
+            "elle_etiket_no": config.CLASS_NO[manual_class],
+            "elle_etiket": manual_class,
+            "elle_ana_etiket": config.MAIN_CLASS[manual_class],
             "ana_etiket": config.MAIN_CLASS[etiket],
             "detay": label,
             "anlik_detay": raw_label,
@@ -150,10 +148,6 @@ class DataLogger:
             "eye_pitch_deg": f"{f.eye_pitch_deg:.2f}",
             "eyes_valid": int(f.eyes_valid),
             "reason": reason,
-            "yaw_ratio": f"{f.yaw_ratio:.4f}",
-            "pitch_ratio": f"{f.pitch_ratio:.4f}",
-            "dyaw": f"{f.yaw_ratio - self.cal.yaw:.4f}" if f.face_present else "",
-            "dpitch": f"{f.pitch_ratio - self.cal.pitch:.4f}" if f.face_present else "",
             "yaw_deg": f"{f.yaw_deg:.2f}",
             "pitch_deg": f"{f.pitch_deg:.2f}",
             "roll_deg": f"{f.roll_deg:.2f}",

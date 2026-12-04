@@ -24,24 +24,23 @@ class Calibration:
 
     KEYS = ("gaze_yaw_lo", "gaze_yaw_hi", "gaze_pitch_hi",
             "head_yaw_lo", "head_yaw_hi", "head_pitch_hi",
-            "look_down_hi", "yaw", "pitch", "n_samples")
+            "look_down_hi", "n_samples")
 
     def __init__(self, gaze_yaw_lo, gaze_yaw_hi, gaze_pitch_hi, head_yaw_lo, head_yaw_hi,
-                 head_pitch_hi, look_down_hi, yaw=0.0, pitch=0.0, n_samples=0, samples=None):
+                 head_pitch_hi, look_down_hi, n_samples=0, samples=None):
         self.gaze_yaw_lo, self.gaze_yaw_hi = gaze_yaw_lo, gaze_yaw_hi
         self.gaze_pitch_hi = gaze_pitch_hi
         self.head_yaw_lo, self.head_yaw_hi = head_yaw_lo, head_yaw_hi
         self.head_pitch_hi = head_pitch_hi
         self.look_down_hi = look_down_hi
-        self.yaw, self.pitch = yaw, pitch  # taramadaki ortanca yaw_ratio/pitch_ratio (kayit icin)
         self.n_samples = n_samples
-        self.samples = samples  # sadece yeni kalibrasyonda dolu
+        self.samples = samples  # taramadaki ham olcumler (kayda ve B/C modellerine)
 
     def to_dict(self):
         return {k: getattr(self, k) for k in self.KEYS}
 
     SAMPLE_COLUMNS = ("timestamp", "gaze_yaw_deg", "gaze_pitch_deg", "head_yaw_deg",
-                      "head_pitch_deg", "look_down", "yaw_ratio", "pitch_ratio")
+                      "head_pitch_deg", "look_down")
 
     @classmethod
     def from_sweep(cls, samples):
@@ -54,13 +53,11 @@ class Calibration:
         _, hp_hi = _range(a[:, 4], q, config.HEAD_PITCH_MARGIN_DEG, 0)
         ld_hi = max(config.EYE_LOOK_DOWN_THRESHOLD,
                     float(np.percentile(a[:, 5], 100 - q)) + config.EYE_LOOK_DOWN_MARGIN)
-        return cls(g_lo, g_hi, gp_hi, h_lo, h_hi, hp_hi, ld_hi,
-                   float(np.median(a[:, 6])), float(np.median(a[:, 7])), len(samples), samples)
+        return cls(g_lo, g_hi, gp_hi, h_lo, h_hi, hp_hi, ld_hi, len(samples), samples)
 
     @staticmethod
     def sample(now, f):
-        return (round(now, 3), f.gaze_yaw_deg, f.gaze_pitch_deg, f.yaw_deg, f.pitch_deg,
-                f.look_down, f.yaw_ratio, f.pitch_ratio)
+        return (round(now, 3), f.gaze_yaw_deg, f.gaze_pitch_deg, f.yaw_deg, f.pitch_deg, f.look_down)
 
 
 class StateClassifier:

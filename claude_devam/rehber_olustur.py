@@ -695,19 +695,23 @@ N([
 ])
 
 H("11. Kodda nereye bakılır?")
+P("Ayrıntılı ve güncel harita GitHub'daki `KOD_HARITASI.md` dosyasında (her adım için dosya ve fonksiyon). Özet:")
 T(["Konu", "Dosya → fonksiyon"], [
-    ["Kamera, siyah/donmuş kare", "`camera.py`"],
+    ["Program nereden başlıyor (canlı mod / etiket paneli)", "`main.py` → `main`, `run_live`"],
+    ["Kamera, siyah/donmuş kare", "`camera.py` → `Camera.read`, `_check`"],
     ["MediaPipe, baş açısı, iris → bakış", "`focus_detector.py` → `process`, `_eye_gaze`"],
-    ["YOLO, ONNX, katılımcı filtresi", "`phone_detector.py`, `focus_detector.select_participant`"],
-    ["Kalibrasyon ve kurallar", "`main.py` → `calibrate`; `state_classifier.py`"],
-    ["Ekrana çizim", "`overlay.py`"],
-    ["Etiket paneli", "`panel.py`"],
-    ["Klasik öznitelikler (B) ve kalibrasyon (K)", "`egitim/ozellikler.py`"],
-    ["Bölme (test seti, katlar)", "`egitim/bolme.py`"],
-    ["B, C eğitimi", "`egitim/egit_klasik.py`"],
-    ["CNN eğitimi", "`egitim/egit_cnn.py`"],
-    ["Adım adım görsel", "`egitim/adim_adim_gorsel.py`"],
+    ["YOLO (ONNX, letterbox, NMS), katılımcı filtresi", "`phone_detector.py` → `OnnxYolo.predict`; `focus_detector.select_participant`"],
+    ["Kalibrasyon ve kurallar (model A)", "`main.py` → `calibrate`; `state_classifier.py` → `Calibration.from_sweep`, `raw_label`"],
+    ["Veri seti kaydı (etiket paneli)", "`panel.py` → `run`; `data_logger.py` → `DataLogger.log`"],
     ["Bulanık kare (Laplacian)", "`egitim/ozellikler.py` → `netlik`; `kare_incele.py`"],
+    ["Klasik öznitelikler (B) ve kalibrasyon (K)", "`egitim/ozellikler.py` → `features_B`, `features_K`"],
+    ["Bölme (test seti, katlar)", "`egitim/bolme.py`"],
+    ["A, B, C eğitimi", "`egitim/egit_klasik.py`"],
+    ["CNN eğitimi (D)", "`egitim/egit_cnn.py`"],
+    ["Canlıdaki model (C2sn) eğitimi", "`egitim/egit_zaman.py` → `window_feats`"],
+    ["Canlıda kararı veren model", "`model_karar.py` → `make_classifier`; `Modeller/C2sn_Zaman_Penceresi/canli.py`"],
+    ["Ekrana çizim, yüz ifadeleri", "`overlay.py` → `annotate`; `faces.py` → `draw_face`"],
+    ["Adım adım görsel", "`egitim/adim_adim_gorsel.py`"],
 ], [6.0, 10.6])
 
 

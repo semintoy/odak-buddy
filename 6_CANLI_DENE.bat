@@ -13,6 +13,6 @@ echo  3) Bitince program penceresinde ESC veya q bas.
 echo.
 echo  !! Bu siyah pencereyi X ile KAPATMA, programdan ESC ile cik !!
 echo.
-python main.py --windowed --no-record
+python main.py --windowed
 echo.
 pause

@@ -31,6 +31,7 @@ Dogruluk icin:
 - Etiket yokken hicbir sey kaydedilmez.
 """
 import queue
+import sys
 import time
 from collections import deque
 
@@ -39,10 +40,21 @@ import cv2
 import config
 import faces
 import overlay
-from collect import beep
 
 ESC = 27
 OTHER = "\0"   # harf/rakam/nokta disindaki tuslar (Enter, Shift...) - diziyi bozar
+
+
+def beep(kind="next"):
+    """Etiket degisince kisa ses (kisi ekrana bakmiyor olabilir)."""
+    try:
+        if sys.platform.startswith("win"):
+            import winsound
+            winsound.Beep(*((1200, 250) if kind == "next" else (700, 600)))
+        else:
+            print("\a", end="", flush=True)
+    except Exception:
+        pass
 
 
 class ComboReader:
@@ -185,22 +197,22 @@ def end_screen(canvas, window, kisi, totals, deneme_only):
         while True:
             now = time.time()
             canvas[:] = faces.BG
-            faces._put_center(canvas, f"KAYIT BITTI - katilimci {kisi}", h // 2 - 190, 1.2,
+            faces.put_center(canvas, f"KAYIT BITTI - katilimci {kisi}", h // 2 - 190, 1.2,
                               (255, 255, 255))
-            faces._put_center(canvas, _totals_line(totals), h // 2 - 145, 0.7, (200, 200, 200))
-            faces._put_center(canvas, "Bu kayit nereye kaydedilsin?", h // 2 - 85, 1.0,
+            faces.put_center(canvas, _totals_line(totals), h // 2 - 145, 0.7, (200, 200, 200))
+            faces.put_center(canvas, "Bu kayit nereye kaydedilsin?", h // 2 - 85, 1.0,
                               (255, 255, 160))
             if deneme_only:
-                faces._put_center(canvas, f"({config.DENEME_KISI} deneme kodudur, gercek veri "
+                faces.put_center(canvas, f"({config.DENEME_KISI} deneme kodudur, gercek veri "
                                   "setine kaydedilemez)", h // 2 - 50, 0.6, (40, 200, 240))
             mx, my = state["mouse"]
             for choice, b in buttons:
                 b.draw(canvas, hover=b.hit(mx, my))
             if now < confirm_delete_until:
-                faces._put_center(canvas, "EMIN MISIN? Silmek icin SIL'e tekrar tikla (ya da S)",
+                faces.put_center(canvas, "EMIN MISIN? Silmek icin SIL'e tekrar tikla (ya da S)",
                                   y0 + bh + 60, 0.8, (60, 60, 230))
             else:
-                faces._put_center(canvas, "Emin degilsen DENEME'ye kaydet; sonra kontrol edip "
+                faces.put_center(canvas, "Emin degilsen DENEME'ye kaydet; sonra kontrol edip "
                                   "veri_yonet.py tasi ile gercek veri setine alabilirsin",
                                   y0 + bh + 60, 0.6, (160, 160, 160))
             cv2.imshow(window, canvas)
@@ -370,7 +382,7 @@ def run(cam, detector, canvas, classifier, logger, window, kisi, warn):
                 cv2.putText(canvas, f"komut: {p}_", (w - 200, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.7,
                             (255, 255, 160), 2, cv2.LINE_AA)
             if message and now < message_until:
-                faces._put_center(canvas, message, h - 12, 0.7, (255, 255, 160))
+                faces.put_center(canvas, message, h - 12, 0.7, (255, 255, 160))
             cv2.imshow(window, canvas)
 
             key = cv2.waitKey(1)

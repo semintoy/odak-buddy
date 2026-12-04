@@ -201,6 +201,14 @@ Raspberry Pi 5 + kamera modülü + ekranla çalışan bir **odak takip sistemi**
     - **Kullanıcının netleştirdiği amaç (5 Aralık):** Pi'de kayıt yapılmayacak. Pi yalnızca laptopta eğitilen modeli (C2sn) çalıştırıp kullanıcının durumuna göre anlık yüz ifadesi gösterecek ("minik robotik dost"). Pi'de gerekenler: kurulum + MediaPipe kontrolü, "sadece yüz" tam ekran modu, açılışta kendiliğinden başlama, hız/göz yumuşatması kontrolü. Etiket paneli/pynput Pi'de gerekmez.
     - Laptop: USB-C (Thunderbolt) ve HDMI çıkışı çalışmıyor; Windows 31.07.2026'da kurulmuş, o tarihten beri harici monitör hiç tanınmamış → HP sürücüleri (chipset, Thunderbolt, grafik, BIOS) eksik olabilir; HP Support Assistant önerildi.
 
+32. **(5 Aralık) Kod temizliği + kod haritası** (kullanıcı: "hoca kodunda ne yazdın, şu nerede diyecek; temiz, net kod").
+    - Yedek: git etiketi `temizlik_oncesi_20261205`.
+    - Kaldırılanlar (hiç kullanılmamıştı; 19 kaydın hepsi panelle): `collect.py` (talimatlı mod) + `config.COLLECT_*`; serbest modda kayıt ve 1–4 elle etiket tuşları; `--collect`, `--no-record`, `--deneme`, `--no-preview` argümanları; YOLO'nun ultralytics yedek yolu (`YOLO_BACKEND`, `YOLO_MODEL_PATH`); modellerin kullanmadığı `yaw_ratio/pitch_ratio/dyaw/dpitch` (CSV sütunları ve `Calibration.yaw/pitch`; eski kayıtlarda duruyor, kod sütunları adla okuduğu için sorun yok); `SAVE_IMAGES/SAVE_LANDMARKS`; `FaceFeatures.participant_box`, `YoloResult.age`, `Camera.reconnects`; `PROJE_NOTLARI.md`, `paylasim_paketi.py` (GitHub'la gereksiz), `egitim/egit_csv.py` (egit_zaman ile aynı iş).
+    - `main.py`: iki mod — canlı mod (`run_live`, kayıt yok; tuşlar q k b l p d) ve `--panel --kisi` (kayıt). `DataLogger` yalnız panel için (her zaman `logs_bekleyen/`). `beep` panel.py'de. `faces.put_center` (önceden `_put_center`). `IMAGE_EVERY_SEC = 0.5` (önceden "2 sn'de bir" yazan belgeler düzeltildi). Yanlış yorumlar düzeltildi (data_logger sütun açıklaması eski numaralamaydı; veri_yonet etiket-degistir örneği).
+    - `paketi_guncelle.py` dosya listesini artık `git ls-files`'tan alıyor.
+    - Yeni `KOD_HARITASI.md`: 3 yolculuk (veri seti çekme / model öğrenme / canlı karar) adım adım dosya → fonksiyon + ders konuları tablosu. README §6 ve rehber §11 buna işaret ediyor. Kılavuz (bölüm 4.2, 5, 6, 7.1, 8, 9, 11, dosyalar) ve rapor güncellendi.
+    - Test: kamerasız uçtan uca (sahte kamera + zamanlı tuşlar, geçici klasör): panel kaydı (.1., .2., .9., .3., ESC→D) ve canlı mod (hiç dosya yazmadı) geçti; 7 modelin hepsi canlı yoldan çalıştı; veri_yonet gerçek veride çalışıyor.
+
 ## 4. Şu anki durum
 
 - Kod Windows'ta hazır. Testlerin hepsi **kamerasız** yapıldı: kayıtlı kareler + sahte kamera ve tuşlar, ayrıca kuralların birim testleri.
@@ -227,23 +235,7 @@ Raspberry Pi 5 + kamera modülü + ekranla çalışan bir **odak takip sistemi**
 
 ## 7. Dosya haritası
 
-| Dosya | Görevi |
-|---|---|
-| `main.py` | Ana program, 30 sn tarama kalibrasyonu, serbest mod, argümanlar (`--collect --kisi --deneme --windowed --no-record --recalibrate`), katılımcı kodu kontrolü |
-| `panel.py` | Etiket paneli (varsayılan): .1. .2. .3. .4. kombinasyonları, bölümler, .9. silme, kuyruk kırpma |
-| `phone_detector.py` | YOLO11n telefon + kişi tespiti, arka plan iş parçacığı |
-| `overlay.py` | Landmark / iris / baş-bakış okları / YOLO kutuları çizimi |
-| `collect.py` | Yönlendirmeli toplama modu (talimat ekranı, bip, `r`/ESC, yazma görevi) |
-| `config.py` | Tüm eşikler, 3 etiket + 5 iç durum eşlemesi, `COLLECT_PROTOCOL`, klasörler (`logs`, `logs_deneme`, `logs_silinen`) |
-| `focus_detector.py` | MediaPipe Face Landmarker: baş açıları, iris → göz açısı, bakış = baş + göz, blendshape'ler |
-| `state_classifier.py` | `Calibration.from_sweep` (yüzdelik + pay), kurallar (göz → baş → uyuklama), 1 sn çoğunluk yumuşatması |
-| `data_logger.py` | `labels.csv`, kareler (`frames/<no>_<ETIKET>/<kisi>_<gorevno>_<gorev>_<ms>.jpg + .npy`), `session_info.json`, `invalidate()` |
-| `veri_yonet.py` | Kayıt listeleme, silme, geri alma, etiket değiştirme, taşıma |
-| `camera.py` | Pi'de Picamera2, Windows'ta OpenCV + DSHOW, siyah/donmuş kare algılama ve yeniden bağlanma |
-| `faces.py` | Gülen, kızgın ve şaşkın yüz çizimi |
-| `*.bat` | Çift tıklanan başlatıcılar |
-| `Odak_Buddy_Kullanim_ve_Kayit_Kilavuzu.docx` | Kullanıcı kılavuzu (değişiklikte güncellenmeli) |
-| `PROJE_NOTLARI.md`, `README.md` | Notlar |
+Güncel harita: kök klasördeki KOD_HARITASI.md (dosya → fonksiyon, üç yolculuk, ders konuları).
 
 ## 8. Claude için çalışma kuralları
 

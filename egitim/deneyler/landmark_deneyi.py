@@ -91,7 +91,7 @@ def yuz_boyu_orani(yb, y, groups):
 
 
 def zaman_penceresiyle():
-    """2 sn pencere (C2sn) + landmark olculeri. Landmark yalnizca fotografli karelerde (~2 sn'de bir) kayitli:
+    """2 sn pencere (C2sn) + landmark olculeri. Landmark yalnizca fotografli karelerde (yarim saniyede bir) kayitli:
     o kareler icin pencere olcum veri setinden hesaplanir. Hepsi ayni fotografli karelerde karsilastirilir."""
     from sklearn.model_selection import GroupKFold
     import egit_zaman as z

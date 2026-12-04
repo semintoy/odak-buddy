@@ -116,6 +116,14 @@ def evaluate(name, make, X, y, groups, dev, test, folds):
           f"TEST dogruluk {res['test']['dogruluk']:.3f} F1 {res['test']['makro_f1']:.3f}", flush=True)
 
 
+def evaluate_A(rows, y, groups, dev, test):
+    a = np.array([int(r["kural_tahmin"]) for r in rows])
+    np.save(SONUC / "tahminler_A.npy", a)
+    resA = {"cv": metrics(y[dev], a[dev], groups[dev]), "test": metrics(y[test], a[test], groups[test])}
+    save("A", resA)
+    print(f"== A: CV dogruluk {resA['cv']['dogruluk']:.3f} | TEST dogruluk {resA['test']['dogruluk']:.3f}")
+
+
 def main():
     secim = [a.upper() for a in sys.argv[1:]] or ["A", "B", "BK", "C", "CK"]
     SONUC.mkdir(parents=True, exist_ok=True)
@@ -137,14 +145,6 @@ def main():
     for ad, (make, X) in adaylar.items():
         if ad in secim:
             evaluate(ad, make, X, y, groups, dev, test, folds)
-
-
-def evaluate_A(rows, y, groups, dev, test):
-    a = np.array([int(r["kural_tahmin"]) for r in rows])
-    np.save(SONUC / "tahminler_A.npy", a)
-    resA = {"cv": metrics(y[dev], a[dev], groups[dev]), "test": metrics(y[test], a[test], groups[test])}
-    save("A", resA)
-    print(f"== A: CV dogruluk {resA['cv']['dogruluk']:.3f} | TEST dogruluk {resA['test']['dogruluk']:.3f}")
 
 
 if __name__ == "__main__":

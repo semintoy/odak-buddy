@@ -101,7 +101,7 @@ MODELLER = {
                  "Doku: göz şeridi ve yüzden HOG, gözlerden LBP histogramı. Yüz yoksa Haar cascade (Viola-Jones) ile aranır.",
                  "YOLO bilgisi (telefon güveni, kişi var mı) eklenir. B+K: taramaya göre 9 bağıl açı.",
                  "Ölçekleme + PCA (HOG 40+40, LBP 20 boyut) → SVM → 4 etiket. Ekranda son 1 sn çoğunluk oyu."],
-        egitim=["Veri: 19 kişinin elle etiketli 6.604 fotoğrafı (her ~2 sn'de bir kaydedilen kareler).",
+        egitim=["Veri: 19 kişinin elle etiketli 6.604 fotoğrafı (yarım saniyede bir kaydedilen kareler).",
                 "Bölme: 3 test kişisi (K001, K005, K014) ayrı; kalan 16 kişide kişi bazında 4 katlı çapraz doğrulama.",
                 "SVM: C = 10, gamma = scale, sınıf ağırlıkları dengeli. Son model 16 kişinin tamamıyla eğitildi.",
                 "Komut: `python egitim/veri_hazirla.py` (öznitelikler) → `python egitim/egit_klasik.py B BK`."],
@@ -341,7 +341,7 @@ def dene_bat(klasor, ad):
         "echo  2) Dene: ekrana bak (gulen), saga/sola bak (kizgin), telefona bak (kizgin), kameradan cik (saskin).",
         "echo  3) Bitince program penceresinde ESC veya q.",
         "echo  !! Bu siyah pencereyi X ile KAPATMA !!", "echo.",
-        f"python main.py --windowed --no-record --karar {ad}", "echo.", "pause"])
+        f"python main.py --windowed --karar {ad}", "echo.", "pause"])
 
 
 EGIT_KOMUT = {

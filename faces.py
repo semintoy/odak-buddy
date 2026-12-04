@@ -27,7 +27,7 @@ def draw_face(canvas, kind, subtitle=""):
         _FACE_CACHE[key] = _render_face(np.empty_like(canvas), kind)
     canvas[:] = _FACE_CACHE[key]
     if subtitle:
-        _put_center(canvas, subtitle, int(h * 0.93), 0.7, (200, 200, 200))
+        put_center(canvas, subtitle, int(h * 0.93), 0.7, (200, 200, 200))
     return canvas
 
 
@@ -66,11 +66,11 @@ def _render_face(canvas, kind):
         cv2.ellipse(canvas, (cx, cy + int(r * 0.45)), (int(r * 0.17), int(r * 0.24)),
                     0, 0, 360, INK, t, cv2.LINE_AA)
 
-    _put_center(canvas, TEXTS[kind], int(h * 0.86), 1.1, COLORS[kind])
+    put_center(canvas, TEXTS[kind], int(h * 0.86), 1.1, COLORS[kind])
     return canvas
 
 
-def _put_center(img, text, y, scale, color):
+def put_center(img, text, y, scale, color):
     font = cv2.FONT_HERSHEY_SIMPLEX
     th = 2
     (tw, _), _ = cv2.getTextSize(text, font, scale, th)
@@ -113,7 +113,7 @@ def compose(canvas, cam_img, big, face=None, lines=()):
         region[:] = BG
         rh = region.shape[0]
         for i, (text, scale, color) in enumerate(lines):
-            _put_center(region, text, int(rh * 0.42) + i * int(48 * scale + 10), scale, color)
+            put_center(region, text, int(rh * 0.42) + i * int(48 * scale + 10), scale, color)
     if not big:
         canvas[TOP_BAR:, :] = region
     if big:

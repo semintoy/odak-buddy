@@ -1,4 +1,4 @@
-"""Proje ayarlari. Esik degerlerini burada ayarla."""
+"""Projenin butun ayarlari tek yerde: klasorler, kamera, etiketler, esikler, kayit, panel."""
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -13,9 +13,7 @@ DENEME_KISI = "K00"                          # bu kodla yapilan kayit her zaman 
 
 # --- YOLO (telefon + kisi tespiti) ---
 YOLO_ENABLED = True
-YOLO_MODEL_PATH = BASE_DIR / "models" / "yolo11n.pt"   # Ultralytics YOLO11 nano, COCO
-YOLO_ONNX_PATH = BASE_DIR / "models" / "yolo11n.onnx"  # ayni model, ONNX (imgsz 320)
-YOLO_BACKEND = "onnx"      # "onnx": OpenCV DNN (PyTorch gerekmez, Pi icin) | "ultralytics"
+YOLO_ONNX_PATH = BASE_DIR / "models" / "yolo11n.onnx"  # YOLO11 nano (COCO), ONNX bicimi, giris 320
 YOLO_IMGSZ = 320           # giris boyutu (kucuk = hizli; Pi icin 320 onerilir)
 YOLO_MIN_CONF = 0.30       # bunun altindaki kutular hic dikkate alinmaz
 YOLO_EVERY_SEC = 0.25      # YOLO en fazla saniyede 4 kez calisir (ayri is parcaciginda)
@@ -114,17 +112,15 @@ SLEEP_SECONDS = 1.5
 # Yuz bu kadar saniye gorunmezse KISI_YOK
 ABSENT_SECONDS = 2.0
 
-# Kamera goruntusu aynalanmis mi? (Picamera2 varsayilan: hayir)
-# Not: sag/sol yonu artik kalibrasyondan otomatik bulunuyor.
+# Kamera goruntusu aynalanmis mi? Aynaliysa sag/sol ters olculur. (Picamera2 ve laptop kamerasi: hayir)
 MIRRORED = False
 
-# --- Yumusatma ---
 # --- Karar: ekrandaki yuzu hangi model belirlesin? (model_karar.py, Modeller/ klasoru) ---
-# "C2sn" = 13 olcum + son 2 sn, Random Forest (dogrulama %93,4). "A" = eski kurallar (%81,3).
+# "C2sn" = 13 olcum + son 2 sn, Random Forest (en iyisi). "A" = elle yazilmis kurallar.
 # Digerleri (sunumda gostermek icin): "B", "BK", "C", "CK", "D". main.py --karar ile de secilir.
 KARAR_MODELI = "C2sn"
 
-# Ekrandaki durum, son SMOOTH_WINDOW_SEC icindeki cogunluk etiketine gore secilir
+# Yumusatma: ekrandaki durum son SMOOTH_WINDOW_SEC icindeki cogunluk kararina gore secilir
 SMOOTH_WINDOW_SEC = 1.0
 
 # --- Kalibrasyon ---
@@ -134,76 +130,22 @@ CALIBRATION_SETTLE_SEC = 1.0      # ilk 1 sn (yerlesme) atlanir
 CALIBRATION_MIN_SAMPLES = 60      # yuz bu kadar kare gorunmeden kalibrasyon bitmez
 CALIBRATION_TRIM_PERCENT = 1.0    # en uctaki %1'lik ornekler atilir (anlik sapmalar)
 
-# --- Veri kaydi ---
-LOG_HZ = 5                 # CSV'ye saniyede kac satir yazilsin
-SAVE_IMAGES = True         # Etiket klasorlerine ornek kare kaydet
-IMAGE_EVERY_SEC = 2.0      # Kac saniyede bir kare kaydedilsin
-SAVE_LANDMARKS = True      # Her kaydedilen kare icin 478x3 landmark .npy kaydet
+# --- Veri kaydi (etiket paneli) ---
+LOG_HZ = 5                 # labels.csv'ye saniyede kac satir yazilsin
+IMAGE_EVERY_SEC = 0.5      # kac saniyede bir fotograf (+ 478x3 yuz noktasi .npy) kaydedilsin
 JPEG_QUALITY = 85
 
-# --- Etiket paneli (--panel): kisi durumunu .1. .2. .3. .4. ile kendisi etiketler ---
-# Tus -> (gorev id, veri setindeki etiket, ekranda yazan ad, yuz, hazirlik sn)
+# --- Etiket paneli (main.py --panel): kisi durumunu .1. .2. .3. .4. ile kendisi etiketler ---
+# Tus -> gorev id, veri setindeki etiket, ekranda yazan ad, hazirlik sn
 # hazirlik: komuttan sonra bu kadar sure kaydedilmez (kisi pozisyon alir)
 PANEL_LABELS = {
-    "1": dict(id="p1_odakli", etiket=CLASS_FOCUSED, ad="ODAKLI CALISIYOR", yuz="happy",
-              hazirlik=1.5),
+    "1": dict(id="p1_odakli", etiket=CLASS_FOCUSED, ad="ODAKLI CALISIYOR", hazirlik=1.5),
     "2": dict(id="p2_dikkat", etiket=CLASS_DISTRACTED, ad="DIKKAT DAGINIK (baska yere bakiyor)",
-              yuz="angry", hazirlik=1.5),
+              hazirlik=1.5),
     "3": dict(id="p3_asagi", etiket=CLASS_DOWN,
-              ad="DIKKAT DAGINIK (asagi: telefon / uyuklama)", yuz="angry", hazirlik=2.0),
-    "4": dict(id="p4_yok", etiket=CLASS_ABSENT, ad="EKRANDA YOK", yuz="surprised",
-              hazirlik=4.0),
+              ad="DIKKAT DAGINIK (asagi: telefon / uyuklama)", hazirlik=2.0),
+    "4": dict(id="p4_yok", etiket=CLASS_ABSENT, ad="EKRANDA YOK", hazirlik=4.0),
 }
 PANEL_COMBO_TIMEOUT_SEC = 2.0   # . rakam . bu sure icinde yazilmali
 PANEL_TAIL_TRIM_SEC = 1.5       # bolum bitince son 1,5 sn atilir (kisi komut yazarken)
 PANEL_PREV_CHAR_SEC = 1.0       # noktadan hemen once harf/rakam yazildiysa komut sayilmaz ("2.1.3")
-
-# --- Yonlendirmeli veri toplama (--collect) ---
-COLLECT_IMAGE_EVERY_SEC = 0.5   # toplama modunda daha sik kare (egitim verisi)
-# Her gorev: id, etiket, talimat, (metin), hazirlik sn (kayit yok, kisi pozisyon alir), sure sn.
-# Not: OpenCV Turkce harf (s, g, i, o, u, c) cizemez, metinler ASCII.
-_OKUMA = ("Odak takibi icin bir kamera, kisinin nereye baktigini her saniye olcer. "
-          "Kisi ekrana bakiyorsa sistem onu odakli kabul eder ve ekranda gulen bir yuz gosterir. "
-          "Kisi telefona bakarsa ya da basini cevirirse yuz kizar. Kisi masadan kalkarsa "
-          "yuz sasirir. Bu calismada toplanan veriler, sistemi daha dogru hale getirmek icin "
-          "kullanilacaktir. Lutfen bu metni normal hizinda, sonuna kadar oku.")
-COLLECT_PROTOCOL = [
-    dict(id="okuma", etiket=CLASS_FOCUSED, talimat="Asagidaki metni sessizce oku",
-         metin=_OKUMA, hazirlik=1.5, sure=30),
-    dict(id="yazma", etiket=CLASS_FOCUSED,
-         talimat="Asagidaki cumleyi KLAVYEYE BAKARAK yaz (Turkce harf kullanma)",
-         metin="bugun hava cok guzel ve ben derse odaklaniyorum", yazma=True,
-         hazirlik=1.5, sure=25),
-    dict(id="ekran_tara", etiket=CLASS_FOCUSED,
-         talimat="Ekranin farkli yerlerine bak: koseler, kenarlar, orta",
-         hazirlik=1.5, sure=15),
-    dict(id="bas_saga", etiket=CLASS_DISTRACTED,
-         talimat="Basini SAGA cevir, odada bir seye bak. Bip sesinde ekrana don",
-         hazirlik=2.0, sure=15),
-    dict(id="bas_sola", etiket=CLASS_DISTRACTED,
-         talimat="Basini SOLA cevir, odada bir seye bak. Bip sesinde ekrana don",
-         hazirlik=2.0, sure=15),
-    dict(id="goz_saga", etiket=CLASS_DISTRACTED,
-         talimat="Basini OYNATMADAN sadece GOZLERINLE saga, ekranin disina bak",
-         hazirlik=2.0, sure=10),
-    dict(id="goz_sola", etiket=CLASS_DISTRACTED,
-         talimat="Basini OYNATMADAN sadece GOZLERINLE sola, ekranin disina bak",
-         hazirlik=2.0, sure=10),
-    dict(id="telefon", etiket=CLASS_DOWN,
-         talimat="Telefonunu al ve ona bak (yoksa kucagina bak). Bip sesinde ekrana don",
-         hazirlik=3.0, sure=25),
-    dict(id="yukari", etiket=CLASS_DISTRACTED,
-         talimat="Tavana / yukari bak, dusunuyormus gibi. Bip sesinde ekrana don",
-         hazirlik=2.0, sure=10),
-    dict(id="uyuklama", etiket=CLASS_DOWN,
-         talimat="Gozlerini kapat, uyukluyormus gibi basini hafif dusur. Bip sesinde ac",
-         hazirlik=2.0, sure=15),
-    dict(id="ekran_tara2", etiket=CLASS_FOCUSED,
-         talimat="Tekrar ekrana don, ekranin farkli yerlerine bak",
-         hazirlik=1.5, sure=15),
-    dict(id="kisi_yok", etiket=CLASS_ABSENT,
-         talimat="Kalk ve kameranin gorus alanindan cik. Bip sesinde geri gel",
-         hazirlik=5.0, sure=20),
-    dict(id="okuma2", etiket=CLASS_FOCUSED, talimat="Geri geldin! Metni tekrar oku",
-         metin=_OKUMA, hazirlik=3.0, sure=20),
-]

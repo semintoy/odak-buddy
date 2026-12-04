@@ -11,7 +11,7 @@ ham kareden etiket tahmini. Transfer ogrenme: tum ag ince ayarlanir.
 - Bellek: kareler diskten gerektikce okunur (memmap), hepsi bir kerede RAM'e kopyalanmaz.
 
 Once:  python egitim/veri_hazirla.py
-Sonra: python egitim/egit_cnn.py   (16 kisiyle bu bilgisayarda ~1 saat)
+Sonra: python egitim/egit_cnn.py   (19 kisiyle bu bilgisayarda ~1 saat)
 """
 import csv
 import json

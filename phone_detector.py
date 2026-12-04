@@ -1,15 +1,18 @@
-"""YOLO ile telefon ve kisi tespiti (Ultralytics YOLO11n, COCO veri setiyle egitilmis).
+"""YOLO ile telefon ve kisi tespiti (YOLO11n, COCO veri setiyle egitilmis hazir model).
 
 - COCO siniflari: 0 = person (kisi), 67 = cell phone (cep telefonu).
+- Model ONNX bicimindedir ve OpenCV'nin DNN modulu ile calisir: PyTorch gerekmez (Pi icin).
 - Ana dongu yavaslamasin diye YOLO ayri bir is parcaciginda (thread) calisir: ana dongu her
-  karede en yeni kareyi birakir, YOLO bostaysa onu isler. Sonuc birkac kare gecikmeli gelir
-  (YOLO_EVERY_SEC kadar), bu odak takibi icin yeterlidir.
-- ultralytics kurulu degilse ya da model yuklenemezse sessizce kapanir (ok=False);
-  program YOLO'suz calismaya devam eder.
+  karede en yeni kareyi birakir, YOLO bostaysa onu isler. Sonuc en fazla YOLO_EVERY_SEC
+  gecikmeli gelir; odak takibi icin yeterli.
+- Model yuklenemezse YOLO kapanir (ok=False) ve program YOLO'suz calismaya devam eder.
 """
 import threading
 import time
 from dataclasses import dataclass, field
+
+import cv2
+import numpy as np
 
 import config
 
@@ -26,13 +29,11 @@ class OnnxYolo:
     """
 
     def __init__(self, path, imgsz):
-        import cv2
-        self.cv2 = cv2
         self.net = cv2.dnn.readNetFromONNX(str(path))
         self.imgsz = imgsz
 
     def predict(self, frame, conf, classes):
-        cv2, np = self.cv2, __import__("numpy")
+        """[(sinif, guven, x1, y1, x2, y2)] piksel koordinatinda."""
         h, w = frame.shape[:2]
         s = self.imgsz / max(h, w)
         nh, nw = int(round(h * s)), int(round(w * s))
@@ -66,7 +67,6 @@ class YoloResult:
     phone_boxes: list = field(default_factory=list)    # [(x1, y1, x2, y2, guven)] piksel
     person_boxes: list = field(default_factory=list)
     infer_ms: float = 0.0        # son tahminin suresi
-    age: float = 0.0             # sonucun yasi (sn)
 
 
 class PhoneDetector:
@@ -79,22 +79,14 @@ class PhoneDetector:
         self._stop = False
         if not config.YOLO_ENABLED:
             return
-        self.backend = None
         try:
-            if config.YOLO_BACKEND == "onnx" and config.YOLO_ONNX_PATH.exists():
-                self.model = OnnxYolo(config.YOLO_ONNX_PATH, config.YOLO_IMGSZ)
-                self.backend = "onnx (OpenCV DNN)"
-            else:
-                from ultralytics import YOLO
-                self.model = YOLO(str(config.YOLO_MODEL_PATH))
-                self.backend = "ultralytics (PyTorch)"
+            self.model = OnnxYolo(config.YOLO_ONNX_PATH, config.YOLO_IMGSZ)
             self.ok = True
         except Exception as e:
             print(f"[yolo] kapali ({e})")
             return
-        self._thread = threading.Thread(target=self._loop, daemon=True)
-        self._thread.start()
-        print(f"[yolo] yuklendi: {self.backend} (telefon + kisi tespiti)")
+        threading.Thread(target=self._loop, daemon=True).start()
+        print("[yolo] yuklendi: YOLO11n ONNX, OpenCV DNN (telefon + kisi tespiti)")
 
     def submit(self, frame):
         """Ana donguden: en yeni kareyi birak (kopyalanmaz; kareler her okumada yenidir)."""
@@ -109,8 +101,7 @@ class PhoneDetector:
             age = time.time() - self._result_t
         if not self.ok or age > config.YOLO_MAX_AGE_SEC:
             return YoloResult(ok=False)
-        return YoloResult(True, r.phone_conf, r.person_count, r.phone_boxes, r.person_boxes,
-                          r.infer_ms, age)
+        return r
 
     def _loop(self):
         last = 0.0
@@ -125,7 +116,7 @@ class PhoneDetector:
                 continue
             last = time.time()
             try:
-                dets = self.detect(frame)
+                dets = self.model.predict(frame, config.YOLO_MIN_CONF, [PERSON, PHONE])
             except Exception as e:
                 print(f"[yolo] tahmin hatasi: {e}")
                 continue
@@ -140,15 +131,6 @@ class PhoneDetector:
             res.person_count = len(res.person_boxes)
             with self._lock:
                 self._result, self._result_t = res, time.time()
-
-    def detect(self, frame):
-        """[(sinif, guven, x1, y1, x2, y2)] - iki arka uc icin ayni bicim."""
-        if isinstance(self.model, OnnxYolo):
-            return self.model.predict(frame, config.YOLO_MIN_CONF, [PERSON, PHONE])
-        r = self.model.predict(frame, imgsz=config.YOLO_IMGSZ, conf=config.YOLO_MIN_CONF,
-                               classes=[PERSON, PHONE], verbose=False)[0]
-        return [(int(c), float(p), *xyxy) for xyxy, c, p in
-                zip(r.boxes.xyxy.tolist(), r.boxes.cls.tolist(), r.boxes.conf.tolist())]
 
     def close(self):
         self._stop = True

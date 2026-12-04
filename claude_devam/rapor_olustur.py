@@ -381,17 +381,18 @@ H("2.3 Mimari", 2)
 IMG("sekil1_akis.png", 16.5, "Sistemin veri akışı. MediaPipe ana döngüde, YOLO ayrı bir iş parçacığında çalışır.")
 CAP("Yazılım modülleri")
 T(["Modül", "Görevi"], [
-    ["main.py", "Ana program: argümanlar, 30 sn kalibrasyon, serbest mod, oturum sonu taşıma"],
+    ["main.py", "Ana program: 30 sn kalibrasyon; canlı mod (kayıt yok) ya da etiket paneli; oturum sonu taşıma"],
     ["camera.py", "Kamera soyutlaması: Picamera2 / OpenCV-DSHOW, siyah/donmuş kare tespiti, yeniden bağlanma"],
     ["focus_detector.py", "MediaPipe çıkarımı; baş açıları, iris → göz açısı, bakış; YOLO sonucunu ekler"],
     ["phone_detector.py", "YOLO11n ile kişi ve cep telefonu tespiti (arka plan iş parçacığı)"],
     ["state_classifier.py", "Kalibrasyon (yüzdelik + pay), kurallar, 1 sn çoğunluk yumuşatması"],
     ["overlay.py", "Yüz ağı, iris, baş/bakış okları, YOLO kutularının çizimi"],
     ["panel.py", "Etiket paneli (.1.–.4., .9., .0.), oturum sonu seçim ekranı"],
-    ["collect.py", "Talimatlı veri toplama modu (13 görev)"],
     ["data_logger.py", "CSV, JPG, .npy, .yolo.json, oturum bilgisi; geçersiz bölüm yönetimi"],
     ["veri_yonet.py", "Kayıtları listeleme, silme/geri alma, etiket düzeltme, taşıma"],
     ["faces.py", "Yüz ifadeleri ve ekran düzeni"],
+    ["model_karar.py, Modeller/*/canli.py", "Ekrandaki yüzü belirleyen modelin seçilmesi ve canlı tahmin"],
+    ["egitim/", "Veri hazırlama, öznitelikler (ozellikler.py), model eğitimleri, deneyler"],
     ["config.py", "Tüm eşikler ve ayarlar (Ek A)"],
 ], [4.2, 12.4])
 
@@ -552,11 +553,7 @@ B([
     "**Bölümler:** her etiket değişikliği yeni bir bölüm (gorev_no) başlatır; bölümler tek tek silinip geri alınabilir.",
 ])
 IMG("sekil4_panel.png", 16, "Etiket paneli: solda landmark'lı kamera görüntüsü, sağda etiketin yüz ifadesi, üstte komutlar ve etiket başına toplanan süreler.")
-H("6.2 Talimatlı mod", 2)
-P("Alternatif olarak program kişiye 13 görevi sırayla verir (metni oku, klavyeye bakarak yaz, başını sağa çevir, "
-  "yalnızca gözle sola bak, telefona bak, uyukluyormuş gibi yap, kalk ve git …) ve etiketi talimattan yazar "
-  "(~4,5 dk). Her görevin ilk 1,5–5 sn'si kaydedilmez; uyulmayan görev `r` ile tekrarlanır.")
-H("6.3 Oturum yönetimi ve veri bütünlüğü", 2)
+H("6.2 Oturum yönetimi ve veri bütünlüğü", 2)
 B([
     "Kayıt sürerken her şey önce `logs_bekleyen/` klasörüne yazılır; ESC sonrası seçime göre `logs/` (gerçek veri "
     "seti), `logs_deneme/` ya da `logs_silinen/` klasörüne taşınır. Program seçimsiz kapanırsa (elektrik, kamera "
@@ -568,7 +565,7 @@ B([
     "Deneme kodu **K00** her zaman deneme sayılır ve gerçek veri setine alınamaz. Katılımcı kodu K\\d{2,3} biçiminde "
     "olmak zorundadır; aynı kod tekrar kullanılırsa program uyarır.",
 ])
-H("6.4 Kayıt protokolü", 2)
+H("6.3 Kayıt protokolü", 2)
 P("Katılımcılar arasında tutarlılık için kişi başı ~10 dk'lık bir senaryo önerilmiştir: .1. 4 dk (okuma, yazma, "
   "ekranı tarama), .2. 2 dk (sağa/sola/yukarı bakma, yandakiyle konuşma), .3. 2 dk (telefon kucakta ve masada, "
   "uyuklama), .4. 1 dk (kalkıp gitme), .1. 1 dk. Işık ve kamera konumu oturumlar boyunca sabit tutulur.")
@@ -589,19 +586,19 @@ CODE([
     "logs_deneme/  logs_bekleyen/  logs_silinen/",
 ])
 B([
-    "**.jpg**: ham kamera karesi (JPEG kalite 85), panel/talimatlı modda 0,5 sn'de bir.",
+    "**.jpg**: ham kamera karesi (JPEG kalite 85), 0,5 sn'de bir.",
     "**.npy**: aynı karenin 478×3 normalize landmark dizisi (x, y görüntüye oranlı; z göreli derinlik).",
     "**.yolo.json**: telefon ve kişi kutuları [x1, y1, x2, y2, güven] (piksel).",
 ])
 CAP("labels.csv başlıca sütunları")
 T(["Sütun", "Açıklama"], [
-    ["kisi, mod, gorev, gorev_no, gecerli", "Katılımcı; panel/toplama; bölüm adı ve no; 0 = silinmiş bölüm"],
+    ["kisi, mod, gorev, gorev_no, gecerli", "Katılımcı; kayıt yöntemi (panel); bölüm adı ve no; 0 = silinmiş bölüm"],
     ["elle_etiket_no, elle_etiket, elle_ana_etiket", "**Gerçek etiket** (insan); 4'lü ve 3'lü"],
     ["etiket_no, etiket, ana_etiket, detay, anlik_detay, reason", "Kural tabanlı sistemin kararı ve nedeni"],
     ["gaze_yaw_deg, gaze_pitch_deg", "Bakış açısı (baş + göz), derece"],
     ["eye_yaw_deg, eye_pitch_deg, eyes_valid", "Gözün baş içindeki açısı; iris ölçümü geçerli mi"],
     ["yaw_deg, pitch_deg, roll_deg", "Baş açıları"],
-    ["yaw_ratio, pitch_ratio, dyaw, dpitch", "Basit geometrik baş ölçüleri (karşılaştırma)"],
+    ["yaw_ratio, pitch_ratio, dyaw, dpitch", "Basit geometrik baş ölçüleri; yalnızca 5 Aralık öncesi kayıtlarda (hiçbir model kullanmadığı için kaldırıldı)"],
     ["blink_left, blink_right, look_down, eyes_closed_long", "Blendshape göz ölçüleri"],
     ["yolo_ok, phone_conf, person_count, other_persons, other_phones", "YOLO sonuçları (yalnızca katılımcı; arka plandakiler ayrı sayılır)"],
     ["face_present, timestamp, datetime, image_file", "Diğer"],
@@ -923,7 +920,7 @@ if _L:
         "**Koşul:** yüz büyüklüğü kameranın uzaklığına bağlıdır. Kişiye göre oranlamak (oturum ortancasına bölmek) denendi "
         "ve daha kötü çıktı (16 kişilik deneyde %92,6); bütün kayıtlar aynı kamera konumundan yapıldığı için mutlak değer kullanılır. Pi "
         "kamerası laptop kamerasının yerine (aynı yükseklik ve uzaklık) konmalıdır.",
-        "**Sınırlama:** landmark'lar yalnızca fotoğraflı karelerde (~2 sn'de bir) saklandığı için C2snL 6.604 kareyle "
+        "**Sınırlama:** landmark'lar yalnızca fotoğraflı karelerde (yarım saniyede bir) saklandığı için C2snL 6.604 kareyle "
         "eğitilebildi; ölçümler kayıtların her satırına yazılırsa üç kat daha çok veriyle eğitilebilir.",
     ])
     P("**Sonuç:** Ham landmark'ları modele vermek katkı sağlamazken, landmark'lardan geometrik olarak anlamlı ölçümler "
@@ -969,7 +966,7 @@ T(["Sorun", "Neden", "Çözüm"], [
      "Önce 4 noktalı, sonra 30 sn ekran + klavye taraması; yüzdelik + pay ile bölge"],
     ["Yalnızca gözle yana bakmanın kaçırılması", "Karar yalnızca baş yönüne dayanıyordu", "İris tabanlı göz açısı; bakış = baş + göz"],
     ["Ekrana/klavyeye bakarken ara ara kızgın yüz", "İris titreşimi, dar paylar", "Göz açısı yumuşatma, paylar 5° → 7°; etiketi insan verir"],
-    ["Etiketlerin güvenilirliği", "Kural sistemi hata yapabilir", "Etiket paneli / talimatlı mod; geçiş tamponları; .9. ile silme"],
+    ["Etiketlerin güvenilirliği", "Kural sistemi hata yapabilir", "Etiketi insan verir (etiket paneli); geçiş tamponları; .9. ile silme"],
     ["Rakam tuşlarına yanlışlıkla basma", "Kişi çalışırken yazı yazıyor", "Nokta–rakam–nokta kombinasyonu + önceki karakter kuralı"],
     ["Kişi başını tamamen çevirince \"kişi yok\"", "Yüz bulunamıyor", "YOLO kişi tespiti → YUZ_DONUK (dikkat dağınık)"],
     ["Arka plandaki insanların sayılması", "Kayıtlar sınıfta yapıldı; YOLO arkadaki kişileri de buluyordu", "Katılımcı filtresi (yüz içeren / büyük ve ortadaki kutu), yakındaki telefonlar"],

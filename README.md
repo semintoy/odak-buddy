@@ -129,7 +129,7 @@ logs/session_20261203_120457_K001/
 ├── labels.csv            saniyede 5 satır: elle etiket + 13 ölçüm + programın tahmini
 ├── session_info.json     cihaz, kamera, kalibrasyon, silinen bölümler
 ├── calibration_*.csv     30 sn taramanın ölçümleri
-└── frames/1_ODAKLI/...jpg   2 saniyede bir fotoğraf (+ .npy: 478x3 landmark)
+└── frames/1_ODAKLI/...jpg   yarım saniyede bir fotoğraf (+ .npy: 478x3 landmark)
 ```
 
 ### Kalite kontrol
@@ -219,23 +219,17 @@ Ayrı ayrı süreler: MediaPipe ~13 ms, karar modeli ~2 ms. YOLO ayrı iş parç
 
 ## 6. Kod haritası: neye nerede bakılır?
 
+Ayrıntılı harita **[KOD_HARITASI.md](KOD_HARITASI.md)** dosyasında: her adımın hangi dosyada ve hangi fonksiyonda olduğunu, ders konularının (CLAHE, Otsu, HOG, LBP, solvePnP, Laplacian, YOLO, PCA+SVM, Random Forest, CNN…) kodun neresinde geçtiğini gösterir. Kısaca:
+
 | Soru | Dosya |
 |---|---|
-| Program nereden başlıyor? | `main.py`: kamera, tarama, ekran, argümanlar |
-| Yüz noktaları ve açılar nasıl hesaplanıyor? | `focus_detector.py`: MediaPipe, iris → göz açısı (`_eye_gaze`), baş açıları, YOLO'yu birleştirme, katılımcı filtresi |
-| Telefon tespiti? | `phone_detector.py`: YOLO11n ONNX, ayrı iş parçacığı |
-| 30 sn kalibrasyon ve kurallar (model A)? | `state_classifier.py`: `Calibration.from_sweep`, `raw_label` |
-| Canlı karar modeli nasıl seçiliyor? | `model_karar.py` + `Modeller/<model>/canli.py` |
-| **Veri seti kaydı** nerede? | `panel.py` (etiket paneli, `.1.` komutları), `data_logger.py` (`labels.csv`, fotoğraflar, `.npy`) |
-| Talimatlı kayıt modu? | `collect.py` (`--collect`) |
-| Kayıt silme / düzeltme? | `veri_yonet.py`, `kare_incele.py` |
-| **Laplacian (bulanıklık)?** | `egitim/ozellikler.py` → `netlik()`; kayıtta `data_logger.py`, incelemede `kare_incele.py` |
-| Model B'nin görüntü işleme adımları? | `egitim/ozellikler.py` → `features_B` (adımların görseli: `egitim/adim_adim_gorsel.py`) |
-| **Eğitimler** nerede? | `egitim/veri_hazirla.py` (veriyi hazırlar), `egit_klasik.py` (A, B, C), `egit_cnn.py` (D), `egit_zaman.py` (C2sn), `bolme.py` (test kişileri) |
-| Deneyler? | `egitim/deneyler/`: zaman penceresi, gecikme, landmark, hata analizi |
-| Ekrandaki çizimler? | `overlay.py` (yüz ağı, oklar, kutular), `faces.py` (gülen / kızgın / şaşkın yüz) |
-| Bütün eşikler? | `config.py` |
-| Raporlar nasıl üretiliyor? | `claude_devam/rapor_olustur.py`, `rehber_olustur.py`, `kilavuz_olustur.py`, `model_klasorleri.py` |
+| Program nereden başlıyor? | `main.py` (kalibrasyon, sonra canlı mod ya da etiket paneli) |
+| Yüz nasıl ölçülüyor? | `focus_detector.py` (MediaPipe, iris → göz açısı, baş açıları), `phone_detector.py` (YOLO) |
+| **Veri seti nasıl kaydediliyor?** | `panel.py` (etiket komutları), `data_logger.py` (dosyalar) |
+| **Laplacian (bulanıklık)?** | `egitim/ozellikler.py` → `netlik()` |
+| **Eğitimler nerede?** | `egitim/` (`veri_hazirla.py`, `egit_klasik.py`, `egit_cnn.py`, `egit_zaman.py`, `bolme.py`) |
+| Canlıda kararı kim veriyor? | `model_karar.py` + `Modeller/C2sn_Zaman_Penceresi/canli.py` |
+| Bütün ayarlar? | `config.py` |
 
 ---
 
@@ -278,7 +272,7 @@ Henüz Pi'de denenmedi. Plan:
   sudo apt install -y python3-picamera2 python3-venv
   python3 -m venv --system-site-packages venv && source venv/bin/activate
   pip install -r requirements.txt
-  python main.py --windowed --no-record
+  python main.py --windowed
   ```
 - **Dikkat edilecekler:**
   - Göz açısı yumuşatması (`EYE_SMOOTH`) kare başına çalışıyor. Pi'de kare hızı çok düşerse kontrol edilmeli.
@@ -302,7 +296,7 @@ Henüz Pi'de denenmedi. Plan:
 
 Bu kurallar `.gitignore` dosyasında yazılı. **Kendi kayıtlarınızı GitHub'a yüklemeyin.** Kayıtlarınızı proje sahibine nasıl göndereceğiniz [EKIP_KAYIT_TALIMATI.md](EKIP_KAYIT_TALIMATI.md) dosyasında anlatılıyor.
 
-> Not: Fotoğraflar depoda olmadığı için `4_MODEL_EGIT.bat` ile bütün modeller yeniden eğitilemez. Fotoğrafsız veriyle eğitim için `python egitim/egit_zaman.py` (C2sn) ya da `python egitim/egit_csv.py` kullanılabilir. Bunlar için `requirements_egitim.txt` gerekir.
+> Not: Fotoğraflar depoda olmadığı için `4_MODEL_EGIT.bat` ile bütün modeller yeniden eğitilemez. Fotoğrafsız veriyle canlı sistemdeki modeli (C2sn) eğitmek için: `python egitim/egit_zaman.py` (önce `requirements_egitim.txt` kurulmalı).
 
 ---
 

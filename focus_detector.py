@@ -10,13 +10,6 @@ from mediapipe.tasks.python import BaseOptions, vision
 import config
 
 # Landmark indeksleri (MediaPipe face mesh, 478 nokta)
-NOSE_TIP = 1
-CHEEK_IMG_LEFT = 234    # kisinin sag yanagi (aynalanmamis goruntude solda)
-CHEEK_IMG_RIGHT = 454   # kisinin sol yanagi
-FOREHEAD = 10
-CHIN = 152
-EYE_IMG_LEFT = 33
-EYE_IMG_RIGHT = 263
 # Goz koseleri ve iris noktalari (iris: 468-472 ve 473-477, ilk nokta merkez)
 EYE_A = (33, 133, list(range(468, 473)))    # goruntude soldaki goz
 EYE_B = (362, 263, list(range(473, 478)))   # goruntude sagdaki goz
@@ -25,9 +18,8 @@ EYE_B = (362, 263, list(range(473, 478)))   # goruntude sagdaki goz
 @dataclass
 class FaceFeatures:
     face_present: bool = False
-    yaw_ratio: float = 0.0      # + : kisinin soluna, - : kisinin sagina (aynalanmamis)
-    pitch_ratio: float = 0.0    # buyudukce asagi
-    yaw_deg: float = 0.0        # donusum matrisinden (ham, bilgi amacli)
+    # Bas yonu, derece (MediaPipe donusum matrisinden). yaw + : kisinin soluna, pitch + : asagi
+    yaw_deg: float = 0.0
     pitch_deg: float = 0.0
     roll_deg: float = 0.0
     blink_left: float = 0.0
@@ -46,7 +38,6 @@ class FaceFeatures:
     person_boxes: list = field(default_factory=list, repr=False)
     yolo_ms: float = 0.0
     # Katilimci filtresi: person_count / phone_conf sadece katilimciyi sayar
-    participant_box: tuple | None = field(default=None, repr=False)
     other_person_boxes: list = field(default_factory=list, repr=False)   # arka plandaki kisiler
     other_phone_boxes: list = field(default_factory=list, repr=False)    # katilimcidan uzak telefonlar
 
@@ -107,7 +98,6 @@ def select_participant(f, persons, phones, shape):
               and lo <= (b[0] + b[2]) / 2 / w <= hi]
         if ok:
             part = max(ok, key=area)
-    f.participant_box = part
     f.person_boxes = [part] if part else []
     f.other_person_boxes = [b for b in persons if b is not part]
     f.person_count = 1 if part else 0
@@ -170,29 +160,20 @@ class FocusDetector:
         lm = np.array([[p.x, p.y, p.z] for p in result.face_landmarks[0]], dtype=np.float32)
         f = FaceFeatures(face_present=True, landmarks=lm)
 
-        # Yaw: burun ucu (eski olcu, kayit/karsilastirma icin) yanaklarin ortasindan ne kadar kaymis
-        x_l, x_r = lm[CHEEK_IMG_LEFT, 0], lm[CHEEK_IMG_RIGHT, 0]
-        width = max(abs(x_r - x_l), 1e-6)
-        f.yaw_ratio = float((lm[NOSE_TIP, 0] - (x_l + x_r) / 2) / width)
-        if config.MIRRORED:
-            f.yaw_ratio = -f.yaw_ratio
-
-        # Pitch: burun ucu goz cizgisinin ne kadar altinda / yuz yuksekligi
-        eye_y = (lm[EYE_IMG_LEFT, 1] + lm[EYE_IMG_RIGHT, 1]) / 2
-        height = max(abs(lm[CHIN, 1] - lm[FOREHEAD, 1]), 1e-6)
-        f.pitch_ratio = float((lm[NOSE_TIP, 1] - eye_y) / height)
-
+        # 1) Bas yonu: MediaPipe'in 4x4 yuz donusum matrisinden Euler acilari
         if result.facial_transformation_matrixes:
             f.yaw_deg, f.pitch_deg, f.roll_deg = _euler_from_matrix(
                 result.facial_transformation_matrixes[0]
             )
 
+        # 2) Goz kirpma ve gozle asagi bakma: blendshape skorlari (0-1)
         if result.face_blendshapes:
             bs = {c.category_name: c.score for c in result.face_blendshapes[0]}
             f.blink_left = bs.get("eyeBlinkLeft", 0.0)
             f.blink_right = bs.get("eyeBlinkRight", 0.0)
             f.look_down = (bs.get("eyeLookDownLeft", 0.0) + bs.get("eyeLookDownRight", 0.0)) / 2
 
+        # 3) Gozun bas icindeki yonu: irisin goz koseleri arasindaki konumu
         self._eye_gaze(f, lm, frame_bgr.shape)
         if config.MIRRORED:
             f.yaw_deg, f.eye_yaw_deg = -f.yaw_deg, -f.eye_yaw_deg

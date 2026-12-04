@@ -6,4 +6,5 @@ onnx               # modelleri ONNX'e aktarma
 onnxruntime
 matplotlib         # grafikler
 python-docx        # rapor / kilavuz / rehber uretimi
+openpyxl           # fotografsiz veri setini Excel olarak yazmak (veri_seti_disa_aktar.py)
 ultralytics        # (istege bagli) YOLO'yu yeniden ONNX'e aktarmak icin

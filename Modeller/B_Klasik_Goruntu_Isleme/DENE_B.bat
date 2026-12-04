@@ -10,6 +10,6 @@ echo  2) Dene: ekrana bak (gulen), saga/sola bak (kizgin), telefona bak (kizgin)
 echo  3) Bitince program penceresinde ESC veya q.
 echo  !! Bu siyah pencereyi X ile KAPATMA !!
 echo.
-python main.py --windowed --no-record --karar B
+python main.py --windowed --karar B
 echo.
 pause

@@ -148,7 +148,7 @@ def main():
         "Kisi bazinda bolun: ayni kisinin satirlari ya egitimde ya testte olmali (ardisik satirlar neredeyse aynidir).",
         "Bu olcumlerle Random Forest: dogrulama ~%89 dogruluk (landmark'li C modeliyle ayni).",
         "Kodla kullanmak icin ayni verinin CSV hali: odak_buddy_veri_seti.csv (UTF-8, virgul ayirici, ondalik nokta).",
-        "Ornek egitim: python egitim/egit_csv.py",
+        "Ornek egitim: python egitim/egit_zaman.py (canli sistemdeki C2sn modeli)",
     ]:
         s4.append([line])
     s4.column_dimensions["A"].width = 120

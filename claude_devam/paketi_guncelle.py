@@ -3,27 +3,15 @@
 Kullanim (proje klasorunde):  python claude_devam/paketi_guncelle.py
 Cikti: claude_devam/01_KAYNAK_KODLAR.md
 """
+import subprocess
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "01_KAYNAK_KODLAR.md"
-FILES = [
-    "config.py", "main.py", "panel.py", "collect.py", "focus_detector.py", "phone_detector.py",
-    "overlay.py", "state_classifier.py", "model_karar.py",
-    "data_logger.py", "veri_yonet.py", "camera.py", "faces.py",
-    "egitim/ozellikler.py", "egitim/veri_hazirla.py", "egitim/egit_klasik.py", "egitim/egit_cnn.py",
-    "egitim/hiz_olc.py", "egitim/sonuc_raporu.py", "egitim/adim_adim_gorsel.py", "egitim/egit_csv.py",
-    "egitim/bolme.py", "egitim/deneyler/zamansal_deney.py", "egitim/deneyler/gecikme_deneyi.py",
-    "veri_seti_disa_aktar.py", "paylasim_paketi.py", "egitim/egit_zaman.py",
-    "Modeller/B_Klasik_Goruntu_Isleme/canli.py", "Modeller/C_MediaPipe_RF/canli.py", "Modeller/D_CNN/canli.py",
-    "Modeller/C2sn_Zaman_Penceresi/canli.py", "Modeller/BENI_OKU.txt", "claude_devam/model_klasorleri.py", "6_CANLI_DENE.bat",
-    "kare_incele.py", "5_KARE_INCELE.bat",
-    "1_DENEME_BASLAT.bat", "2_KAYIT_BASLAT.bat", "3_VERI_DUZENLE.bat", "4_MODEL_EGIT.bat",
-    "requirements.txt", "README.md", "PROJE_NOTLARI.md",
-    "claude_devam/kilavuz_olustur.py", "claude_devam/rapor_olustur.py",
-    "claude_devam/rapor_gorselleri.py", "claude_devam/paketi_guncelle.py",
-]
+# Depodaki butun kod ve belge dosyalari (git'in takip ettigi; yuz fotograflari zaten disarida)
+FILES = [f for f in subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).split()
+         if Path(f).suffix in (".py", ".bat", ".md", ".txt") and not f.startswith("claude_devam/0")]
 LANG = {".py": "python", ".bat": "bat", ".md": "markdown", ".txt": "text"}
 
 parts = [

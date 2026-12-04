@@ -28,7 +28,6 @@ class Camera:
         self.problem = ""
         self._bad_since = None
         self._prev_small = None
-        self.reconnects = 0
 
         if source is None:
             try:
@@ -75,7 +74,6 @@ class Camera:
 
     def _reopen(self):
         print(f"[kamera] goruntu bozuk ({self.problem}); kamera yeniden aciliyor")
-        self.reconnects += 1
         try:
             if self.picam is not None:
                 self.picam.stop()
