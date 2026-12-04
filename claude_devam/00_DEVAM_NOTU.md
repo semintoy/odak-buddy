@@ -183,6 +183,11 @@ Raspberry Pi 5 + kamera modülü + ekranla çalışan bir **odak takip sistemi**
     - **Hız:** profil (bu PC, kare başına): MediaPipe 12,9, yüz ağı çizimi 13,0, ekran 8,5, model 1,9 ms. `overlay.py` tek `cv2.polylines` (TESS_IDX/CONTOUR_IDX), `faces.py` yüz önbelleği (`_FACE_CACHE`, `_render_face`) → 36,4 → 24,4 ms; eski/yeni çizim piksel piksel aynı. (overlay/faces'ın değişiklik öncesi kopyası kod_yedek_20261204'te; bu kopya gece temizliği SONRASI hali.)
     - Pi riski (ölçülmedi): `_eye_gaze` EMA'sı (EYE_SMOOTH) kare başına → kare hızı düşerse göz açısı yumuşatması zamanda uzar; Pi'de fps çok farklıysa zamana bağlı yap ve doğrulama kaydıyla kontrol et.
     - Dosya kapatma: egit_zaman/landmark_deneyi `with open` kullanıyor.
+29. **(4 Aralık) GitHub (gizli depo) hazırlığı** (kullanıcı: "her şeyi açıklayarak GitHub'a yükle, ekip aynı şekilde veri kaydetsin, sadece izin verdiklerim görsün"; "veri seti Excel olarak gitsin, aynı eğitilmiş modeli kullansınlar").
+    - Proje klasöründe `git init` (dal `main`, yerel kimlik "Odak Buddy"). `.gitignore`: `logs*/`, yedekler, **gerçek yüz içeren** `Odak_Buddy_Proje_Raporu.docx`, `Odak_Buddy_Hocaya_Anlatim_Rehberi.docx`, `B_Model_Raporu.docx`, `rapor_gorseller/`, `B_adim_adim.png`, `egitim/veri/*` ara dosyalar, `model_D.pt`, `01_KAYNAK_KODLAR.md`. Depoda: kod, eğitilmiş modeller, fotoğrafsız veri seti (xlsx+csv), kılavuz, malzeme listesi, A/C/D/C2sn raporları.
+    - Yeni `README.md` (GitHub ana sayfası: ne/neden/nasıl, akış şeması, sonuçlar, kod haritası) ve `EKIP_KAYIT_TALIMATI.md` (kurulum, kod aralıkları K100–K199 / K200–K299 …, kayıt ortamı, 10 dk senaryo, kare inceleme, kayıtları Drive/USB ile proje sahibine gönderme; GitHub'a değil).
+    - `0_KURULUM.bat` artık kök klasörde (paylasim_paketi kopyalıyor). `config.KAMERA` (None = otomatik; USB webcam için 1), `main.py` bunu kullanıyor.
+    - Yükleme: gh CLI kuruldu (winget), kullanıcı `gh auth login` yapacak, `gh repo create --private`, ekip `Settings → Collaborators` ile eklenecek.
 
 ## 4. Şu anki durum
 
