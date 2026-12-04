@@ -207,6 +207,7 @@ Raspberry Pi 5 + kamera modülü + ekranla çalışan bir **odak takip sistemi**
     - `main.py`: iki mod — canlı mod (`run_live`, kayıt yok; tuşlar q k b l p d) ve `--panel --kisi` (kayıt). `DataLogger` yalnız panel için (her zaman `logs_bekleyen/`). `beep` panel.py'de. `faces.put_center` (önceden `_put_center`). `IMAGE_EVERY_SEC = 0.5` (önceden "2 sn'de bir" yazan belgeler düzeltildi). Yanlış yorumlar düzeltildi (data_logger sütun açıklaması eski numaralamaydı; veri_yonet etiket-degistir örneği).
     - `paketi_guncelle.py` dosya listesini artık `git ls-files`'tan alıyor.
     - Yeni `KOD_HARITASI.md`: 3 yolculuk (veri seti çekme / model öğrenme / canlı karar) adım adım dosya → fonksiyon + ders konuları tablosu. README §6 ve rehber §11 buna işaret ediyor. Kılavuz (bölüm 4.2, 5, 6, 7.1, 8, 9, 11, dosyalar) ve rapor güncellendi.
+    - Kullanıcı temizlik sonrası 6_CANLI_DENE.bat ile kamerayla denedi: çalışıyor (5 Aralık).
     - Test: kamerasız uçtan uca (sahte kamera + zamanlı tuşlar, geçici klasör): panel kaydı (.1., .2., .9., .3., ESC→D) ve canlı mod (hiç dosya yazmadı) geçti; 7 modelin hepsi canlı yoldan çalıştı; veri_yonet gerçek veride çalışıyor.
 
 ## 4. Şu anki durum
