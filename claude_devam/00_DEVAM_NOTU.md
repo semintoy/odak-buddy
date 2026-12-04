@@ -198,6 +198,7 @@ Raspberry Pi 5 + kamera modülü + ekranla çalışan bir **odak takip sistemi**
 31. **(5 Aralık) Raspberry Pi 5 kurulum denemesi: açılmadı.**
     - Eski Lexar bellek bozuk (aynı blokta G/Ç hatası); dosyaları Masaüstü `USB_Lexar_yedek`. Yeni SanDisk 64 GB'a Raspberry Pi OS 64-bit yazıldı (Imager; hostname `odakbuddy`, kullanıcı `buddy`, SSH yalnız anahtar: laptop `~/.ssh/id_ed25519`, ev Wi-Fi'si, cloud-init). `config.txt` sonuna `usb_max_current_enable=1` eklendi.
     - Pi (gerçek Pi 5; fotoğraflar `C:/Users/hp/mediapipe_projem/pi5_fotolar`) Apple 20 W ile prizde, bellek mavi portta: ağda yok; `cmdline.txt` hâlâ `resize` içeriyor ve rootfs 5 GB → Linux hiç başlamadı (bootloader USB'yi açmıyor). Imager "Bootloader → USB Boot" denendi: hızlı yeşil yanıp sönme yok. Kullanıcı microSD almak istemiyor; mikro HDMI kablo yok. Öneri: mikro HDMI kablo (teşhis) / resmi 27 W adaptör / microSD.
+    - **Kullanıcının netleştirdiği amaç (5 Aralık):** Pi'de kayıt yapılmayacak. Pi yalnızca laptopta eğitilen modeli (C2sn) çalıştırıp kullanıcının durumuna göre anlık yüz ifadesi gösterecek ("minik robotik dost"). Pi'de gerekenler: kurulum + MediaPipe kontrolü, "sadece yüz" tam ekran modu, açılışta kendiliğinden başlama, hız/göz yumuşatması kontrolü. Etiket paneli/pynput Pi'de gerekmez.
     - Laptop: USB-C (Thunderbolt) ve HDMI çıkışı çalışmıyor; Windows 31.07.2026'da kurulmuş, o tarihten beri harici monitör hiç tanınmamış → HP sürücüleri (chipset, Thunderbolt, grafik, BIOS) eksik olabilir; HP Support Assistant önerildi.
 
 ## 4. Şu anki durum
