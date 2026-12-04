@@ -36,7 +36,7 @@ Veri setinde bir de `ana_etiket` sütunu var. Bu sütunda 3 sınıf bulunur (ODA
 
 **Windows'ta, bir kere yapılır:**
 1. [python.org](https://www.python.org/downloads/) adresinden **Python 3.14**'ü kur. Kurulumda **"Add python.exe to PATH"** kutusunu işaretle. Proje Python 3.14.8 ve mediapipe 1.2.3 ile yapıldı.
-2. Bu sayfada yeşil **Code** düğmesi → **Download ZIP**. ZIP'i Masaüstüne çıkar.
+2. Proje sahibinin gönderdiği **`ODAK_BUDDY_INDIR.bat`** dosyasına çift tıkla. Proje Masaüstünde `odak-buddy` klasörüne iner. (GitHub erişimin varsa yeşil **Code** → **Download ZIP** de olur.)
 3. Klasördeki **`0_KURULUM.bat`** dosyasına çift tıkla. Sadece kayıt yapacaksan soruya **H** de.
 
 **Sonra:**
