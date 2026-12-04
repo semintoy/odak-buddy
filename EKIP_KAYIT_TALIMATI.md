@@ -126,6 +126,6 @@ Proje sahibi gelen klasörleri kendi `logs` klasörüne kopyalar. Fotoğrafsız 
 
 ## G. Proje güncellenirse
 
-Aynı linkten (ya da GitHub.dan) yeni ZIP.i indirin ve içindekileri **eski klasörün üstüne kopyalayın** ("Dosyaları değiştir" deyin). ZIP'te `logs` klasörü olmadığı için **kayıtlarınız silinmez**.
+Aynı linkten (ya da GitHub'dan) yeni ZIP'i indirin ve içindekileri **eski klasörün üstüne kopyalayın** ("Dosyaları değiştir" deyin). ZIP'te `logs` klasörü olmadığı için **kayıtlarınız silinmez**.
 
 Sorun olursa siyah penceredeki hata mesajının ekran görüntüsünü proje sahibine gönderin.
