@@ -8,6 +8,7 @@ logs_bekleyen/
 logs_silinen/
 logs_yedek_*/
 kod_yedek_*/
+model_yedek_*/
 
 # 2) Gercek yuz iceren gorseller ve bu gorselleri iceren Word dosyalari
 claude_devam/rapor_gorseller/

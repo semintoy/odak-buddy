@@ -101,14 +101,14 @@ MODELLER = {
                  "Doku: göz şeridi ve yüzden HOG, gözlerden LBP histogramı. Yüz yoksa Haar cascade (Viola-Jones) ile aranır.",
                  "YOLO bilgisi (telefon güveni, kişi var mı) eklenir. B+K: taramaya göre 9 bağıl açı.",
                  "Ölçekleme + PCA (HOG 40+40, LBP 20 boyut) → SVM → 4 etiket. Ekranda son 1 sn çoğunluk oyu."],
-        egitim=["Veri: 16 kişinin elle etiketli 5.722 fotoğrafı (her ~2 sn'de bir kaydedilen kareler).",
-                "Bölme: 3 test kişisi (K001, K005, K014) ayrı; kalan 13 kişide kişi bazında 4 katlı çapraz doğrulama.",
-                "SVM: C = 10, gamma = scale, sınıf ağırlıkları dengeli. Son model 13 kişinin tamamıyla eğitildi.",
+        egitim=["Veri: 19 kişinin elle etiketli 6.604 fotoğrafı (her ~2 sn'de bir kaydedilen kareler).",
+                "Bölme: 3 test kişisi (K001, K005, K014) ayrı; kalan 16 kişide kişi bazında 4 katlı çapraz doğrulama.",
+                "SVM: C = 10, gamma = scale, sınıf ağırlıkları dengeli. Son model 16 kişinin tamamıyla eğitildi.",
                 "Komut: `python egitim/veri_hazirla.py` (öznitelikler) → `python egitim/egit_klasik.py B BK`."],
         neden="Baş açısını iyi ölçüyor ama zayıf yeri **göz**: 640×480 görüntüde göz bebeği birkaç piksel ve Otsu eşikleme "
               "ışığa/gözlüğe çok duyarlı. HOG ve LBP görünüş öznitelikleri kişiye özgü (yüz şekli, gözlük, saç), yeni "
               "kişiye iyi genellenmiyor. En çok ODAKLI ↔ ASAGI (klavye ↔ telefon) karışıyor. Kalibrasyon (K) kaba "
-              "ölçümlere kişisel referans verdiği için +1,5 puan katıyor.",
+              "ölçümlere kişisel referans verdiği için +2,0 puan katıyor.",
         guclu=["Derste anlatılan yöntemlerin hepsini somut olarak gösterir; her adım görselleştirilebilir (B_adim_adim.png).",
                "Hafif: derin ağ gerektirmeden çalışır (yüz yeri hariç)."],
         zayif=["Göz bebeği tespiti ışık ve gözlüğe duyarlı.", "Görünüş öznitelikleri yeni kişiye zor genelleniyor."],
@@ -132,13 +132,13 @@ MODELLER = {
                  "478 nokta burun ucuna göre kaydırılır, göz arası mesafeye göre ölçeklenir (956 sayı) → PCA ile 20 boyut.",
                  "C+K: taramaya göre 9 bağıl açı.",
                  "Random Forest (100 ağaç) → 4 etiket. Ekranda son 1 sn çoğunluk oyu."],
-        egitim=["Veri: 16 kişinin elle etiketli 5.722 fotoğrafının ölçümleri ve yüz noktaları.",
-                "Bölme: 3 test kişisi ayrı; kalan 13 kişide kişi bazında 4 katlı çapraz doğrulama.",
+        egitim=["Veri: 19 kişinin elle etiketli 6.604 fotoğrafının ölçümleri ve yüz noktaları.",
+                "Bölme: 3 test kişisi ayrı; kalan 16 kişide kişi bazında 4 katlı çapraz doğrulama.",
                 "Random Forest: 100 ağaç (50–400 denendi, doğruluk aynı), yaprakta en az 2 örnek, dengeli sınıf ağırlığı.",
                 "Komut: `python egitim/veri_hazirla.py` → `python egitim/egit_klasik.py C CK`."],
         neden="Ölçümler MediaPipe'tan geliyor: çok büyük yüz verisiyle eğitilmiş bir ağ, iris ve baş açısını doğru "
               "ölçüyor. Random Forest ölçümleri birlikte değerlendirip sınırları veriden öğreniyor. 478 noktayı çıkarıp "
-              "yalnız 13 ölçümle eğitince de %89,4 çıktı: farkı noktalar değil doğru ölçümler yaratıyor. Kalibrasyon (K) "
+              "yalnız 13 ölçümle eğitince daha da iyi çıktı (%87,4 ↔ %85,6): farkı noktalar değil doğru ölçümler yaratıyor. Kalibrasyon (K) "
               "bir şey katmıyor; Random Forest kişiler arası farkı kendisi tolere ediyor. Zayıf yanı tek kareye bakması: "
               "göz kırpma, bir anlık baş hareketi yanıltabiliyor.",
         guclu=["Tek karede en doğru model; hızlı (Random Forest birkaç ms).", "Hangi ölçümün önemli olduğu görülebiliyor."],
@@ -159,17 +159,17 @@ MODELLER = {
                  "MobileNetV3-Small: evrişim katmanları görüntüden öznitelik çıkarır, son katman 4 etiket olasılığı verir.",
                  "Canlıda ONNX dosyası OpenCV DNN ile çalışır (PyTorch gerekmez, Pi için hafif). Ekranda son 1 sn çoğunluk "
                  "oyu."],
-        egitim=["Veri: 16 kişinin 5.722 fotoğrafı; aynı test kişileri ve aynı 4 katlı kişi bazında doğrulama.",
+        egitim=["Veri: 19 kişinin 6.604 fotoğrafı; aynı test kişileri ve aynı 4 katlı kişi bazında doğrulama.",
                 "Veri artırma: yatay kaydırma, renk/parlaklık değişimi vb. Kayıp: ağırlıklı çapraz entropi (etiket "
                 "yumuşatma 0,05). AdamW + OneCycle, 8 epoch.",
-                "Son model 13 kişinin tamamıyla eğitildi, ONNX'e aktarıldı (OpenCV çıktısı PyTorch ile aynı, fark 0,00001).",
+                "Son model 16 kişinin tamamıyla eğitildi, ONNX'e aktarıldı (OpenCV çıktısı PyTorch ile aynı, fark 0,00001).",
                 "Komut: `python egitim/veri_hazirla.py` → `python egitim/egit_cnn.py` (CPU'da ~1 saat)."],
-        neden="Her şeyi fotoğraftan kendisi öğrenmek zorunda; bunun için 13 kişi / ~4.800 fotoğraf az. Kişinin görünüşünü "
-              "(saç, gözlük, arka plan) ezberleme eğiliminde: kişiye göre %71–95 arası değişiyor. 224×168'lik görüntüde göz "
+        neden="Her şeyi fotoğraftan kendisi öğrenmek zorunda; bunun için 16 kişi / ~5.600 fotoğraf hâlâ az (13 kişiyle %81,8, 16 kişiyle %84,8). Kişinin görünüşünü "
+              "(saç, gözlük, arka plan) ezberleme eğiliminde: kişiye göre %61–100 arası değişiyor. 224×168'lik görüntüde göz "
               "birkaç piksel, bu yüzden en zor ayırdığı sınıf yana bakma; telefonu ise iyi görüyor.",
         guclu=["MediaPipe gerektirmez; en hızlı model (~7 ms).", "Veri arttıkça en çok gelişmesi beklenen yöntem."],
         zayif=["Az veriyle kişileri ezberliyor, kişiden kişiye çok değişken.", "Neden o kararı verdiği zor açıklanır."],
-        hoca="\"Derin öğrenmeyi de denedik: hazır MobileNetV3'ü kendi verimizle ince ayarladık. 13 kişilik veriyle kişileri "
+        hoca="\"Derin öğrenmeyi de denedik: hazır MobileNetV3'ü kendi verimizle ince ayarladık. Az kişilik veriyle kişileri "
              "ezberlediği için %82'de kaldı; daha çok kişiyle farkın kapanmasını bekleriz.\"",
         kod=[("egitim/egit_cnn.py", ["make_model", "to_tensor", "train", "predict", "main"]), ORTAK_CANLI],
     ),
@@ -184,16 +184,16 @@ MODELLER = {
                  "Öznitelik = [şimdi, ortalama, std, şimdi − en eski] = 52 sayı. Yalnızca geçmiş kullanılır (canlıda "
                  "hesaplanabilir).",
                  "Random Forest (100 ağaç) → 4 etiket. Ayrıca oylama yok (zaten 2 sn'ye bakıyor)."],
-        egitim=["Veri: fotoğrafsız ölçüm veri seti (`veri_seti_olculer/odak_buddy_veri_seti.csv`), 16 kişi, saniyede 5 "
+        egitim=["Veri: fotoğrafsız ölçüm veri seti (`veri_seti_olculer/odak_buddy_veri_seti.csv`), 19 kişi, saniyede 5 "
                 "satır (~16.600 satır).",
-                "Aynı 3 test kişisi; kalan 13 kişide kişi bazında 4 katlı çapraz doğrulama.",
-                "Pencere uzunluğu deneyle seçildi: 1 sn %92,3, **2 sn %93,4**, 5 sn %95,4 — ama 5 sn'de tepki 2–5 sn "
-                "gecikiyor; 48 geçişte ölçülen ortalama gecikme 2 sn için ~1 sn.",
+                "Aynı 3 test kişisi; kalan 16 kişide kişi bazında 4 katlı çapraz doğrulama.",
+                "Pencere uzunluğu deneyle seçildi: 1 sn %91,6, **2 sn %93,1**, 5 sn %95,6 — ama 5 sn'de tepki 2–5 sn "
+                "gecikiyor; 57 geçişte ölçülen ortalama gecikme 2 sn için ~1 sn.",
                 "Komut: `python veri_seti_disa_aktar.py` → `python egitim/egit_zaman.py` (birkaç dakika)."],
         neden="C'nin bütün avantajları (MediaPipe'ın doğru ölçümleri + Random Forest) + zaman bilgisi. Göz kırpma, bir "
               "anlık baş hareketi gibi tek karelik yanıltmalara kanmaz; telefona birkaç saniye bakmayı net görür; oynaklık "
-              "(std) kıpırdanmayı yakalar. Aynı veride tek kare Random Forest %89,0 → 2 sn %93,4: farkın tamamı zaman "
-              "bilgisinden. Not: bu model fotoğrafsız veri setinin tüm satırlarında ölçüldü (B/C/D fotoğraflı 5.722 örnekte).",
+              "(std) kıpırdanmayı yakalar. Aynı veride tek kare Random Forest %87,9 → 2 sn %93,1: farkın tamamı zaman "
+              "bilgisinden. Not: bu model fotoğrafsız veri setinin tüm satırlarında ölçüldü (B/C/D fotoğraflı 6.604 örnekte).",
         guclu=["En doğru model; canlıda hızlı (~7 ms/karar).", "Fotoğraf gerektirmez: Excel/CSV veri setiyle eğitilebilir."],
         zayif=["Durum değişince ~1 sn geç tepki verir (ölçüldü, kabul edilebilir).", "MediaPipe ve YOLO'ya bağımlı."],
         hoca="\"Dikkat dağınıklığı tek karede değil, zamana yayılarak görülür. Son 2 saniyenin ölçümlerinden öznitelik "
@@ -384,7 +384,7 @@ def karisiklik_png(ad, m, out):
         for j in range(4):
             ax.text(j, i, f"%{oran[i, j] * 100:.0f}\n({int(cm[i, j])})", ha="center", va="center", fontsize=8,
                     color="white" if oran[i, j] > 0.5 else "black")
-    ax.set_title(f"Model {ad} - dogrulama (13 kisi)", fontsize=10)
+    ax.set_title(f"Model {ad} - dogrulama (16 kisi)", fontsize=10)
     fig.tight_layout()
     fig.savefig(out)
     plt.close(fig)
@@ -500,11 +500,11 @@ Her model kendi klasorunde. Her klasorde:
   sonuclar/             metrikler ve karisiklik matrisi
   <ad>_Model_Raporu.docx  ne, nasil calisir, egitim, sonuclar, neden, kodlar
 
-  A_Kurallar                 A    elle yazilmis aci kurallari              dogrulama %81,3
-  B_Klasik_Goruntu_Isleme    B    CLAHE/Otsu/HOG/LBP/solvePnP + SVM          %78,6   (B+K %80,1)
-  C_MediaPipe_RF             C    MediaPipe olculeri + Random Forest         %89,1   (C+K %89,1)
-  D_CNN                      D    MobileNetV3 CNN, dogrudan goruntu          %81,8
-  C2sn_Zaman_Penceresi       C2sn 13 olcum + son 2 sn, Random Forest       %93,4   <- CANLI SISTEMDE BU
+  A_Kurallar                 A    elle yazilmis aci kurallari              dogrulama %82,1
+  B_Klasik_Goruntu_Isleme    B    CLAHE/Otsu/HOG/LBP/solvePnP + SVM          %76,5   (B+K %78,5)
+  C_MediaPipe_RF             C    MediaPipe olculeri + Random Forest         %85,6   (C+K %85,7)
+  D_CNN                      D    MobileNetV3 CNN, dogrudan goruntu          %84,8
+  C2sn_Zaman_Penceresi       C2sn 13 olcum + son 2 sn, Random Forest       %93,1   <- CANLI SISTEMDE BU
 
 Canli sistemin modelini degistirmek: config.py icinde KARAR_MODELI = "C2sn" (A, B, BK, C, CK, D).
 Ortak program kok klasorde: main.py (kamera, MediaPipe, YOLO, ekran), model_karar.py (ortak karar kismi).

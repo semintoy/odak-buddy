@@ -15,13 +15,16 @@
     "K015",
     "K016",
     "K017",
-    "K018"
+    "K018",
+    "K019",
+    "K020",
+    "K021"
   ],
   "etiketler": {
-    "ODAKLI": 1765,
-    "DIKKAT_DAGINIK": 1433,
-    "DIKKAT_DAGINIK_ASAGI": 1853,
-    "KISI_YOK": 671
+    "ODAKLI": 2000,
+    "DIKKAT_DAGINIK": 1673,
+    "DIKKAT_DAGINIK_ASAGI": 2138,
+    "KISI_YOK": 793
   },
-  "n": 5722
+  "n": 6604
 }

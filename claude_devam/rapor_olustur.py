@@ -311,7 +311,7 @@ P("Bu projede, masada bilgisayarla çalışan bir kişinin **odak durumunu** tek
   "Sonuç ekranda bir yüz ifadesiyle (gülen / kızgın / şaşkın) gösterilir. Veri toplama için, kişinin durumu "
   "nokta–rakam–nokta tuş kombinasyonlarıyla (.1. .2. .3. .4.) kendisinin etiketlediği bir **etiket paneli** "
   "tasarlanmıştır. Her kayıt satırında ham kare, landmark dizisi, YOLO kutuları ve 30'dan fazla ölçüm saklanır. "
-  "Toplanan 16 kişilik veriyle (%20 kişi ayrı test seti) öğrenen modeller eğitilmiş ve kural tabanlı sistemle kişi bazında "
+  "Toplanan 19 kişilik veriyle (%20 kişi ayrı test seti) öğrenen modeller eğitilmiş ve kural tabanlı sistemle kişi bazında "
   "çapraz doğrulamayla karşılaştırılmıştır: **klasik görüntü işleme** öznitelikleri (CLAHE, solvePnP, EAR, Otsu + morfoloji ile göz bebeği, "
   "HOG, LBP) + SVM; MediaPipe öznitelikleri + Random Forest; ve ham kareden öğrenen bir CNN (MobileNetV3). "
   "Hedef donanım Raspberry Pi 5 (4 GB) olduğundan YOLO ve CNN ONNX biçimine aktarılıp PyTorch'suz, OpenCV DNN ile "
@@ -788,7 +788,7 @@ if results:
         "Kişiler arası fark büyüktür (bkz. kişi bazında grafik); bazı kişilerde tüm modeller zorlanır (ör. telefonu yanda "
         "ya da kameranın altında tutanlar).",
         "**478 landmark'ın katkısı (ablasyon):** C modelinden landmark'lar çıkarılıp yalnızca 13 ölçüm (bakış/baş açıları, "
-        "göz skorları, YOLO) kullanıldığında doğrulama doğruluğu değişmemiştir (%89,4 ↔ %89,1). Karar için gereken bilgi bu "
+        "göz skorları, YOLO) kullanıldığında doğrulama doğruluğu düşmemiş, aksine artmıştır (%85,6 → %87,4). Karar için gereken bilgi bu "
         "birkaç geometrik ölçümde yoğunlaşmaktadır; Random Forest'a göre en önemli öznitelikler baş eğimi (pitch), katılımcının "
         "görünürlüğü, bakışın dikey açısı ve telefon güvenidir. Bu yüzden fotoğrafsız ölçüm veri seti (Excel/CSV) "
         "paylaşılabilir ve en iyi modelle aynı seviyede model eğitmeye yeterlidir. Ancak landmark'lardan **elle türetilen "
@@ -812,7 +812,7 @@ if _z and _g:
       "fotoğrafsız ölçüm veri setiyle (5 Hz) her satıra son 1–5 saniyenin ölçümlerinin ortalaması, standart sapması ve "
       "değişimi eklendi (yalnızca geçmiş kareler: canlı sistemde de hesaplanabilir) ve Random Forest aynı kişi bazında "
       "düzenle değerlendirildi. Ayrıca her pencere uzunluğunun durum değişimine ne kadar geç tepki verdiği ölçüldü: "
-      "kayıtta geçiş anları atıldığı için ardışık iki bölüm uç uca eklenerek 48 geçiş taklit edildi.")
+      "kayıtta geçiş anları atıldığı için ardışık iki bölüm uç uca eklenerek 57 geçiş taklit edildi.")
     _rows = []
     for lab, zk, gk in (("tek kare", "tek kare, RF (temel)", "tek kare"), ("1 sn", "pencere 1 sn, RF", "1 sn"),
                         ("2 sn", "pencere 2 sn, RF", "2 sn"), ("5 sn", None, "5 sn")):
@@ -825,11 +825,11 @@ if _z and _g:
     T(["Pencere", "Doğrulama doğruluk", "Test doğruluk", "Ortalama gecikme", "Geçişlerin %90'ı"], _rows,
       [2.8, 3.4, 3.0, 3.6, 3.8])
     B([
-        "Son 2 saniyeyi görmek doğrulama doğruluğunu %89,0'dan %93,4'e çıkarır; bedeli ortalama ~1 sn tepki gecikmesidir. "
-        "Pencere uzadıkça doğruluk artar (5 sn: %95,4) ama gecikme de artar (geçişlerin %10'unda ~5 sn).",
+        "Son 2 saniyeyi görmek doğrulama doğruluğunu %87,9'dan %93,1'e çıkarır; bedeli ortalama ~1 sn tepki gecikmesidir. "
+        "Pencere uzadıkça doğruluk artar (5 sn: %95,6) ama gecikme de artar (geçişlerin %10'unda ~5 sn).",
         "Gradyan artırma (HistGradientBoosting) Random Forest'tan anlamlı biçimde iyi değildir; tahminlerin ayrıca çoğunluk "
         "oyuyla yumuşatılması pencere özniteliklerinin üstüne katkı sağlamaz.",
-        "Seçilen model **C2sn**: 13 ölçüm + son 2 sn pencere, Random Forest (`egitim/egit_zaman.py`; doğrulama %93,4, "
+        "Seçilen model **C2sn**: 13 ölçüm + son 2 sn pencere, Random Forest (`egitim/egit_zaman.py`; doğrulama %93,1, "
         "test %99,4). Canlı sisteme takıldı (`Modeller/C2sn_Zaman_Penceresi/canli.py`): ekrandaki yüzü bu model belirler; "
         "kurallar her karede yine çalışır ve kayıtta karşılaştırma için tutulur (`detay` = kural, `model_detay` = model). "
         "Model açılamazsa ya da `config.KARAR_MODELI = \"A\"` ise program kurallarla çalışır. Canlı hesap, eğitimdeki "
@@ -839,32 +839,32 @@ else:
     P("[Deney sonuçları bulunamadı: `python egitim/deneyler/zamansal_deney.py` ve `gecikme_deneyi.py`]")
 
 H("10.5 Modeller arası farkların nedenleri", 2)
-P("Hepsi aynı kişiler ve aynı bölmeyle ölçüldü (13 geliştirme kişisinde kişi bazında 4 katlı doğrulama). C2sn fotoğrafsız "
-  "ölçüm veri setinin tüm satırlarında (saniyede 5) ölçüldü; aynı veride tek kare Random Forest %89,0 verir, yani C2sn'nin "
+P("Hepsi aynı kişiler ve aynı bölmeyle ölçüldü (16 geliştirme kişisinde kişi bazında 4 katlı doğrulama). C2sn fotoğrafsız "
+  "ölçüm veri setinin tüm satırlarında (saniyede 5) ölçüldü; aynı veride tek kare Random Forest %87,9 verir, yani C2sn'nin "
   "farkını yaratan yalnızca zaman bilgisidir.")
 CAP("Doğruluk farklarının nedenleri")
 T(["Model", "Doğrulama", "Nedeni"], [
-    ["C2sn (canlı)", "%93,4",
+    ["C2sn (canlı)", "%93,1",
      "C'nin avantajları + son 2 sn: göz kırpma, anlık baş hareketi gibi tek karelik yanıltmalara kanmaz; uzun süren "
      "telefon bakışını net görür; std özniteliği kıpırdanmayı yakalar."],
-    ["C", "%89,1",
+    ["C", "%85,6",
      "MediaPipe'ın doğru ölçümleri (büyük veriyle eğitilmiş yüz ağı: iris, baş pozu, blendshape) + verilerden öğrenen "
-     "Random Forest. 478 nokta katkı vermez (yalnız 13 ölçümle %89,4). Tek kareye bakar."],
-    ["D (CNN)", "%81,8",
-     "Ham pikselden öğrenir; 13 kişi / ~4.800 görüntü bu iş için az, kişinin görünüşünü ezberler (kişiye göre %71–95). "
-     "224×168 girişte göz birkaç piksel: yana bakmayı en zor ayırır (DIKKAT F1 0,74), telefonu iyi görür (ASAGI F1 0,84)."],
-    ["A (kurallar)", "%81,3",
+     "Random Forest. 478 nokta katkı vermez (yalnız 13 ölçümle daha iyi: %87,4). Tek kareye bakar."],
+    ["D (CNN)", "%84,8",
+     "Ham pikselden öğrenir; 16 kişi / ~5.600 görüntü hâlâ az, kişinin görünüşünü kısmen ezberler (kişiye göre %61–100); 13'ten 16 eğitim kişisine çıkınca %81,8 → %84,8 oldu. "
+     "224×168 girişte göz birkaç piksel: yana bakmayı en zor ayırır (DIKKAT F1 0,78), telefonu iyi görür (ASAGI F1 0,86)."],
+    ["A (kurallar)", "%82,1",
      "Elle seçilmiş keskin eşikler; ölçümleri tek tek denetler, birlikte değerlendiremez."],
-    ["B (klasik GI)", "%78,6",
+    ["B (klasik GI)", "%76,5",
      "Baş pozu iyi (solvePnP, r = 0,97) ama göz bebeği tespiti (Otsu + morfoloji) düşük çözünürlükte ışık ve gözlüğe "
-     "duyarlı; HOG/LBP görünüş öznitelikleri kişiye özgü, yeni kişiye zor genellenir (ODAKLI F1 0,71)."],
-    ["+K", "B +1,5 / C 0",
+     "duyarlı; HOG/LBP görünüş öznitelikleri kişiye özgü, yeni kişiye zor genellenir (ODAKLI F1 0,72)."],
+    ["+K", "B +2,0 / C 0",
      "Kişisel tarama referansı kaba ölçümlere (B) yardım eder; C'nin ölçümleri zaten iyi."],
 ], [2.6, 2.2, 11.8])
 B([
     "**İyi ölçüm iyi modelden önce gelir:** C ve C2sn'nin üstünlüğü büyük ölçüde MediaPipe'ın doğru ölçümlerinden gelir.",
-    "**Veri azsa ham pikselden öğrenmek zordur:** CNN 13 kişiyle kişileri ezberler; daha çok kişiyle farkın kapanması beklenir.",
-    "**Dikkat zamana yayılan bir durumdur:** 2 sn pencere +4,4 puan getirir, bedeli ~1 sn gecikmedir.",
+    "**Veri azsa ham pikselden öğrenmek zordur:** CNN az kişiyle kişileri ezberler; 13'ten 16 eğitim kişisine çıkınca en çok o iyileşti (+3 puan).",
+    "**Dikkat zamana yayılan bir durumdur:** 2 sn pencere +5,2 puan getirir, bedeli ~1 sn gecikmedir.",
 ])
 
 H("10.6 Her model için ayrı klasör ve canlı deneme", 2)
@@ -875,11 +875,11 @@ P("Sunumda her modelin canlı gösterilebilmesi için her model `Modeller/` alt�
   "canlı kodu, eğitimde kaydedilen öznitelikler üzerinde 80 test örneğinin 80'inde eğitimdeki kararın aynısını verdi. "
   "Ekranda karar veren modelin adı ve güveni yazar (ör. \"C2sn son 2 sn + RF %87\").")
 T(["Klasör", "Model", "Doğrulama", "Karar süresi*"], [
-    ["A_Kurallar", "A", "%81,3", "~0 ms"],
-    ["B_Klasik_Goruntu_Isleme", "B, B+K", "%78,6 / %80,1", "~11 ms"],
-    ["C_MediaPipe_RF", "C, C+K", "%89,1 / %89,1", "~8 ms"],
-    ["D_CNN", "D", "%81,8", "~4 ms"],
-    ["C2sn_Zaman_Penceresi", "C2sn (canlı)", "%93,4", "~7 ms"],
+    ["A_Kurallar", "A", "%82,1", "~0 ms"],
+    ["B_Klasik_Goruntu_Isleme", "B, B+K", "%76,5 / %78,5", "~11 ms"],
+    ["C_MediaPipe_RF", "C, C+K", "%85,6 / %85,7", "~8 ms"],
+    ["D_CNN", "D", "%84,8", "~4 ms"],
+    ["C2sn_Zaman_Penceresi", "C2sn (canlı)", "%93,1", "~7 ms"],
 ], [5.2, 3.0, 3.6, 3.4])
 P("*MediaPipe (~13 ms) hariç, yalnızca karar; bu bilgisayarda. Canlı sistemin modeli `config.KARAR_MODELI` ile seçilir.")
 
@@ -905,25 +905,25 @@ if _L:
         ("Tek kare: 13 ölçüm + 9 landmark ölçümü", "13 olcum + 9 landmark olcusu"),
         ("2 sn pencere (C2sn)", "[foto] 2 sn pencere (C2sn)"),
         ("**2 sn pencere + 9 landmark ölçümü (C2snL)**", "[foto] 2 sn pencere + landmark (C2snL)"))]
-    CAP("Türetilmiş landmark ölçümlerinin etkisi (aynı 5.722 fotoğraflı karede, kişi bazında doğrulama)")
+    CAP("Türetilmiş landmark ölçümlerinin etkisi (aynı 6.604 fotoğraflı karede, kişi bazında doğrulama)")
     T(["Öznitelikler", "Doğrulama doğruluk", "Makro F1", "Test doğruluk"], _rows, [7.6, 3.2, 2.6, 3.2])
     _o = _L.get("yuz_boyu_odakliya_gore", {})
     _d = [v["DIKKAT"] for v in _o.values() if "DIKKAT" in v]
     _a = [v["ASAGI"] for v in _o.values() if "ASAGI" in v]
     B([
-        "**En etkili ölçüm yüz büyüklüğüdür:** tek başına doğruluğu %89,4'ten %93,4'e çıkarır; Random Forest önem "
+        "**En etkili ölçüm yüz büyüklüğüdür:** tek başına doğruluğu %87,4'ten %91'e çıkarır; Random Forest önem "
         "sıralamasında birinci sıradadır. Diğer 8 ölçüm tek tek küçük, birlikte ek katkı verir.",
         (f"**Veri hatası değil, gerçek davranış:** {len(_o)} kişinin hepsinde, kişinin kendi ODAKLI haline göre yüz "
          f"DIKKAT karelerinde %{(1 - max(_d)) * 100:.0f}–{(1 - min(_d)) * 100:.0f}, ASAGI karelerinde "
          f"%{(1 - max(_a)) * 100:.0f}–{(1 - min(_a)) * 100:.0f} daha küçük görünür. Yüz büyüklüğü baş açısıyla "
          "ilişkilidir (|yaw| ile r = −0,65) ama aynı değildir: MediaPipe açılarının kaçırdığı geri yaslanma / uzaklaşmayı "
          "da yakalar.") if _d and _a else "",
-        "**2 sn penceresiyle birlikte** doğruluk %94,0'ten %95,7'ye çıkar: zaman bilgisi ile geometrik bilgi birbirini "
+        "**2 sn penceresiyle birlikte** doğruluk %92,2'den %94,6'ya çıkar: zaman bilgisi ile geometrik bilgi birbirini "
         "tamamlar.",
         "**Koşul:** yüz büyüklüğü kameranın uzaklığına bağlıdır. Kişiye göre oranlamak (oturum ortancasına bölmek) denendi "
-        "ve daha kötü çıktı (%92,6); bütün kayıtlar aynı kamera konumundan yapıldığı için mutlak değer kullanılır. Pi "
+        "ve daha kötü çıktı (16 kişilik deneyde %92,6); bütün kayıtlar aynı kamera konumundan yapıldığı için mutlak değer kullanılır. Pi "
         "kamerası laptop kamerasının yerine (aynı yükseklik ve uzaklık) konmalıdır.",
-        "**Sınırlama:** landmark'lar yalnızca fotoğraflı karelerde (~2 sn'de bir) saklandığı için C2snL 5.722 kareyle "
+        "**Sınırlama:** landmark'lar yalnızca fotoğraflı karelerde (~2 sn'de bir) saklandığı için C2snL 6.604 kareyle "
         "eğitilebildi; ölçümler kayıtların her satırına yazılırsa üç kat daha çok veriyle eğitilebilir.",
     ])
     P("**Sonuç:** Ham landmark'ları modele vermek katkı sağlamazken, landmark'lardan geometrik olarak anlamlı ölçümler "

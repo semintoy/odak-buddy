@@ -27,7 +27,7 @@ Her katılımcının kodu **tüm ekipte benzersiz** olmalı. İki kişi aynı ko
 
 | Kim | Kod aralığı |
 |---|---|
-| Proje sahibi | K001 – K099 (K001–K018 kullanıldı) |
+| Proje sahibi | K001 – K099 (K001–K021 kullanıldı) |
 | Ekip üyesi 1 | K100 – K199 |
 | Ekip üyesi 2 | K200 – K299 |
 | Ekip üyesi 3 | K300 – K399 |

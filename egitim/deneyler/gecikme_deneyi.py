@@ -14,8 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import zamansal_deney as z  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import egit_zaman as z  # noqa: E402  (canli modelle ayni hesap)
 
 HZ = 5
 
@@ -33,7 +33,8 @@ def window_no_reset(X, w):
 
 def main():
     import csv
-    rows = list(csv.DictReader(open(z.CSV, encoding="utf-8")))
+    with open(z.CSV, encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
     bolum = np.array([r["bolum"] for r in rows])
     X, y, kisi, oturum, t, test = z.load()
     dev = ~test

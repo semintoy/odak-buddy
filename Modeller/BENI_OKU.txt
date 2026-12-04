@@ -8,11 +8,11 @@ Her model kendi klasorunde. Her klasorde:
   sonuclar/             metrikler ve karisiklik matrisi
   <ad>_Model_Raporu.docx  ne, nasil calisir, egitim, sonuclar, neden, kodlar
 
-  A_Kurallar                 A    elle yazilmis aci kurallari              dogrulama %81,3
-  B_Klasik_Goruntu_Isleme    B    CLAHE/Otsu/HOG/LBP/solvePnP + SVM          %78,6   (B+K %80,1)
-  C_MediaPipe_RF             C    MediaPipe olculeri + Random Forest         %89,1   (C+K %89,1)
-  D_CNN                      D    MobileNetV3 CNN, dogrudan goruntu          %81,8
-  C2sn_Zaman_Penceresi       C2sn 13 olcum + son 2 sn, Random Forest       %93,4   <- CANLI SISTEMDE BU
+  A_Kurallar                 A    elle yazilmis aci kurallari              dogrulama %82,1
+  B_Klasik_Goruntu_Isleme    B    CLAHE/Otsu/HOG/LBP/solvePnP + SVM          %76,5   (B+K %78,5)
+  C_MediaPipe_RF             C    MediaPipe olculeri + Random Forest         %85,6   (C+K %85,7)
+  D_CNN                      D    MobileNetV3 CNN, dogrudan goruntu          %84,8
+  C2sn_Zaman_Penceresi       C2sn 13 olcum + son 2 sn, Random Forest       %93,1   <- CANLI SISTEMDE BU
 
 Canli sistemin modelini degistirmek: config.py icinde KARAR_MODELI = "C2sn" (A, B, BK, C, CK, D).
 Ortak program kok klasorde: main.py (kamera, MediaPipe, YOLO, ekran), model_karar.py (ortak karar kismi).

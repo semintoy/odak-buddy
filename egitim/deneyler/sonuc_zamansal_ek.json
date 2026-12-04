@@ -1,20 +1,20 @@
 {
   "pencere 3 sn, RF": {
-    "cv_dogruluk": 0.9393939393939394,
-    "cv_makro_f1": 0.9483524759108687,
-    "test_dogruluk": 0.9942979330007128,
-    "test_makro_f1": 0.9954360605887039
+    "cv_dogruluk": 0.9522588522588522,
+    "cv_makro_f1": 0.9594507105652679,
+    "test_dogruluk": 0.9946543121881682,
+    "test_makro_f1": 0.9957213471825328
   },
   "pencere 5 sn, RF": {
-    "cv_dogruluk": 0.9543646488753887,
-    "cv_makro_f1": 0.9608438027809314,
-    "test_dogruluk": 0.9942979330007128,
-    "test_makro_f1": 0.9954360605887039
+    "cv_dogruluk": 0.9558608058608059,
+    "cv_makro_f1": 0.9622663643861951,
+    "test_dogruluk": 0.9935851746258019,
+    "test_makro_f1": 0.9948654612200265
   },
   "pencereler 1+2+5 sn, RF": {
-    "cv_dogruluk": 0.949519056917625,
-    "cv_makro_f1": 0.9567083384843272,
-    "test_dogruluk": 0.9942979330007128,
-    "test_makro_f1": 0.9954360605887039
+    "cv_dogruluk": 0.9630647130647131,
+    "cv_makro_f1": 0.9685291970956034,
+    "test_dogruluk": 0.9946543121881682,
+    "test_makro_f1": 0.9957213471825328
   }
 }

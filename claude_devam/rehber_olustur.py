@@ -439,8 +439,8 @@ YONTEM("Zaman penceresi (son 2 saniye)",
        "sistemde de çalışır. Ders bağlantısı: 1. hafta \"video analizi: zaman bilgisi neden önemlidir?\"",
        "Dikkat dağınıklığı bir anlık değil, süren bir durum: telefona bakan kişi birkaç saniye bakar. Tek kare bazen "
        "yanıltır (göz kırpma, bir anlık baş hareketi).",
-       "Doğruluk %89,0'dan %93,4'e çıktı (testte %99,4). Bedeli: durum değişince model ortalama ~1 saniye geç tepki veriyor "
-       "(48 geçişte ölçüldü). 5 saniyelik pencere daha doğru (%95,4) ama ~2–5 saniye geç kalıyor; 2 saniye iyi bir denge.",
+       "Doğruluk %87,9'dan %93,1'e çıktı (testte %99,4). Bedeli: durum değişince model ortalama ~1 saniye geç tepki veriyor "
+       "(57 geçişte ölçüldü). 5 saniyelik pencere daha doğru (%95,6) ama ~2–5 saniye geç kalıyor; 2 saniye iyi bir denge.",
        "\"Doğruluk ile tepki hızı arasında bir denge var. Pencere uzadıkça model daha emin ama daha geç karar veriyor. "
        "Bunu ölçüp 2 saniyeyi seçtik.\"",
        "`egitim/deneyler/zamansal_deney.py`, `gecikme_deneyi.py`")
@@ -452,9 +452,9 @@ YONTEM("Landmark'lardan anlamlı ölçümler (öznitelik mühendisliği)",
        "koordinatlarından basit uzaklık / oran hesabı.",
        "Ham noktalar işe yaramadı çünkü içlerindeki faydalı bilgi kişiye özgü yüz şekliyle karışık; model neye bakacağını "
        "bilemedi. Biz \"neye bakmalı\" bilgisini ölçüm olarak verdik.",
-       "Yüz büyüklüğü tek başına %89,4 → %93,4. Neden: baş yana dönünce iki göz görüntüde birbirine yaklaşır, kişi telefona "
-       "eğilip geri yaslanınca yüz küçülür. 16 kişinin hepsinde aynı yönde (veri hatası değil). 9 ölçüm + 2 sn pencere: "
-       "%95,7. Koşul: kamera aynı uzaklıkta olmalı (Pi kamerası laptop kamerasının yerine konacak).",
+       "Yüz büyüklüğü tek başına %87,4 → %91,0. Neden: baş yana dönünce iki göz görüntüde birbirine yaklaşır, kişi telefona "
+       "eğilip geri yaslanınca yüz küçülür. 19 kişinin hepsinde aynı yönde (veri hatası değil). 9 ölçüm + 2 sn pencere: "
+       "%94,6. Koşul: kamera aynı uzaklıkta olmalı (Pi kamerası laptop kamerasının yerine konacak).",
        "\"Ham landmark'ları vermek katkı sağlamadı ama onlardan geometrik ölçümler türetince en büyük iyileşmeyi aldık. "
        "Az veride öznitelik mühendisliği belirleyici.\"",
        "`egitim/deneyler/landmark_deneyi.py`")
@@ -510,7 +510,7 @@ B([
 ])
 NOTE("**Hoca sorarsa: \"Test sonucu neden doğrulamadan yüksek?\"** \"Test seti rastgele seçilen 3 kişi; bu kişilerin "
      "kayıtları tesadüfen daha temiz çıktı (kurallı sistem bile onlarda çok iyiydi). Az kişiyle bu dalgalanma normal. Bu "
-     "yüzden model seçimini 13 kişilik doğrulamaya göre yaptık, testi sadece son kontrol olarak raporladık.\"", "E2F0D9")
+     "yüzden model seçimini 16 kişilik doğrulamaya göre yaptık, testi sadece son kontrol olarak raporladık.\"", "E2F0D9")
 
 H("7. Sonuçlar ve nasıl anlatılır?")
 if results:
@@ -525,8 +525,8 @@ if results:
         "**Kalibrasyon bilgisi (K)** klasik modele küçük bir katkı sağladı, C'ye sağlamadı. Beklediğimiz iyileşme "
         "çıkmadı, bunu da bir bulgu olarak raporladık.",
         "**En çok karışan:** ODAKLI ↔ ASAGI (klavyeye bakmak ile telefona bakmak). 'Kişi yok' neredeyse hiç karışmıyor.",
-        "**Ham 478 yüz noktası bir şey katmadı** (13 ölçümle de %89), **ama noktalardan türettiğimiz anlamlı ölçümler "
-        "çok kattı:** özellikle yüz büyüklüğü tek başına %89,4 → %93,4; 2 sn penceresiyle birlikte %95,7 (bkz. "
+        "**Ham 478 yüz noktası bir şey katmadı** (13 ölçümle daha da iyi: %87 ↔ %86), **ama noktalardan türettiğimiz anlamlı ölçümler "
+        "çok kattı:** özellikle yüz büyüklüğü tek başına %87,4 → %91,0; 2 sn penceresiyle birlikte %94,6 (bkz. "
         "\"Landmark'lardan anlamlı ölçümler\").",
     ])
 IMG(_RD / "egitim/sonuclar/karsilastirma.png", 15, "Modellerin karşılaştırması.")
@@ -575,45 +575,45 @@ NOTE("\"Canlı sistemde MediaPipe yüzü ve bakışı, YOLO telefonu ölçüyor;
      "FFF4CE")
 
 H("7.2 Bizim modelimiz neden daha iyi? Farkların nedenleri", 2)
-P("Hepsi aynı kişiler ve aynı bölmeyle ölçüldü (13 geliştirme kişisinde kişi bazında 4 katlı doğrulama). "
+P("Hepsi aynı kişiler ve aynı bölmeyle ölçüldü (16 geliştirme kişisinde kişi bazında 4 katlı doğrulama). "
   "Not: 2 sn modeli fotoğrafsız ölçüm veri setinin tüm satırlarında (saniyede 5 satır) ölçüldü; aynı veride tek kare "
-  "Random Forest %89,0 verir, yani **farkı yaratan yalnızca zaman bilgisidir.**")
+  "Random Forest %87,9 verir, yani **farkı yaratan yalnızca zaman bilgisidir.**")
 T(["Model", "Doğrulama", "Neden bu sonuç?"], [
-    ["2 sn modeli (bizimki)", "%93,4",
+    ["2 sn modeli (bizimki)", "%93,1",
      "C'nin bütün avantajları + son 2 saniye. Göz kırpma, bir anlık baş hareketi gibi tek karelik yanıltmalara kanmaz; "
      "telefona birkaç saniye bakmayı net görür. Oynaklık (std) ölçümü kıpırdanmayı da yakalar."],
-    ["C (tek kare RF)", "%89,1",
+    ["C (tek kare RF)", "%85,6",
      "Ölçümler MediaPipe'tan geliyor: milyonlarca yüzle eğitilmiş bir ağ, iris ve baş açısını çok doğru ölçüyor. "
      "Random Forest bu ölçümleri birlikte değerlendirip sınırları veriden öğreniyor. Ama tek kareye baktığı için anlık "
      "hareketlerde yanılıyor."],
-    ["D (CNN)", "%81,8",
-     "Ham fotoğraftan kendisi öğrenmek zorunda; bunun için 13 kişi / ~4.800 fotoğraf az. Kişinin görünüşünü (saç, "
-     "gözlük, arka plan) ezberleme eğiliminde: kişiye göre %71–95 arası değişiyor. 224×168'lik görüntüde göz birkaç "
-     "piksel, bu yüzden en zor ayırdığı sınıf yana bakma (DIKKAT F1 0,74). Telefonu ise iyi görüyor (ASAGI F1 0,84)."],
-    ["A (kurallar)", "%81,3",
+    ["D (CNN)", "%84,8",
+     "Ham fotoğraftan kendisi öğrenmek zorunda; bunun için 16 kişi / ~5.600 fotoğraf hâlâ az (13 kişiyle %81,8 idi, 16 kişiyle %84,8 oldu). Kişinin görünüşünü (saç, "
+     "gözlük, arka plan) ezberleme eğiliminde: kişiye göre %61–100 arası değişiyor. 224×168'lik görüntüde göz birkaç "
+     "piksel, bu yüzden en zor ayırdığı sınıf yana bakma (DIKKAT F1 0,78). Telefonu ise iyi görüyor (ASAGI F1 0,86)."],
+    ["A (kurallar)", "%82,1",
      "Sınırları biz koyduk ve keskin: bakış 1 derece fazla olunca karar değişiyor. Ölçümleri tek tek kontrol ediyor, "
      "birlikte değerlendiremiyor (ör. \"baş biraz eğik + göz aşağı + telefon güveni düşük\"). Kişiye göre tarama yapsa da "
      "sınırlar elle seçilmiş paylara bağlı."],
-    ["B (klasik GI + SVM)", "%78,6",
+    ["B (klasik GI + SVM)", "%76,5",
      "Baş açısını (solvePnP) iyi ölçüyor (MediaPipe ile r = 0,97). Zayıf yeri göz: göz bebeğini Otsu eşiklemeyle "
      "bulmak ışığa ve gözlüğe çok duyarlı. HOG/LBP gibi görünüş öznitelikleri de kişiye özgü (yüz şekli, gözlük), "
-     "yeni kişiye iyi genellenmiyor. En çok ODAKLI ↔ ASAGI karıştırıyor (ODAKLI F1 0,71)."],
-    ["+K (kalibrasyon)", "B'ye +1,5, C'ye 0",
+     "yeni kişiye iyi genellenmiyor. En çok ODAKLI ↔ ASAGI karıştırıyor (ODAKLI F1 0,72)."],
+    ["+K (kalibrasyon)", "B'ye +2,0, C'ye 0",
      "B'nin ölçümleri kaba olduğu için kişiye özel referans biraz yardım ediyor. C'nin ölçümleri zaten iyi; Random "
      "Forest kişiler arası farkı kendisi tolere ediyor."],
 ], [3.2, 2.4, 11.0])
 B([
     "**Ana fikir 1 — iyi ölçüm iyi modelden önce gelir:** C ve 2 sn modelinin üstünlüğü büyük ölçüde MediaPipe'ın doğru "
-    "ölçümlerinden geliyor. 478 noktayı eklemek bile bir şey katmadı; 13 doğru ölçüm yetiyor.",
-    "**Ana fikir 2 — veri azsa ham pikselden öğrenmek zor:** CNN çok güçlü bir yöntem ama 13 kişilik veriyle kişileri "
-    "ezberliyor. Daha çok kişiyle (ör. 50+) farkın kapanması beklenir.",
-    "**Ana fikir 3 — dikkat zamana yayılan bir durumdur:** tek kare yerine 2 saniyeye bakmak +4,4 puan getirdi. "
+    "ölçümlerinden geliyor. 478 noktayı eklemek bir şey katmadı, hatta biraz düşürdü; 13 doğru ölçüm yetiyor.",
+    "**Ana fikir 2 — veri azsa ham pikselden öğrenmek zor:** CNN çok güçlü bir yöntem ama az kişiyle kişileri "
+    "ezberliyor. 3 kişi eklenince en çok o iyileşti (+3 puan); daha çok kişiyle (ör. 50+) farkın kapanması beklenir.",
+    "**Ana fikir 3 — dikkat zamana yayılan bir durumdur:** tek kare yerine 2 saniyeye bakmak +5,2 puan getirdi. "
     "Bedeli ~1 sn gecikme; bunu ölçüp kabul edilebilir bulduk (5 sn daha doğru ama 2–5 sn geç kalıyor).",
-    "**Kurallardan farkı:** kuralları biz yazdık, model ise 16 kişinin elle etiketli verisinden öğrendi; ölçümleri "
-    "birlikte değerlendirebildiği için +12 puan.",
+    "**Kurallardan farkı:** kuralları biz yazdık, model ise 19 kişinin elle etiketli verisinden öğrendi; ölçümleri "
+    "birlikte değerlendirebildiği için +11 puan.",
 ])
 NOTE("Hoca \"neden sizinki daha iyi?\" derse: \"Üç nedeni var. Birincisi, ölçümleri MediaPipe'ın çok doğru yüz ağından "
-     "alıyoruz. İkincisi, kararı elle yazılmış eşikler değil, 16 kişinin etiketli verisinden öğrenen bir Random Forest "
+     "alıyoruz. İkincisi, kararı elle yazılmış eşikler değil, 19 kişinin etiketli verisinden öğrenen bir Random Forest "
      "veriyor. Üçüncüsü, tek kareye değil son 2 saniyeye bakıyor; dikkat dağınıklığı zamana yayılan bir durum. CNN "
      "fotoğraftan kendi öğrenmeye çalıştığı için bu kadar az veriyle kişileri ezberledi.\"", "FFF4CE")
 
@@ -684,7 +684,7 @@ H("10. Önerilen sunum akışı (10–12 slayt)")
 N([
     "Problem: çalışırken dikkat dağınıklığı; amaç tek kamerayla ölçmek (1 slayt).",
     "Sistem akışı şeması + canlı ekran görüntüsü (landmark'lar, YOLO kutuları) (1–2 slayt).",
-    "Veri toplama: etiket paneli, 16 kişi, kalite kontrol (1 slayt).",
+    "Veri toplama: etiket paneli, 19 kişi, kalite kontrol (1 slayt).",
     "Klasik görüntü işleme hattı: adım adım şekil (CLAHE, Otsu, morfoloji, HOG, LBP, solvePnP) (2 slayt).",
     "Derin öğrenme tarafı: MediaPipe, YOLO, CNN (1 slayt).",
     "Değerlendirme yöntemi: kişi bazında bölme, test seti (1 slayt).",

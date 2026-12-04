@@ -138,9 +138,9 @@ logs/session_20261203_120457_K001/
 - **Kural:** kağıda not alma ya da kitaptan okuma kareleri veri setine alınmaz. Bu kareler, ekrana bakarken aşağı bakmaya çok benziyor.
 
 ### Şu anki veri seti
-- **16 kişi** (K001–K003, K005–K011, K013–K018). K004 ve K012 kullanılmadı.
-- **16.633 satır** (saniyede 5 ölçüm) ve **5.722 fotoğraf**.
-- Satır sayısı etikete göre: ODAKLI 5.097 · DIKKAT 4.194 · ASAGI 5.359 · YOK 1.983.
+- **19 kişi** (K001–K003, K005–K011, K013–K021). K004 ve K012 kullanılmadı.
+- **19.186 satır** (saniyede 5 ölçüm) ve **6.604 fotoğraf**.
+- Satır sayısı etikete göre: ODAKLI 5.776 · DIKKAT 4.886 · ASAGI 6.180 · YOK 2.344.
 - **Fotoğrafsız hali bu depoda:** `veri_seti_olculer/odak_buddy_veri_seti.xlsx` (Excel) ve `.csv`.
   - Her satırda 13 ölçüm, gerçek etiket, programın tahmini ve `test_kisisi` sütunu var.
   - Excel'in sayfaları: veri, sütunlar (her sütunun açıklaması), özet, bilgi.
@@ -153,20 +153,20 @@ logs/session_20261203_120457_K001/
 ### Nasıl ölçtük? (Kişi bazında değerlendirme)
 Model, test edildiği kişiyi **eğitimde hiç görmemeli**. Görürse o kişinin yüzünü ezberler ve doğruluk sahte biçimde yüksek çıkar.
 - **Sabit test kişileri: K001, K005, K014.** Bu üç kişi eğitimde hiç kullanılmaz ve sonda bir kez ölçülür (`egitim/bolme.py`, `egitim/veri/test_kisileri.json`).
-- Kalan 13 kişi üzerinde **4 katlı kişi bazında çapraz doğrulama** yapılır (GroupKFold). Her katta bazı kişiler eğitimde, bazıları sınamada olur.
+- Kalan 16 kişi üzerinde **4 katlı kişi bazında çapraz doğrulama** yapılır (GroupKFold). Her katta bazı kişiler eğitimde, bazıları sınamada olur.
 - Asıl karşılaştırma ölçüsü **doğrulama** sonucudur. Test sonucu daha yüksek çıkıyor, çünkü test kişileri "kolay" çıktı.
 
 ### Sonuç tablosu
 
 | Model | Ne yapıyor? | Doğrulama | Makro F1 | Test | Klasör |
 |---|---|---|---|---|---|
-| **A** Kurallar | 30 sn taramaya göre açı eşikleri + 1 sn çoğunluk oyu | %81,3 | 0,841 | %94,7 | `Modeller/A_Kurallar` |
-| **B** Klasik görüntü işleme | CLAHE, hizalama, solvePnP, EAR, Otsu ile gözbebeği, HOG, LBP → PCA → SVM | %78,6 | 0,819 | %92,6 | `Modeller/B_Klasik_Goruntu_Isleme` |
-| **B+K** | B + kalibrasyona göre bağıl açılar | %80,1 | 0,831 | %93,4 | 〃 |
-| **C** MediaPipe + RF | 13 ölçüm + landmark → Random Forest | %89,1 | 0,910 | %98,0 | `Modeller/C_MediaPipe_RF` |
-| **C+K** | C + kalibrasyona göre bağıl açılar | %89,1 | 0,909 | %97,6 | 〃 |
-| **D** CNN | MobileNetV3, doğrudan fotoğraftan | %81,8 | 0,841 | %94,6 | `Modeller/D_CNN` |
-| **C2sn** ⭐ | 13 ölçüm + **son 2 saniye** → Random Forest | **%93,4** | **0,943** | **%99,4** | `Modeller/C2sn_Zaman_Penceresi` |
+| **A** Kurallar | 30 sn taramaya göre açı eşikleri + 1 sn çoğunluk oyu | %82,1 | 0,847 | %94,7 | `Modeller/A_Kurallar` |
+| **B** Klasik görüntü işleme | CLAHE, hizalama, solvePnP, EAR, Otsu ile gözbebeği, HOG, LBP → PCA → SVM | %76,5 | 0,800 | %93,1 | `Modeller/B_Klasik_Goruntu_Isleme` |
+| **B+K** | B + kalibrasyona göre bağıl açılar | %78,5 | 0,817 | %94,1 | 〃 |
+| **C** MediaPipe + RF | 13 ölçüm + landmark → Random Forest | %85,6 | 0,879 | %98,0 | `Modeller/C_MediaPipe_RF` |
+| **C+K** | C + kalibrasyona göre bağıl açılar | %85,7 | 0,880 | %97,3 | 〃 |
+| **D** CNN | MobileNetV3, doğrudan fotoğraftan | %84,8 | 0,864 | %97,1 | `Modeller/D_CNN` |
+| **C2sn** ⭐ | 13 ölçüm + **son 2 saniye** → Random Forest | **%93,1** | **0,942** | **%99,4** | `Modeller/C2sn_Zaman_Penceresi` |
 
 **Canlı sistemde C2sn çalışıyor** (`config.KARAR_MODELI = "C2sn"`). Diğer modelleri canlı denemek için ilgili klasördeki `DENE_<ad>.bat` dosyasına çift tıklayın. Her klasörde modelin kodu (`canli.py`), eğitimi (`EGIT.bat`), sonuçları ve Word raporu var.
 
@@ -176,20 +176,20 @@ Model, test edildiği kişiyi **eğitimde hiç görmemeli**. Görürse o kişini
 
     | Pencere | Doğrulama | Ortalama gecikme |
     |---|---|---|
-    | tek kare | %89,0 | 0,4 sn |
-    | 1 sn | %92,3 | – |
-    | **2 sn** | **%93,4** | **1,0 sn** |
-    | 5 sn | %95,4 | 2,2 sn |
+    | tek kare | %87,9 | 0,6 sn |
+    | 1 sn | %91,6 | 0,7 sn |
+    | **2 sn** | **%93,1** | **1,1 sn** |
+    | 5 sn | %95,6 | 2,2 sn |
 
   - **2 sn, doğruluk ile hız arasında en iyi denge.**
 - **C, B ve D'den iyi**, çünkü MediaPipe'ın ölçümleri **geometrik** (açılar, oranlar). Bu ölçümler kişiden kişiye pek değişmez.
 - **B zayıf**, çünkü 640×480 görüntüde göz yaklaşık 25 piksel. Gözbebeği ve doku (HOG/LBP) bulanık kalıyor ve doku kişiye özgü.
-- **D (CNN) zayıf**, çünkü 13 kişi bir CNN için az. Ağ, bakış yönü yerine kişinin görünüşünü ve arka planı öğreniyor: kişiye göre %71–95 arası. Buna karşın **en hızlısı** (7 ms) ve MediaPipe gerektirmiyor.
+- **D (CNN)** az veriyle zorlanıyor: ağ, bakış yönü yerine kişinin görünüşünü ve arka planı da öğreniyor (kişiye göre %61–100). Ama **veri arttıkça en çok o iyileşiyor**: 13 eğitim kişisinden 16'ya çıkınca %81,8 → %84,8. Ayrıca **en hızlısı** (7 ms) ve MediaPipe gerektirmiyor.
 - **A (kurallar)** ODAKLI'da çok iyi, çünkü kişiye özel kalibrasyonu var. Ama klavyeye bakma ile telefona bakmayı ayıramıyor.
-- **K (kalibrasyon öznitelikleri)** B'ye +1,5 puan kattı, C'ye katmadı. C'nin ölçümleri zaten kalibrasyona gerek duymayacak kadar güçlü.
+- **K (kalibrasyon öznitelikleri)** B'ye +2,0 puan kattı, C'ye katmadı. C'nin ölçümleri zaten kalibrasyona gerek duymayacak kadar güçlü.
 
 ### Landmark deneyi: noktalar bir işe yarıyor mu?
-Ham 478 noktayı modele vermek **katkı sağlamadı** (yüz şekli kişiye özgü). Bunun yerine noktalardan **9 anlamlı ölçüm** türettik (`egitim/deneyler/landmark_deneyi.py`):
+Ham 478 noktayı modele vermek **katkı sağlamadı, hatta biraz düşürdü** (yüz şekli kişiye özgü; sadece 13 ölçümle %87,4, noktalar eklenince C %85,6). Bunun yerine noktalardan **9 anlamlı ölçüm** türettik (`egitim/deneyler/landmark_deneyi.py`):
 
 | Ölçüm | Neyi ölçüyor? |
 |---|---|
@@ -200,15 +200,15 @@ Ham 478 noktayı modele vermek **katkı sağlamadı** (yüz şekli kişiye özg�
 | `iris_v_sag`, `iris_v_sol` | Her gözde irisin dikey konumu |
 | `agiz` | Ağız açıklığı |
 
-Sonuç: 13 ölçüm %89,4 → + `yuz_boyu` %93,4 → + 9 ölçüm %94,0. Zaman penceresiyle birlikte: C2sn %94,0 → **C2snL %95,7** (aynı fotoğraflı karelerde, test %99,0).
-- `yuz_boyu` 16 kişinin hepsinde, kişi başka yere bakınca küçülüyor. Bu gerçek bir davranış: kişi arkasına yaslanıyor ya da dönüyor.
+Sonuç (6.604 fotoğraflı karede): 13 ölçüm %87,4 → + `yuz_boyu` %91,0 → + 9 ölçüm %93,5. Zaman penceresiyle birlikte: C2sn %92,2 → **C2snL %94,6** (test %99,0). Aynı özniteliklerle gradyan artırma (HistGradientBoosting) %96,3 verdi.
+- `yuz_boyu` 19 kişinin hepsinde, kişi başka yere bakınca küçülüyor. Bu gerçek bir davranış: kişi arkasına yaslanıyor ya da dönüyor.
 - **Koşul:** kamera her kayıtta aynı yerde olmalı.
 - C2snL henüz canlı sisteme **takılmadı** (karar verilecek).
 
 ### Hata analizi (`egitim/deneyler/hata_analizi.py`)
 - En çok karışanlar: ASAGI ↔ DIKKAT ve ASAGI ↔ ODAKLI (klavyeye bakma ile telefona bakma). KISI_YOK hatasız.
-- Hataların %66'sı 3 kişide (K009, K010, K011).
-- Bölümün ilk 2 saniyesinde hata daha fazla: kişi yeni pozisyona geçiyor.
+- Hataların yarısı 3 kişide (K009, K021, K011).
+- Bölümün ilk 2 saniyesinde hata oranı %11,7, sonrasında ~%5: kişi yeni pozisyona geçiyor.
 
 ### Hız
 Bu laptopta (i7-7700HQ) bir kare 36,4 ms'den **24,4 ms**'ye indi. Yüz ağı çizimi tek seferde yapıldı ve yüz çizimleri önbelleğe alındı; görüntü piksel piksel aynı kaldı.

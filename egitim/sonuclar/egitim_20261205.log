@@ -1,0 +1,164 @@
+== veri_hazirla
+6604 ornek, 19 kisi ['K001', 'K002', 'K003', 'K005', 'K006', 'K007', 'K008', 'K009', 'K010', 'K011', 'K013', 'K014', 'K015', 'K016', 'K017', 'K018', 'K019', 'K020', 'K021'], 63 sn
+etiketler: {'ODAKLI': 2000, 'DIKKAT_DAGINIK': 1673, 'DIKKAT_DAGINIK_ASAGI': 2138, 'KISI_YOK': 793}
+B: (6604, 2656)  C: (6604, 969)  D: (6604, 168, 224, 3)
+== egit_klasik
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+gelistirme: [np.str_('K002'), np.str_('K003'), np.str_('K006'), np.str_('K007'), np.str_('K008'), np.str_('K009'), np.str_('K010'), np.str_('K011'), np.str_('K013'), np.str_('K015'), np.str_('K016'), np.str_('K017'), np.str_('K018'), np.str_('K019'), np.str_('K020'), np.str_('K021')] (5649 ornek) | TEST: [np.str_('K001'), np.str_('K005'), np.str_('K014')] (955 ornek)
+== A: CV dogruluk 0.821 | TEST dogruluk 0.947
+   B: kat 1 dogruluk 0.606
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   B: kat 2 dogruluk 0.807
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   B: kat 3 dogruluk 0.793
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   B: kat 4 dogruluk 0.848
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+== B: CV dogruluk 0.765 F1 0.800 | TEST dogruluk 0.931 F1 0.940
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   BK: kat 1 dogruluk 0.637
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   BK: kat 2 dogruluk 0.825
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   BK: kat 3 dogruluk 0.811
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+   BK: kat 4 dogruluk 0.862
+C:\Users\hp\AppData\Local\Programs\Python\Python314\Lib\site-packages\sklearn\svm\_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+== BK: CV dogruluk 0.785 F1 0.817 | TEST dogruluk 0.941 F1 0.949
+   C: kat 1 dogruluk 0.796
+   C: kat 2 dogruluk 0.816
+   C: kat 3 dogruluk 0.933
+   C: kat 4 dogruluk 0.878
+== C: CV dogruluk 0.856 F1 0.879 | TEST dogruluk 0.980 F1 0.982
+   CK: kat 1 dogruluk 0.809
+   CK: kat 2 dogruluk 0.838
+   CK: kat 3 dogruluk 0.859
+   CK: kat 4 dogruluk 0.924
+== CK: CV dogruluk 0.857 F1 0.880 | TEST dogruluk 0.973 F1 0.976
+== disa_aktar
+19186 satir, 19 kisi -> C:\Users\hp\Desktop\buddy_proje_mediapipe\veri_seti_olculer
+  odak_buddy_veri_seti.csv: 3.0 MB
+  odak_buddy_veri_seti.xlsx: 2.0 MB
+== egit_zaman
+   C2sn: kat 1 dogruluk 0.916
+   C2sn: kat 2 dogruluk 0.953
+   C2sn: kat 3 dogruluk 0.924
+   C2sn: kat 4 dogruluk 0.931
+== C2sn: CV dogruluk 0.931 F1 0.942 | TEST dogruluk 0.994 F1 0.995
+== HIZLI KISIM BITTI
+== egit_cnn
+   [kat 1] epoch 1/8 kayip 0.678 (89 sn)
+   [kat 1] epoch 2/8 kayip 0.286 (89 sn)
+   [kat 1] epoch 3/8 kayip 0.261 (93 sn)
+   [kat 1] epoch 4/8 kayip 0.253 (86 sn)
+   [kat 1] epoch 5/8 kayip 0.244 (88 sn)
+   [kat 1] epoch 6/8 kayip 0.240 (92 sn)
+   [kat 1] epoch 7/8 kayip 0.237 (96 sn)
+   [kat 1] epoch 8/8 kayip 0.236 (89 sn)
+   D: kat 1 dogruluk 0.803
+   [kat 2] epoch 1/8 kayip 0.730 (102 sn)
+   [kat 2] epoch 2/8 kayip 0.305 (88 sn)
+   [kat 2] epoch 3/8 kayip 0.277 (91 sn)
+   [kat 2] epoch 4/8 kayip 0.259 (90 sn)
+   [kat 2] epoch 5/8 kayip 0.255 (104 sn)
+   [kat 2] epoch 6/8 kayip 0.251 (102 sn)
+   [kat 2] epoch 7/8 kayip 0.248 (108 sn)
+   [kat 2] epoch 8/8 kayip 0.244 (106 sn)
+   D: kat 2 dogruluk 0.847
+   [kat 3] epoch 1/8 kayip 0.694 (91 sn)
+   [kat 3] epoch 2/8 kayip 0.300 (94 sn)
+   [kat 3] epoch 3/8 kayip 0.273 (88 sn)
+   [kat 3] epoch 4/8 kayip 0.259 (91 sn)
+   [kat 3] epoch 5/8 kayip 0.250 (88 sn)
+   [kat 3] epoch 6/8 kayip 0.249 (96 sn)
+   [kat 3] epoch 7/8 kayip 0.243 (87 sn)
+   [kat 3] epoch 8/8 kayip 0.241 (88 sn)
+   D: kat 3 dogruluk 0.928
+   [kat 4] epoch 1/8 kayip 0.694 (88 sn)
+   [kat 4] epoch 2/8 kayip 0.285 (91 sn)
+   [kat 4] epoch 3/8 kayip 0.266 (89 sn)
+   [kat 4] epoch 4/8 kayip 0.261 (94 sn)
+   [kat 4] epoch 5/8 kayip 0.251 (98 sn)
+   [kat 4] epoch 6/8 kayip 0.245 (89 sn)
+   [kat 4] epoch 7/8 kayip 0.244 (90 sn)
+   [kat 4] epoch 8/8 kayip 0.245 (91 sn)
+   D: kat 4 dogruluk 0.815
+   [son model: tum gelistirme seti] epoch 1/8 kayip 0.677 (118 sn)
+   [son model: tum gelistirme seti] epoch 2/8 kayip 0.287 (119 sn)
+   [son model: tum gelistirme seti] epoch 3/8 kayip 0.269 (121 sn)
+   [son model: tum gelistirme seti] epoch 4/8 kayip 0.254 (116 sn)
+   [son model: tum gelistirme seti] epoch 5/8 kayip 0.252 (115 sn)
+   [son model: tum gelistirme seti] epoch 6/8 kayip 0.244 (124 sn)
+   [son model: tum gelistirme seti] epoch 7/8 kayip 0.240 (121 sn)
+   [son model: tum gelistirme seti] epoch 8/8 kayip 0.239 (125 sn)
+C:\Users\hp\Desktop\buddy_proje_mediapipe\egitim\egit_cnn.py:121: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(final, dummy, str(MODEL / "model_D.onnx"), input_names=["goruntu"],
+== D: CV dogruluk 0.848 F1 0.864 | TEST dogruluk 0.971 F1 0.974
+== hiz_olc
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1796424340.633716   20484 face_landmarker_graph.cc:181] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796424340.646822    1628 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796424340.661573   22148 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+mediapipe_ms           11.8 ms
+B_oznitelik_ms         3.8 ms
+B_tahmin_ms            6.4 ms
+C_oznitelik_ms         0.1 ms
+C_tahmin_ms            13.2 ms
+D_onnx_opencv_ms       7.6 ms
+yolo_onnx_opencv_ms    40.9 ms
+not                    Intel i7-7700HQ, tek is parcacigi (cv2.setNumThreads(1)); Raspberry Pi 5'te ~2-4 kat yavas beklenir.
+== sonuc_raporu
+## Dogrulama: gelistirme seti, 4 katli kisi bazinda capraz dogrulama (5649 ornek)
+
+| Model | Dogruluk | Makro F1 | ODAKLI F1 | DIKKAT F1 | ASAGI F1 | YOK F1 | 3 sinif dogruluk | ms/kare |
+|---|---|---|---|---|---|---|---|---|
+| A. Kurallar | 0.821 | 0.847 | 0.808 | 0.793 | 0.786 | 1.000 | 0.871 | 11.8 |
+| B. Klasik GI + SVM | 0.765 | 0.800 | 0.720 | 0.797 | 0.685 | 0.999 | 0.850 | 22.1 |
+| B+K (kalibrasyonlu) | 0.785 | 0.817 | 0.744 | 0.810 | 0.715 | 0.999 | 0.861 | 22.1 |
+| C. MediaPipe + RF | 0.856 | 0.879 | 0.819 | 0.896 | 0.802 | 0.999 | 0.893 | 25.1 |
+| C+K (kalibrasyonlu) | 0.857 | 0.880 | 0.814 | 0.889 | 0.819 | 0.999 | 0.891 | 25.1 |
+| D. CNN (MobileNetV3) | 0.848 | 0.864 | 0.839 | 0.776 | 0.864 | 0.976 | 0.903 | 7.6 |
+
+## Test: ayrilmis kisiler K001, K005, K014 (955 ornek), gelistirme setiyle egitilen son model
+
+| Model | Dogruluk | Makro F1 | ODAKLI F1 | DIKKAT F1 | ASAGI F1 | YOK F1 | 3 sinif dogruluk | ms/kare |
+|---|---|---|---|---|---|---|---|---|
+| A. Kurallar | 0.947 | 0.954 | 0.947 | 0.919 | 0.948 | 1.000 | 0.965 | 11.8 |
+| B. Klasik GI + SVM | 0.931 | 0.940 | 0.970 | 0.886 | 0.907 | 0.996 | 0.980 | 22.1 |
+| B+K (kalibrasyonlu) | 0.941 | 0.949 | 0.968 | 0.904 | 0.927 | 0.996 | 0.979 | 22.1 |
+| C. MediaPipe + RF | 0.980 | 0.982 | 0.982 | 0.978 | 0.975 | 0.996 | 0.987 | 25.1 |
+| C+K (kalibrasyonlu) | 0.973 | 0.976 | 0.980 | 0.966 | 0.963 | 0.996 | 0.986 | 25.1 |
+| D. CNN (MobileNetV3) | 0.971 | 0.974 | 0.992 | 0.950 | 0.957 | 0.996 | 0.994 | 7.6 |
+
+## Kisi bazinda dogruluk (kisi egitimde yokken; * = test kisisi)
+
+| Model | K001* | K002 | K003 | K005* | K006 | K007 | K008 | K009 | K010 | K011 | K013 | K014* | K015 | K016 | K017 | K018 | K019 | K020 | K021 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A. Kurallar | 0.96 | 0.81 | 0.77 | 0.92 | 0.89 | 0.91 | 0.92 | 0.83 | 0.62 | 0.81 | 0.71 | 0.94 | 0.69 | 0.92 | 0.79 | 1.00 | 0.90 | 0.77 | 0.96 |
+| B. Klasik GI + SVM | 0.94 | 0.66 | 0.87 | 0.85 | 0.62 | 0.92 | 0.93 | 0.54 | 0.79 | 0.66 | 0.74 | 0.96 | 0.96 | 0.88 | 0.76 | 0.84 | 0.88 | 0.79 | 0.36 |
+| B+K (kalibrasyonlu) | 0.94 | 0.66 | 0.87 | 0.90 | 0.65 | 0.91 | 0.95 | 0.60 | 0.83 | 0.69 | 0.77 | 0.96 | 0.97 | 0.90 | 0.78 | 0.86 | 0.88 | 0.80 | 0.36 |
+| C. MediaPipe + RF | 0.97 | 0.76 | 0.92 | 0.97 | 0.97 | 0.98 | 0.90 | 0.71 | 0.71 | 0.74 | 0.85 | 0.99 | 0.99 | 0.96 | 0.96 | 1.00 | 0.92 | 0.70 | 0.80 |
+| C+K (kalibrasyonlu) | 0.97 | 0.86 | 0.82 | 0.98 | 0.92 | 1.00 | 0.93 | 0.70 | 0.71 | 0.86 | 0.79 | 0.98 | 0.99 | 0.96 | 0.96 | 0.92 | 0.92 | 0.78 | 0.82 |
+| D. CNN (MobileNetV3) | 0.97 | 0.74 | 0.90 | 0.92 | 0.82 | 1.00 | 0.87 | 0.89 | 0.92 | 0.90 | 0.93 | 1.00 | 0.71 | 0.83 | 0.87 | 0.99 | 0.76 | 0.61 | 0.61 |
+
+grafikler: C:\Users\hp\Desktop\buddy_proje_mediapipe\egitim\sonuclar
+== adim_adim
+yazildi: C:\Users\hp\Desktop\buddy_proje_mediapipe\egitim\sonuclar\B_adim_adim.png | kaynak: K009_01_p1_odakli_1796307691380.jpg
+== model_klasorleri
+hazir: Modeller\A_Kurallar
+hazir: Modeller\B_Klasik_Goruntu_Isleme
+hazir: Modeller\C_MediaPipe_RF
+hazir: Modeller\D_CNN
+hazir: Modeller\C2sn_Zaman_Penceresi
+== CNN KISMI BITTI

@@ -1,29 +1,29 @@
 {
   "tek kare": {
-    "gecis_sayisi": 48,
+    "gecis_sayisi": 57,
     "medyan_gecikme_sn": 0.0,
-    "ortalama_gecikme_sn": 0.4297872340425532,
-    "yuzde90_gecikme_sn": 1.9199999999999988,
+    "ortalama_gecikme_sn": 0.6107142857142858,
+    "yuzde90_gecikme_sn": 2.8,
     "12sn_icinde_gecemedi": 1
   },
   "1 sn": {
-    "gecis_sayisi": 48,
-    "medyan_gecikme_sn": 0.7,
-    "ortalama_gecikme_sn": 0.6291666666666668,
-    "yuzde90_gecikme_sn": 1.280000000000007,
+    "gecis_sayisi": 57,
+    "medyan_gecikme_sn": 0.6,
+    "ortalama_gecikme_sn": 0.7333333333333333,
+    "yuzde90_gecikme_sn": 2.1599999999999993,
     "12sn_icinde_gecemedi": 0
   },
   "2 sn": {
-    "gecis_sayisi": 48,
-    "medyan_gecikme_sn": 0.7,
-    "ortalama_gecikme_sn": 0.9791666666666666,
-    "yuzde90_gecikme_sn": 1.8,
+    "gecis_sayisi": 57,
+    "medyan_gecikme_sn": 1.0,
+    "ortalama_gecikme_sn": 1.063157894736842,
+    "yuzde90_gecikme_sn": 1.8799999999999997,
     "12sn_icinde_gecemedi": 0
   },
   "5 sn": {
-    "gecis_sayisi": 48,
-    "medyan_gecikme_sn": 0.9,
-    "ortalama_gecikme_sn": 2.154166666666667,
+    "gecis_sayisi": 57,
+    "medyan_gecikme_sn": 1.8,
+    "ortalama_gecikme_sn": 2.249122807017544,
     "yuzde90_gecikme_sn": 4.8,
     "12sn_icinde_gecemedi": 0
   }

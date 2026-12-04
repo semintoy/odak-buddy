@@ -189,6 +189,17 @@ Raspberry Pi 5 + kamera modülü + ekranla çalışan bir **odak takip sistemi**
     - `0_KURULUM.bat` artık kök klasörde (paylasim_paketi kopyalıyor). `config.KAMERA` (None = otomatik; USB webcam için 1), `main.py` bunu kullanıyor.
     - Yükleme: gh CLI kuruldu (winget), kullanıcı `gh auth login` yapacak, `gh repo create --private`, ekip `Settings → Collaborators` ile eklenecek.
 
+30. **(5 Aralık) K019, K020, K021 kaydedildi, incelendi, gerçek veri setine taşındı; modeller 19 kişiyle yeniden eğitildi** (kullanıcı: "al, taşı, yeniden eğit, GitHub'ı güncelle").
+    - Yeni 3 kişi (görülmemiş) üzerinde canlı C2sn %93,0, kurallar %86,7. K020 .3.'te telefon kucakta, kadraj dışında → en zor.
+    - Eski modeller/sonuçlar: `model_yedek_20261205_16kisi/` (gitignore). Test kişileri aynı (K001, K005, K014); geliştirme 16 kişi.
+    - Doğrulama / test: A 82,1/94,7 · B 76,5/93,1 · BK 78,5/94,1 · C 85,6/98,0 · CK 85,7/97,3 · **D 84,8/97,1** (13→16 kişi +3 puan) · **C2sn 93,1/99,4**. Doğrulamanın düşmesi yeni zor kişilerden; test sabit ve kötüleşmedi.
+    - Deneyler yeniden: zaman (tek kare 87,9 → 2 sn 93,1 → 5 sn 95,6), gecikme 57 geçiş (2 sn ort. 1,1 sn), landmark (13 ölçüm 87,4 → +yuz_boyu 91,0 → C2snL 94,6; HGB 96,3), hata analizi (yarısı K009/K021/K011). `zamansal_deney.py` artık 3/5 sn ve birleşik pencereyi de yazıyor (`sonuc_zamansal_ek.json`); `gecikme_deneyi.py` `egit_zaman`'ı kullanıyor.
+    - Rapor/rehber/model raporları/README sayıları güncellendi; GitHub güncellendi.
+31. **(5 Aralık) Raspberry Pi 5 kurulum denemesi: açılmadı.**
+    - Eski Lexar bellek bozuk (aynı blokta G/Ç hatası); dosyaları Masaüstü `USB_Lexar_yedek`. Yeni SanDisk 64 GB'a Raspberry Pi OS 64-bit yazıldı (Imager; hostname `odakbuddy`, kullanıcı `buddy`, SSH yalnız anahtar: laptop `~/.ssh/id_ed25519`, ev Wi-Fi'si, cloud-init). `config.txt` sonuna `usb_max_current_enable=1` eklendi.
+    - Pi (gerçek Pi 5; fotoğraflar `C:/Users/hp/mediapipe_projem/pi5_fotolar`) Apple 20 W ile prizde, bellek mavi portta: ağda yok; `cmdline.txt` hâlâ `resize` içeriyor ve rootfs 5 GB → Linux hiç başlamadı (bootloader USB'yi açmıyor). Imager "Bootloader → USB Boot" denendi: hızlı yeşil yanıp sönme yok. Kullanıcı microSD almak istemiyor; mikro HDMI kablo yok. Öneri: mikro HDMI kablo (teşhis) / resmi 27 W adaptör / microSD.
+    - Laptop: USB-C (Thunderbolt) ve HDMI çıkışı çalışmıyor; Windows 31.07.2026'da kurulmuş, o tarihten beri harici monitör hiç tanınmamış → HP sürücüleri (chipset, Thunderbolt, grafik, BIOS) eksik olabilir; HP Support Assistant önerildi.
+
 ## 4. Şu anki durum
 
 - Kod Windows'ta hazır. Testlerin hepsi **kamerasız** yapıldı: kayıtlı kareler + sahte kamera ve tuşlar, ayrıca kuralların birim testleri.

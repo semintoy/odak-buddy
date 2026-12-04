@@ -7,7 +7,7 @@ Pencere oznitelikleri NEDENSELDIR (yalnizca gecmis kareler; canli sistemde de he
 oturum icinde, 1 sn'den buyuk zaman bosluklarinda sifirlanir (gecersiz/ silinmis kisimlar atlanmaz).
 
 Kullanim: python egitim/deneyler/zamansal_deney.py
-Cikti:    egitim/deneyler/sonuc_zamansal.json
+Cikti:    egitim/deneyler/sonuc_zamansal.json (1-2 sn) ve sonuc_zamansal_ek.json (3-5 sn, birlesik)
 """
 import json
 import sys
@@ -72,6 +72,14 @@ def main():
     res["tek kare, gradyan artirma"] = evaluate("tek kare, gradyan artirma", hgb, X, y, kisi, dev, test, oturum, t)
     (OUT / "sonuc_zamansal.json").write_text(json.dumps({"sonuclar": res, "sure_sn": time.time() - t0,
                                                          "satir": int(len(y))}, indent=2, ensure_ascii=False), encoding="utf-8")
+    # daha uzun pencereler (dogruluk artar ama tepki gecikir: gecikme_deneyi.py)
+    ek = {}
+    for w, lab in ((15, "3 sn"), (25, "5 sn")):
+        ek[f"pencere {lab}, RF"] = evaluate(f"pencere {lab}, RF", rf, window_feats(X, oturum, t, w), y, kisi, dev, test, oturum, t)
+    birlesik = np.hstack([window_feats(X, oturum, t, 5), window_feats(X, oturum, t, 10)[:, len(F):],
+                          window_feats(X, oturum, t, 25)[:, len(F):]])
+    ek["pencereler 1+2+5 sn, RF"] = evaluate("pencereler 1+2+5 sn, RF", rf, birlesik, y, kisi, dev, test, oturum, t)
+    (OUT / "sonuc_zamansal_ek.json").write_text(json.dumps(ek, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":
