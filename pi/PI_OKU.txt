@@ -10,7 +10,7 @@ GEREKENLER
   klavye (kurulum icin), Raspberry Pi OS (64-bit, masaustu) yuklu bellek, internet.
 
 1) KLASORU PI'YE TASI
-  - Laptopta bu klasoru (3_KOD ya da proje klasoru) bir USB bellege kopyala.
+  - Laptopta teslim paketindeki 3_KOD klasorunu bir USB bellege kopyala.
   - Pi'de bellegi tak, klasoru "Ana klasor"e (/home/<kullanici>) kopyala ve adini
     odak_buddy yap.
 
