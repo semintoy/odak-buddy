@@ -50,11 +50,8 @@ def hog_image(gray, cell=8, bins=9):
 def main():
     if len(sys.argv) > 1:
         img_p = Path(sys.argv[1])
-    else:
-        import csv
-        rows = [r for r in csv.DictReader(open(ROOT / "egitim/veri/ornekler.csv", encoding="utf-8"))
-                if r["yuz"] == "1" and r["etiket"] == "1"]
-        img_p = ROOT / rows[len(rows) // 3]["dosya"]
+    else:   # proje sahibinin kendi deneme kaydi (rapordaki diger ornek karelerle ayni oturum)
+        img_p = ROOT / "logs_deneme/session_20261202_151524/frames/ODAKLI/1796213784216.jpg"
     frame = cv2.imread(str(img_p))
     lm = np.load(img_p.with_suffix(".npy"))
     d = {}
