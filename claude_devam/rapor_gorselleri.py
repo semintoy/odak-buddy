@@ -1,5 +1,5 @@
 """Rapor icin sekilleri uretir -> claude_devam/rapor_gorseller/
-Kullanim (proje klasorunde): python claude_devam/rapor_gorselleri.py
+Kullanim (proje klasorunde): python claude_devam/rapor_gorselleri.py   (yalniz akis semalari: --diyagram)
 Ornek kare: logs_deneme/session_20261202_151524 (ilk test) kullanilir.
 """
 import glob
@@ -20,27 +20,82 @@ sys.path.insert(0, str(ROOT))
 plt.rcParams["font.family"] = "DejaVu Sans"
 
 
+def _box(ax, x, y, w, h, text, color, size=8.5, bold=False):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", fc=color, ec="#333", lw=1))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size,
+            fontweight="bold" if bold else "normal")
+
+
+def _arrow(ax, x1, y1, x2, y2, text="", dashed=False):
+    ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                arrowprops=dict(arrowstyle="->", lw=1.4, color="#333", ls="--" if dashed else "-"))
+    if text:
+        ax.text((x1 + x2) / 2, (y1 + y2) / 2 + 0.12, text, ha="center", fontsize=7.5, color="#555")
+
+
+def genel_akis():
+    """Projenin tamami: veri toplama -> kalite kontrol -> egitim -> degerlendirme -> canli sistem."""
+    fig, ax = plt.subplots(figsize=(11, 6.2), dpi=150)
+    ax.set_xlim(0, 11); ax.set_ylim(0, 6.2); ax.axis("off")
+    lanes = [(4.25, "1. VERİ SETİ ÇEKME (laptop)", "#dde8f5"),
+             (2.15, "2. MODEL ÖĞRENME (laptop)", "#fff2cc"),
+             (0.05, "3. CANLI SİSTEM (laptop / Raspberry Pi)", "#e2f0d9")]
+    for y, title, col in lanes:
+        ax.add_patch(FancyBboxPatch((0.05, y), 10.9, 1.9, boxstyle="round,pad=0.02", fc=col, ec="none", alpha=0.45))
+        ax.text(0.2, y + 1.72, title, fontsize=9, fontweight="bold", color="#333")
+    w, h = 1.85, 1.05
+    # 1. veri seti
+    y = 4.45
+    _box(ax, 0.25, y, w, h, "30 sn kalibrasyon\nekran + klavye\ntaranır", "white")
+    _box(ax, 2.4, y, w, h, "Etiket paneli\nkişi .1. .2. .3. .4.\nile etiketler", "white")
+    _box(ax, 4.55, y, w, h, "Kayıt\nölçümler (5/sn) +\nfotoğraf + 478 nokta", "white")
+    _box(ax, 6.7, y, w, h, "Kalite kontrol\n.9. silme, kare inceleme,\nLaplacian netlik", "white")
+    _box(ax, 8.85, y, 1.95, h, "Veri seti\n19 kişi, 19.186 satır,\n6.604 fotoğraf", "#bcd3ee", bold=True)
+    for x in (2.1, 4.25, 6.4, 8.55):
+        _arrow(ax, x, y + h / 2, x + 0.3, y + h / 2)
+    # 2. egitim
+    y = 2.35
+    _box(ax, 0.25, y, w, h, "Kişi bazında bölme\n3 test kişisi ayrı,\n16 kişide 4 katlı", "white")
+    _box(ax, 2.4, y, w, h, "Öznitelikler\nklasik GI (B), MediaPipe\n(C), ham kare (D)", "white")
+    _box(ax, 4.55, y, w, h, "Eğitim\nA kurallar, B SVM, C RF,\nD CNN, C2sn RF", "white")
+    _box(ax, 6.7, y, w, h, "Değerlendirme\ndoğruluk, makro F1,\nkarışıklık matrisi", "white")
+    _box(ax, 8.85, y, 1.95, h, "En iyi model: C2sn\nson 2 sn + RF\ndoğrulama %93,1", "#f6dc8e", bold=True)
+    for x in (2.1, 4.25, 6.4, 8.55):
+        _arrow(ax, x, y + h / 2, x + 0.3, y + h / 2)
+    _arrow(ax, 9.8, 4.45, 9.8, 3.42, "")
+    ax.text(9.9, 3.9, "veri", fontsize=7.5, color="#555")
+    # 3. canli
+    y = 0.25
+    _box(ax, 0.25, y, w, h, "Kamera\n640×480", "white")
+    _box(ax, 2.4, y, w, h, "MediaPipe + YOLO\n13 ölçüm\n(bakış, baş, göz, telefon)", "white")
+    _box(ax, 4.55, y, w, h, "Son 2 sn penceresi\nort., std, değişim\n(52 öznitelik)", "white")
+    _box(ax, 6.7, y, w, h, "C2sn modeli\nsaniyede 5 karar", "white")
+    _box(ax, 8.85, y, 1.95, h, "Yüz ifadesi\ngülen / kızgın /\nşaşkın", "#b6d7a8", bold=True)
+    for x in (2.1, 4.25, 6.4, 8.55):
+        _arrow(ax, x, y + h / 2, x + 0.3, y + h / 2)
+    _arrow(ax, 9.8, 2.35, 9.8, 1.32, "")
+    ax.text(9.9, 1.8, "model", fontsize=7.5, color="#555")
+    plt.tight_layout(); fig.savefig(OUT / "sekil0_genel_akis.png"); plt.close(fig)
+
+
 def pipeline():
+    """Canli sistemin bir karesi: kamera -> olcumler -> karar -> ekran (ve panelde kayit)."""
     fig, ax = plt.subplots(figsize=(11, 5.2), dpi=150)
     ax.set_xlim(0, 11); ax.set_ylim(0, 5.2); ax.axis("off")
-    def box(x, y, w, h, text, color):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", fc=color, ec="#333", lw=1))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=8.5, wrap=True)
-    def arrow(x1, y1, x2, y2):
-        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="->", lw=1.3, color="#333"))
-    box(0.1, 2.2, 1.5, 0.9, "Kamera\n640x480 BGR\n(Picamera2 /\nOpenCV DSHOW)", "#dde8f5")
-    box(2.1, 3.4, 2.2, 1.2, "MediaPipe\nFace Landmarker\n478 nokta + iris\n52 blendshape\n4x4 dönüşüm matrisi", "#e2f0d9")
-    box(2.1, 0.6, 2.2, 1.2, "YOLO11n (COCO)\nayrı iş parçacığı\nkişi + cep telefonu\nkutuları", "#fde9d9")
-    box(4.8, 3.4, 2.1, 1.2, "Öznitelikler\nbaş açısı (yaw/pitch)\niris → göz açısı\nbakış = baş + göz\ngöz kapalı / aşağı", "#e2f0d9")
-    box(4.8, 0.6, 2.1, 1.2, "YOLO bilgisi\ntelefon güveni\nkişi sayısı", "#fde9d9")
-    box(7.3, 2.0, 1.7, 1.4, "Kurallar +\n30 sn kalibrasyon\n(odaklı bölge)\n+ 1 sn yumuşatma", "#fff2cc")
-    box(9.3, 3.3, 1.6, 1.1, "Ekran\nyüz ifadesi +\nlandmark çizimi", "#ede7f6")
-    box(9.3, 1.0, 1.6, 1.4, "Etiketli veri\nCSV + JPG +\nlandmark .npy +\nYOLO .json", "#ede7f6")
-    box(7.3, 0.1, 1.7, 0.9, "Etiket paneli\n.1. .2. .3. .4.\n(elle etiket)", "#f4cccc")
-    arrow(1.6, 2.9, 2.1, 3.9); arrow(1.6, 2.4, 2.1, 1.3)
-    arrow(4.3, 4.0, 4.8, 4.0); arrow(4.3, 1.2, 4.8, 1.2)
-    arrow(6.9, 3.9, 7.3, 3.0); arrow(6.9, 1.3, 7.3, 2.3)
-    arrow(9.0, 3.0, 9.3, 3.8); arrow(9.0, 2.4, 9.3, 1.9); arrow(9.0, 0.6, 9.3, 1.3)
+    _box(ax, 0.1, 2.2, 1.5, 0.9, "Kamera\n640x480 BGR\n(Picamera2 /\nOpenCV DSHOW)", "#dde8f5")
+    _box(ax, 2.1, 3.4, 2.2, 1.2, "MediaPipe\nFace Landmarker\n478 nokta + iris\n52 blendshape\n4x4 dönüşüm matrisi", "#e2f0d9")
+    _box(ax, 2.1, 0.6, 2.2, 1.2, "YOLO11n (ONNX)\nayrı iş parçacığı\nkişi + cep telefonu\n(yalnızca katılımcı)", "#fde9d9")
+    _box(ax, 4.8, 2.0, 2.0, 1.6, "13 ölçüm\nbaş açıları\niris → göz açısı\nbakış = baş + göz\ngöz kapalı / aşağı\ntelefon, kişi var", "#e2f0d9")
+    _box(ax, 7.2, 3.3, 1.8, 1.2, "C2sn modeli\nson 2 sn penceresi\n+ Random Forest", "#fff2cc")
+    _box(ax, 7.2, 2.1, 1.8, 0.95, "Kurallar (A)\n30 sn kalibrasyon\n(karşılaştırma için)", "#f3f3f3", size=8)
+    _box(ax, 9.35, 3.4, 1.55, 1.0, "Ekran\nyüz ifadesi", "#ede7f6")
+    _box(ax, 7.2, 0.2, 1.8, 1.1, "Etiket paneli\n.1. .2. .3. .4.\n(gerçek etiket)", "#f4cccc")
+    _box(ax, 9.35, 0.6, 1.55, 1.5, "Kayıt (yalnızca\npanelde)\nCSV + JPG +\n.npy + .json", "#ede7f6", size=8)
+    _arrow(ax, 1.6, 2.9, 2.1, 3.9); _arrow(ax, 1.6, 2.4, 2.1, 1.3)
+    _arrow(ax, 4.3, 3.9, 4.8, 3.2); _arrow(ax, 4.3, 1.3, 4.8, 2.4)
+    _arrow(ax, 6.8, 3.2, 7.2, 3.8); _arrow(ax, 6.8, 2.65, 7.2, 2.6)
+    _arrow(ax, 9.0, 3.9, 9.35, 3.9)
+    _arrow(ax, 6.8, 2.05, 9.35, 1.55, dashed=True); _arrow(ax, 9.0, 0.75, 9.35, 1.0)
     plt.tight_layout(); fig.savefig(OUT / "sekil1_akis.png"); plt.close(fig)
 
 
@@ -96,5 +151,8 @@ def sample_frames():
 
 
 if __name__ == "__main__":
-    pipeline(); iris_geometry(); sample_frames()
+    import sys as _s
+    genel_akis(); pipeline()
+    if "--diyagram" not in _s.argv:   # ornek kareler gercek yuz icerir, istenirse yeniden uretilir
+        iris_geometry(); sample_frames()
     print("sekiller:", sorted(p.name for p in OUT.glob("*.png")))

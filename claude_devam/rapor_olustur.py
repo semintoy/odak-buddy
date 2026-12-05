@@ -306,14 +306,16 @@ P("Bu projede, masada bilgisayarla çalışan bir kişinin **odak durumunu** tek
   "katsayısı (blendshape) ve 4×4 baş dönüşüm matrisini çıkarır; iris konumundan gözün bakış açısını, dönüşüm "
   "matrisinden baş açısını hesaplar ve ikisini toplayarak kişinin **nereye baktığını** bulur. Buna ek olarak "
   "Ultralytics **YOLO11n** nesne tespit ağı ile görüntüde **cep telefonu** ve **kişi** aranır. Kişiye özel "
-  "30 saniyelik bir kalibrasyonla \"ekran + klavye\" bölgesi öğrenilir ve kural tabanlı bir sınıflandırıcı dört "
-  "etiketten birini üretir: **1 ODAKLI, 2 DIKKAT_DAGINIK, 3 DIKKAT_DAGINIK_ASAGI (telefon/uyuklama), 4 KISI_YOK**. "
+  "30 saniyelik bir kalibrasyonla \"ekran + klavye\" bölgesi öğrenilir ve her an dört "
+  "etiketten birine karar verilir: **1 ODAKLI, 2 DIKKAT_DAGINIK, 3 DIKKAT_DAGINIK_ASAGI (telefon/uyuklama), 4 KISI_YOK**. "
   "Sonuç ekranda bir yüz ifadesiyle (gülen / kızgın / şaşkın) gösterilir. Veri toplama için, kişinin durumu "
   "nokta–rakam–nokta tuş kombinasyonlarıyla (.1. .2. .3. .4.) kendisinin etiketlediği bir **etiket paneli** "
   "tasarlanmıştır. Her kayıt satırında ham kare, landmark dizisi, YOLO kutuları ve 30'dan fazla ölçüm saklanır. "
   "Toplanan 19 kişilik veriyle (%20 kişi ayrı test seti) öğrenen modeller eğitilmiş ve kural tabanlı sistemle kişi bazında "
   "çapraz doğrulamayla karşılaştırılmıştır: **klasik görüntü işleme** öznitelikleri (CLAHE, solvePnP, EAR, Otsu + morfoloji ile göz bebeği, "
   "HOG, LBP) + SVM; MediaPipe öznitelikleri + Random Forest; ve ham kareden öğrenen bir CNN (MobileNetV3). "
+  "En iyi sonucu, 13 ölçümün son 2 saniyesine bakan Random Forest (C2sn) vermiştir (kişi bazında doğrulama "
+  "%93,1, test %99,4); canlı sistemde ekrandaki yüzü bu model belirler. "
   "Hedef donanım Raspberry Pi 5 (4 GB) olduğundan YOLO ve CNN ONNX biçimine aktarılıp PyTorch'suz, OpenCV DNN ile "
   "çalıştırılmaktadır.")
 P("**Anahtar kelimeler:** bakış tahmini, yüz landmark tespiti, iris takibi, baş pozu, nesne tespiti, YOLO, "
@@ -378,7 +380,12 @@ T(["Yazılım", "Sürüm", "Görevi"], [
     ["python-docx, matplotlib", "—", "Rapor ve şekil üretimi"],
 ], [4.2, 2.8, 9.6])
 H("2.3 Mimari", 2)
-IMG("sekil1_akis.png", 16.5, "Sistemin veri akışı. MediaPipe ana döngüde, YOLO ayrı bir iş parçacığında çalışır.")
+P("Proje üç aşamadan oluşur: veri seti çekme, model öğrenme ve canlı sistem. İlk ikisi laptopta yapılır; "
+  "canlı sistem laptopta ve Raspberry Pi'de çalışır (Pi'de kayıt yapılmaz).")
+IMG("sekil0_genel_akis.png", 16.5, "Projenin genel akışı: veri seti çekme → model öğrenme → canlı sistem.")
+P("Canlı sistemde bir karenin işlenmesi aşağıdaki gibidir. MediaPipe ana döngüde, YOLO ayrı bir iş parçacığında "
+  "çalışır; kayıt yalnızca etiket paneli açıkken yapılır.")
+IMG("sekil1_akis.png", 16.5, "Canlı sistemin veri akışı (bir kare). Kesikli ok: ölçümler yalnızca panelde kayda yazılır.")
 CAP("Yazılım modülleri")
 T(["Modül", "Görevi"], [
     ["main.py", "Ana program: 30 sn kalibrasyon; canlı mod (kayıt yok) ya da etiket paneli; oturum sonu taşıma"],
