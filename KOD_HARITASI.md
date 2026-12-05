@@ -58,6 +58,7 @@ Fonksiyon adını VS Code'da **Ctrl+Shift+F** ile aratarak doğrudan bulabilirsi
 ## 3) Canlı sistem nasıl karar veriyor? (Pi'de çalışacak kısım)
 
 `6_CANLI_DENE.bat` dosyası `python main.py --windowed` komutunu çalıştırır. Bu modda hiçbir şey kaydedilmez.
+Raspberry Pi'de `pi/PI_BASLAT.sh` aynı şeyi `python main.py --robot` ile çalıştırır: tam ekranda yalnızca yüz (kurulum: `pi/PI_OKU.txt`).
 
 | Sıra | Ne oluyor? | Dosya → fonksiyon |
 |---|---|---|
@@ -116,5 +117,6 @@ Fonksiyon adını VS Code'da **Ctrl+Shift+F** ile aratarak doğrudan bulabilirsi
 | `veri_yonet.py`, `kare_incele.py` | Kayıtları listeleme, silme, geri alma, kare kare inceleme |
 | `veri_seti_disa_aktar.py` | Fotoğrafsız veri seti (Excel + CSV) |
 | `egitim/` | Öznitelikler, eğitimler, sonuçlar, deneyler |
+| `pi/` | Raspberry Pi kurulumu ve robot modu başlatıcısı (`PI_OKU.txt`) |
 | `Modeller/` | Her model ayrı klasörde: canlı kodu (`canli.py`), model dosyası, deneme ve eğitim başlatıcıları, raporu |
 | `claude_devam/` | Raporları, rehberi ve kılavuzu üreten kodlar; Claude için devam notu |

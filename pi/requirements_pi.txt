@@ -1,0 +1,7 @@
+# Raspberry Pi'de CANLI sistem icin gerekenler (kayit ve egitim Pi'de yapilmaz)
+# picamera2 burada degil: PI_KURULUM.sh onu apt ile kurar.
+mediapipe            # yuz noktalari
+opencv-python        # goruntu, ekran, YOLO (ONNX)
+numpy
+scikit-learn==1.9.1  # C2sn modeli bu surumle kaydedildi; ayni surum olmali
+joblib

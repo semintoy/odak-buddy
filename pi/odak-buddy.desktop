@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Odak Buddy
+Comment=Pi acilinca Odak Buddy robot modunu baslatir
+Exec=bash KLASOR/pi/PI_BASLAT.sh
+Terminal=false

@@ -264,15 +264,13 @@ Bütün ayarlar `config.py` dosyasında. En önemlileri:
 
 ## 9. Raspberry Pi 5
 
-Henüz Pi'de denenmedi. Plan:
-- **Donanım:** Pi 5 4 GB, USB webcam, 5–7 inç HDMI ekran, Active Cooler (soğutucu), 32 GB+ microSD.
-- **Güç:** Pi 5 için resmi adaptör 5V/5A. Telefon şarj aleti (5V/3A) ile çalışır ama USB'ye verilen güç sınırlanabilir. `vcgencmd get_throttled` ile kontrol edin.
-- **Kurulum:**
+Pi'de kayıt ve eğitim yapılmaz. Pi, laptopta eğitilen C2sn modelini çalıştırır ve **robot modunda** tam ekranda yalnızca yüz ifadesini gösterir (`python main.py --robot`). Henüz Pi üzerinde denenmedi.
+- **Donanım:** Pi 5 4 GB, Pi kamerası ya da USB webcam, micro-HDMI ekran, Active Cooler (soğutucu).
+- **Güç:** Pi 5 için resmi adaptör 5V/5A (27 W). Telefon şarj aleti (5V/3A) ile çalışır ama USB'ye verilen güç sınırlanabilir. `vcgencmd get_throttled` ile kontrol edin.
+- **Kurulum ve çalıştırma:** adım adım `pi/PI_OKU.txt`.
   ```bash
-  sudo apt install -y python3-picamera2 python3-venv
-  python3 -m venv --system-site-packages venv && source venv/bin/activate
-  pip install -r requirements.txt
-  python main.py --windowed
+  bash ~/odak_buddy/pi/PI_KURULUM.sh   # bir kere: picamera2, .venv, kütüphaneler, açılışta otomatik başlatma
+  bash ~/odak_buddy/pi/PI_BASLAT.sh    # robot modu (çıkış: q / ESC)
   ```
 - **Dikkat edilecekler:**
   - Göz açısı yumuşatması (`EYE_SMOOTH`) kare başına çalışıyor. Pi'de kare hızı çok düşerse kontrol edilmeli.

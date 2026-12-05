@@ -246,3 +246,6 @@ Güncel harita: kök klasördeki KOD_HARITASI.md (dosya → fonksiyon, üç yolc
 - Deneme verisi asıl veriye (`logs/`) karışmasın. Kalıcı silme yapma.
 - Kamerayı kullanan programı zorla kapatma, kapatılmasını da önerme.
 - Kodu değiştirirsen kullanıcıya neyi değiştirdiğini söyle ve Word kılavuzunun da güncellenmesi gerektiğini hatırlat.
+
+
+33. (5 Ara) Pi robot modu hazirlandi: `main.py --robot` (tam ekran, yalniz yuz, kayit yok), `pi/` klasoru (PI_KURULUM.sh: apt picamera2 + .venv --system-site-packages + requirements_pi.txt [scikit-learn==1.9.1, model bu surumle], acilista autostart; PI_BASLAT.sh; PI_OKU.txt). Kamerasiz test gecti; Pi uzerinde HENUZ denenmedi (Pi acilmiyor, micro-HDMI + 27 W adaptor bekleniyor). Pi'de ilk is: MediaPipe'in Pi'deki Python surumuyle kurulup kurulmadigi.

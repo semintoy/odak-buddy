@@ -5,6 +5,9 @@
    Tuslar: q/ESC cikis, k yeniden tarama, b kamera buyut/kucult, l yuz agi, p kamera goruntusu,
            d olcumleri goster.
 
+   Raspberry Pi (robot):    python main.py --robot
+   Tam ekranda yalnizca yuz ifadesi; kamera goruntusu ve yazi yok. Tuslar: q/ESC cikis, k yeniden tarama.
+
 2) KAYIT (etiket paneli):   python main.py --panel --kisi K001 --windowed
    Veri seti kaydi. Kisi durumunu .1. .2. .3. .4. ile kendisi etiketler (ayrinti: panel.py).
    K00 kodu her zaman denemedir (logs_deneme/).
@@ -37,6 +40,7 @@ def parse_args():
     p.add_argument("--panel", action="store_true", help="Etiket paneliyle veri seti kaydi")
     p.add_argument("--kisi", default="", help="Katilimci kodu (orn. K001; K00 = deneme). --panel icin zorunlu")
     p.add_argument("--windowed", action="store_true", help="Tam ekran yerine pencere")
+    p.add_argument("--robot", action="store_true", help="Raspberry Pi: tam ekranda yalnizca yuz ifadesi")
     p.add_argument("--karar", default=None, choices=["A", "B", "BK", "C", "CK", "D", "C2sn"],
                    help="Ekrandaki yuzu belirleyen model (bos: config.KARAR_MODELI)")
     p.add_argument("--source", default=None, help="Kamera numarasi (0, 1 ...) ya da video dosyasi. Bos: config.KAMERA")
@@ -183,9 +187,10 @@ def calibrate(cam, detector, canvas):
 
 
 # ----------------------------------------------------------------- canli mod
-def run_live(cam, detector, canvas, classifier):
-    """Kayit yok: her karede olcum -> karar -> ekranda yuz ifadesi."""
-    show_camera, show_values = True, False
+def run_live(cam, detector, canvas, classifier, robot=False):
+    """Kayit yok: her karede olcum -> karar -> ekranda yuz ifadesi.
+    robot=True (Raspberry Pi): yalnizca yuz; kamera goruntusu, alt yazi ve tus listesi yok."""
+    show_camera, show_values = not robot, False
     view = {"big": config.BIG_CAMERA, "mesh": config.DRAW_MESH}
     fps, last_t = 0.0, time.time()
     while True:
@@ -230,10 +235,13 @@ def run_live(cam, detector, canvas, classifier):
                 for i, t in enumerate(lines):
                     cv2.putText(cam_img, t, (10, 55 + 26 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 255), 1,
                                 cv2.LINE_AA)
-        faces.compose(canvas, cam_img, view["big"] and cam_img is not None,
-                      face=(config.FACE_FOR_LABEL[label], sub))
-        cv2.putText(canvas, "q cikis   k yeniden tara   b kamera buyut   l yuz agi   p kamera   d olcumler",
-                    (15, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (170, 170, 170), 1, cv2.LINE_AA)
+        if robot:
+            faces.draw_face(canvas, config.FACE_FOR_LABEL[label])
+        else:
+            faces.compose(canvas, cam_img, view["big"] and cam_img is not None,
+                          face=(config.FACE_FOR_LABEL[label], sub))
+            cv2.putText(canvas, "q cikis   k yeniden tara   b kamera buyut   l yuz agi   p kamera   d olcumler",
+                        (15, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (170, 170, 170), 1, cv2.LINE_AA)
         cv2.imshow(WINDOW, canvas)
 
         key = cv2.waitKey(1) & 0xFF
@@ -257,6 +265,8 @@ def run_live(cam, detector, canvas, classifier):
 def main():
     args = parse_args()
     args.kisi = args.kisi.strip().upper()
+    if args.panel and args.robot:
+        sys.exit("--robot yalnizca canli modda kullanilir (Pi'de kayit yapilmaz)")
     if args.panel:
         if not args.kisi:
             sys.exit("Katilimci kodu ver, orn:  python main.py --panel --kisi K001")
@@ -270,7 +280,7 @@ def main():
     detector = FocusDetector()
     canvas = faces.new_canvas()
     cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
-    if not args.windowed:
+    if args.robot or not args.windowed:
         cv2.setWindowProperty(WINDOW, cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
     logger, choice = None, None
@@ -280,7 +290,7 @@ def main():
             return
         classifier = make_classifier(cal, args.karar)
         if not args.panel:
-            run_live(cam, detector, canvas, classifier)
+            run_live(cam, detector, canvas, classifier, robot=args.robot)
             return
         import panel
         deneme = args.kisi == config.DENEME_KISI

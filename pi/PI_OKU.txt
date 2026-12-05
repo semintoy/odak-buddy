@@ -1,0 +1,32 @@
+ODAK BUDDY - RASPBERRY PI 5 (ROBOT MODU)
+========================================
+
+Pi'de kayit ve egitim YOK. Pi yalnizca laptopta egitilen C2sn modelini calistirir ve
+tam ekranda senin durumuna gore yuz ifadesi gosterir:
+  gulen  = odakli      kizgin = dikkat daginik / telefon      saskin = kimse yok
+
+GEREKENLER
+  Raspberry Pi 5, resmi 27 W adaptor, Pi kamerasi (ya da USB webcam), ekran (micro-HDMI),
+  klavye (kurulum icin), Raspberry Pi OS (64-bit, masaustu) yuklu bellek, internet.
+
+1) KLASORU PI'YE TASI
+  - Laptopta bu klasoru (3_KOD ya da proje klasoru) bir USB bellege kopyala.
+  - Pi'de bellegi tak, klasoru "Ana klasor"e (/home/<kullanici>) kopyala ve adini
+    odak_buddy yap.
+
+2) KURULUM (bir kere, internet gerekir, ~10 dk)
+  Pi'de Terminal'i ac ve yaz:
+      bash ~/odak_buddy/pi/PI_KURULUM.sh
+  Sonunda "kutuphaneler tamam" ve "KURULUM BITTI" yazmali.
+
+3) CALISTIR
+      bash ~/odak_buddy/pi/PI_BASLAT.sh
+  - Ilk 30 sn: ekrani ve calisma alanini gozlerinle tara (kalibrasyon).
+  - Sonra ekranda sadece yuz kalir.
+  - Tuslar: q / ESC cikis, k kalibrasyonu yeniden yap.
+  Kurulumdan sonra Pi her acilista bunu KENDISI baslatir.
+  Otomatik baslamasin istersen:  rm ~/.config/autostart/odak-buddy.desktop
+
+SORUN OLURSA
+  - Son calismanin ciktisi: ~/odak_buddy/pi/son_calisma.log  (Claude'a bunu goster)
+  - Kamera bulunamadiysa: kablo yonunu kontrol et; USB webcam icin config.py'de KAMERA = 0
