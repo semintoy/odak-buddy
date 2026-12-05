@@ -1166,6 +1166,12 @@ for i, ref in enumerate([
     "Breiman, L. (2001). Random Forests. Machine Learning.",
     "Howard, A. vd. (2019). Searching for MobileNetV3. ICCV.",
     "Deng, J. vd. (2009). ImageNet: A Large-Scale Hierarchical Image Database. CVPR.",
+    "Pedregosa, F. vd. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
+    "Wilcoxon, F. (1945). Individual Comparisons by Ranking Methods. Biometrics Bulletin, 1(6), 80–83.",
+    "Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics, 7(1), 1–26.",
+    "Ojala, M., Garriga, G. C. (2010). Permutation Tests for Studying Classifier Performance. Journal of Machine Learning Research, 11, 1833–1863.",
+    "Varma, S., Simon, R. (2006). Bias in Error Estimation When Using Cross-Validation for Model Selection. BMC Bioinformatics, 7, 91.",
+    "Cawley, G. C., Talbot, N. L. C. (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. Journal of Machine Learning Research, 11, 2079–2107.",
 ]):
     p = doc.add_paragraph()
     p.paragraph_format.left_indent = Cm(0.8)
