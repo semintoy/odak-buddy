@@ -249,3 +249,4 @@ Güncel harita: kök klasördeki KOD_HARITASI.md (dosya → fonksiyon, üç yolc
 
 
 33. (5 Ara) Pi robot modu hazirlandi: `main.py --robot` (tam ekran, yalniz yuz, kayit yok), `pi/` klasoru (PI_KURULUM.sh: apt picamera2 + .venv --system-site-packages + requirements_pi.txt [scikit-learn==1.9.1, model bu surumle], acilista autostart; PI_BASLAT.sh; PI_OKU.txt). Kamerasiz test gecti; Pi uzerinde HENUZ denenmedi (Pi acilmiyor, micro-HDMI + 27 W adaptor bekleniyor). Pi'de ilk is: MediaPipe'in Pi'deki Python surumuyle kurulup kurulmadigi.
+34. (5 Ara) Teslim paketi yalniz CALISTIRMA icin: kayit/duzenleme/egitim baslaticilari ve kayit kilavuzu pakette yok (kodlar duruyor); kokte 3_RASPBERRY_PI_KURULUMU.txt. Paketten test: robot modu Pi kutuphaneleriyle (torch/pynput/openpyxl yok) + 7 modelin canli modu gecti.
