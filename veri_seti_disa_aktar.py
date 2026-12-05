@@ -82,8 +82,11 @@ def main():
             o["ana_etiket"] = o["ana_etiket"] or ANA.get(o["etiket"], "")
             o["katilimci_var"] = min(to_num(o["katilimci_var"]) or 0, 1)
             rows.append(o)
-    if not rows:
-        raise SystemExit("logs/ klasorunde etiketli kayit yok.")
+    if not rows:   # fotografli kayitlar bu bilgisayarda yok (or. GitHub / teslim kopyasi)
+        if (OUT / "odak_buddy_veri_seti.csv").exists():
+            print("logs/ bos: mevcut veri seti (veri_seti_olculer/) degistirilmeden kullaniliyor.")
+            return
+        raise SystemExit("logs/ klasorunde etiketli kayit yok ve hazir veri seti de bulunamadi.")
     OUT.mkdir(exist_ok=True)
     names = [c[0] for c in SUTUNLAR]
     numeric = {c[0] for c in SUTUNLAR if c[2]}

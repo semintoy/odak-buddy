@@ -296,7 +296,7 @@ Henüz Pi'de denenmedi. Plan:
 
 Bu kurallar `.gitignore` dosyasında yazılı. **Kendi kayıtlarınızı GitHub'a yüklemeyin.** Kayıtlarınızı proje sahibine nasıl göndereceğiniz [EKIP_KAYIT_TALIMATI.md](EKIP_KAYIT_TALIMATI.md) dosyasında anlatılıyor.
 
-> Not: Fotoğraflar depoda olmadığı için `4_MODEL_EGIT.bat` ile bütün modeller yeniden eğitilemez. Fotoğrafsız veriyle canlı sistemdeki modeli (C2sn) eğitmek için: `python egitim/egit_zaman.py` (önce `requirements_egitim.txt` kurulmalı).
+> Not: Fotoğraflar depoda olmadığı için `4_MODEL_EGIT.bat` burada yalnızca canlı sistemin modelini (C2sn) fotoğrafsız veri setinden eğitir; A, B, C, D için fotoğraflı kayıtlar (`logs/`) gerekir. Eğitim için önce `requirements_egitim.txt` kurulmalı.
 
 ---
 

@@ -13,6 +13,7 @@ echo  Bu sirada bilgisayari kapatma. Kamera KULLANILMAZ, pencereyi kapatmak guve
 echo  (ama yarida kalan egitim bastan yapilmali).
 echo.
 pause
+python -c "import config, sys; sys.exit(0 if any(config.LOG_DIR.glob('session_*')) else 1)" || goto sadece_c2sn
 echo [1/4] Veri hazirlaniyor...
 python egitim\veri_hazirla.py || goto hata
 echo [2/4] A, B, C egitiliyor...
@@ -39,3 +40,15 @@ exit /b
 echo.
 echo  !! HATA olustu. Yukaridaki mesaji Claude'a gonder.
 pause
+exit /b 1
+
+:sadece_c2sn
+echo.
+echo  Bu bilgisayarda fotografli kayitlar (logs) yok: A, B, C, D egitilemez.
+echo  Fotografsiz veri setiyle (veri_seti_olculer) canli sistemin modeli C2sn egitiliyor...
+echo.
+python egitim\egit_zaman.py || goto hata
+echo.
+echo  BITTI. Sonuc: egitim\sonuclar\metrikler_C2sn.json
+pause
+exit /b
