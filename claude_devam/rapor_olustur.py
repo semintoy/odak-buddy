@@ -315,7 +315,9 @@ P("Bu projede, masada bilgisayarla çalışan bir kişinin **odak durumunu** tek
   "çapraz doğrulamayla karşılaştırılmıştır: **klasik görüntü işleme** öznitelikleri (CLAHE, solvePnP, EAR, Otsu + morfoloji ile göz bebeği, "
   "HOG, LBP) + SVM; MediaPipe öznitelikleri + Random Forest; ve ham kareden öğrenen bir CNN (MobileNetV3). "
   "En iyi sonucu, 13 ölçümün son 2 saniyesine bakan Random Forest (C2sn) vermiştir (kişi bazında doğrulama "
-  "%93,1, test %99,4); canlı sistemde ekrandaki yüzü bu model belirler. "
+  "%93,1, test %99,4); canlı sistemde ekrandaki yüzü bu model belirler. Bağımsız doğrulama testleri "
+  "(etiket karıştırma, iç içe çapraz doğrulama, kişi bazında Wilcoxon) veri sızıntısı olmadığını ve sonucun "
+  "şişirilmediğini göstermiştir; canlı kullanıma benzer koşullarda yeni bir kişide beklenen doğruluk ~%92'dir. "
   "Hedef donanım Raspberry Pi 5 (4 GB) olduğundan YOLO ve CNN ONNX biçimine aktarılıp PyTorch'suz, OpenCV DNN ile "
   "çalıştırılmaktadır.")
 P("**Anahtar kelimeler:** bakış tahmini, yüz landmark tespiti, iris takibi, baş pozu, nesne tespiti, YOLO, "
@@ -964,6 +966,120 @@ B([
     "B %84, D %80.",
 ])
 
+H("10.10 Sonuçların güvenilirliği: bağımsız doğrulama testleri", 2)
+P("Bulunan doğruluklar yüksektir (C2sn doğrulama %93,1, test %99,4). Bu bölüm şu soruyu cevaplar: **bu rakamlar gerçek "
+  "mi, yoksa değerlendirme düzeninden kaynaklanan bir hatayla şişirilmiş mi?** Kontrolleri, modeli geliştirmeyen bir "
+  "ekip arkadaşımız bağımsız olarak yazmıştır (`test/leak_check.py`, `test/nested_cv.py`). Testler eğitim kodunu, "
+  "modelleri ve veri setini değiştirmez; yalnızca fotoğrafsız ölçüm veri setini okur. İlk sürüm 13 geliştirme kişisiyle "
+  "yazılmış, burada güncel veriyle (19 kişi, 16 geliştirme kişisi, 19.186 satır) yeniden çalıştırılmıştır.")
+CAP("Sorulan sorular ve kullanılan testler")
+T(["Soru", "Test", "Sonuç (19 kişi)"], [
+    ["Model etiketi gerçekten ölçümlerden mi öğreniyor, yoksa bir açıktan mı (sızıntı)?",
+     "Etiket karıştırma (permütasyon) testi, 20 tekrar", "**Sızıntı yok:** 0,931 → 0,274 (şans 0,324)"],
+    ["Değerlendirme canlı kullanımdan daha kolay mı?", "Temiz ve canlıya benzer pencerelerle puanlama",
+     "Biraz kolay: 0,931 → **0,921** (−1,0 puan)"],
+    ["Pencere uzunluğunu aynı kişilere bakarak seçmek sonucu şişirdi mi?", "İç içe kişi bazında çapraz doğrulama, 5 tekrar",
+     "**Hayır:** seçim iyimserliği +0,1 / +0,0 puan"],
+    ["Pencereler arasındaki farklar gerçek mi, gürültü mü?", "Kişi bazında eşleştirilmiş Wilcoxon işaretli sıralar testi",
+     "Pencere > tek kare anlamlı; 2 sn ↔ 1 sn anlamlı değil"],
+], [5.6, 5.0, 6.0])
+
+H("Etiket karıştırma (sızıntı) testi", 3)
+P("Eğitim katlarında her kişinin **bölüm etiketleri kendi içinde rastgele karıştırılır** (kişinin etiket dağılımı korunur, "
+  "yalnızca hangi bölümün hangi etiketi aldığı bozulur). Model bu yanlış etiketlerle eğitilir ve **gerçek** etiketlerle "
+  "puanlanır. Ölçümlerle etiket arasında gerçek bir ilişki öğreniliyorsa başarı şans düzeyine düşmelidir. Kişi kimliği, "
+  "oturum ya da sıra gibi etiketi dolaylı olarak ele veren bir bilgi (sızıntı) varsa, karıştırılmış etiketlerle de "
+  "yüksek başarı görülürdü.")
+CAP("Etiket karıştırma testi (C2sn, 2 sn pencere, 16 geliştirme kişisinde 4 katlı kişi bazında doğrulama)")
+T(["", "Doğruluk"], [
+    ["Gerçek etiketlerle", "**0,931**"],
+    ["Karıştırılmış etiketlerle, 20 tekrarın ortalaması", "0,274"],
+    ["Karıştırılmış etiketlerle, 20 tekrarın en iyisi", "0,613"],
+    ["Şans düzeyi (hep en sık sınıfı söylemek)", "0,324"],
+    ["Permütasyon p değeri", "0,048 (20 tekrarla elde edilebilecek en küçük değer: 1/21)"],
+], [9.0, 7.6])
+P("Karıştırılmış etiketlerle başarı şansın da altına iner; gerçek etiketlerle elde edilen 0,931'e hiçbir tekrar "
+  "yaklaşmaz. **Sonuç: veri sızıntısı yoktur; model bakış, baş ve göz ölçümlerinden gerçekten öğrenmektedir.**")
+
+H("Temiz ve canlıya benzer pencereler", 3)
+P("Kayıtta her etiket değişiminden sonraki hazırlık süresi kaydedilmez ve bölüm sonu 1,5 sn kırpılır. Bu yüzden veri "
+  "setindeki 57 etiket değişiminin hepsinde en az **3,2 sn** boşluk vardır ve pencere 1 sn'den uzun boşlukta sıfırlandığı "
+  "için değerlendirilen hiçbir pencere iki farklı etiketi birlikte içermez (**temiz** pencere). Canlı kullanımda ise "
+  "kişi durum değiştirdiğinde pencere bir süre iki durumu birlikte görür. **Canlıya benzer** puanlamada aynı modeller, "
+  "etiket değişimlerinde sıfırlanmayan (yalnızca yeni oturumda sıfırlanan) pencerelerle ölçülmüştür. Bu da bir üst "
+  "sınırdır: kişinin hareket ettiği gerçek geçiş anları veride hiç yoktur.")
+CAP("Pencere uzunluğuna göre doğruluk: temiz ve canlıya benzer puanlama (16 geliştirme kişisi)")
+T(["Pencere", "Temiz", "Canlıya benzer", "Canlıya benzer, KISI_YOK hariç", "Kişi başı ortalama [%95 GA]"], [
+    ["tek kare", "0,876", "0,876", "0,859", "0,882 [0,837–0,923]"],
+    ["1 sn", "0,916", "0,912", "0,904", "0,913 [0,877–0,947]"],
+    ["**2 sn (C2sn)**", "**0,931**", "**0,921**", "**0,921**", "**0,923 [0,897–0,948]**"],
+    ["5 sn", "0,956", "0,930", "0,947", "0,932 [0,915–0,948]"],
+], [2.6, 2.0, 2.8, 4.2, 5.0])
+P("Güven aralığı (GA), kişiler üzerinden 10.000 kez yeniden örnekleme (bootstrap) ile hesaplanmıştır. Canlıya benzer "
+  "puanlamada pencere uzadıkça kayıp büyür (2 sn: −1,0 puan; 5 sn: −2,6 puan), çünkü uzun pencere durum değişiminden "
+  "sonra eski durumu daha uzun süre görür.")
+
+H("Pencere farkları anlamlı mı? (Wilcoxon testi)", 3)
+P("Her kişi için bir doğruluk değeri hesaplanır ve iki pencere **aynı kişiler üzerinde** eşleştirilmiş Wilcoxon işaretli "
+  "sıralar testiyle karşılaştırılır. Birim satır değil kişidir; böylece aynı kişinin birbirine çok benzeyen binlerce "
+  "satırı farkı yapay olarak anlamlı göstermez (n = 16).")
+CAP("Pencereler arası eşleştirilmiş Wilcoxon testi (kişi bazında, n = 16)")
+T(["Karşılaştırma", "Puanlama", "Ortalama fark", "Daha iyi / kötü / eşit kişi", "p", "Yorum"], [
+    ["1 sn – tek kare", "temiz", "+3,6 puan", "12 / 4 / 0", "0,003", "anlamlı"],
+    ["2 sn – 1 sn", "temiz", "+1,6 puan", "11 / 4 / 1", "0,053", "sınırda"],
+    ["5 sn – 2 sn", "temiz", "+2,7 puan", "11 / 4 / 1", "0,041", "anlamlı"],
+    ["1 sn – tek kare", "canlıya benzer", "+3,1 puan", "11 / 4 / 1", "0,012", "anlamlı"],
+    ["**2 sn – 1 sn**", "canlıya benzer", "+1,0 puan", "10 / 6 / 0", "0,323", "anlamlı değil"],
+    ["5 sn – 2 sn", "canlıya benzer", "+0,9 puan", "7 / 9 / 0", "0,782", "anlamlı değil"],
+], [3.0, 2.6, 2.4, 3.6, 1.4, 2.6])
+P("Zaman penceresi kullanmak tek kareye göre kesin olarak daha iyidir. Pencereler kendi aralarında ise canlıya benzer "
+  "koşullarda istatistiksel olarak ayırt edilemez; 2 sn her ölçümde 1 sn'den biraz öndedir.")
+CAP("Kişi başı canlıya benzer doğruluk (16 geliştirme kişisi)")
+_kisi = ["K002", "K003", "K006", "K007", "K008", "K009", "K010", "K011", "K013", "K015", "K016", "K017", "K018",
+         "K019", "K020", "K021"]
+_pp = {"tek kare": [0.80, 0.92, 0.98, 0.99, 0.90, 0.83, 0.69, 0.88, 0.97, 0.92, 0.94, 0.86, 0.97, 0.92, 0.71, 0.83],
+       "1 sn": [0.82, 0.95, 0.99, 0.99, 0.89, 0.85, 0.77, 0.94, 0.98, 0.97, 0.93, 0.97, 0.99, 0.92, 0.84, 0.82],
+       "2 sn": [0.88, 0.95, 0.98, 0.99, 0.85, 0.87, 0.83, 0.93, 0.95, 0.98, 0.95, 0.98, 0.98, 0.92, 0.88, 0.85],
+       "5 sn": [0.90, 0.94, 0.95, 0.97, 0.95, 0.90, 0.91, 0.84, 0.93, 0.98, 0.93, 0.96, 0.96, 0.92, 0.91, 0.96]}
+T(["Kişi"] + list(_pp), [[k] + [f"{_pp[w][i]:.2f}".replace(".", ",") for w in _pp] for i, k in enumerate(_kisi)],
+  [3.0, 3.4, 3.4, 3.4, 3.4])
+P("Kişiler arası fark, pencereler arası farktan büyüktür: tek karede K010 %69, K007 %99. Pencere en çok zor kişilere "
+  "yardım eder (K010: %69 → %83 → %91).")
+
+H("İç içe çapraz doğrulama: seçim iyimserliği", 3)
+P("Pencere uzunluğu, doğruluğu raporlanan **aynı kişilerin** doğrulama sonuçlarına bakılarak seçilmiştir. Birkaç seçenekten "
+  "en iyisini aynı veride seçmek kazananı olduğundan iyi gösterebilir. İç içe çapraz doğrulamada dış döngü kişilerin bir "
+  "grubunu ayırır; iç döngü yalnızca **kalan kişilerle** dört pencereyi (tek kare, 1, 2, 5 sn) karşılaştırıp en iyisini "
+  "seçer; seçilen pencere ayrılan kişilerde ölçülür. Ayrılan kişiler seçimi hiç etkilemediği için bu, \"pencereyi "
+  "doğrulamayla seç, sonra kullan\" sürecinin dürüst tahminidir. Kişi bölmesi 5 farklı rastgele tohumla tekrarlanmıştır "
+  "(dış 4 × iç 3 kat).")
+CAP("İç içe çapraz doğrulama (5 tekrarın ortalaması, parantezde aralık)")
+T(["", "Temiz puanlama", "Canlıya benzer puanlama"], [
+    ["Sabit 2 sn (C2sn)", "0,931 (0,927–0,939)", "0,921 (0,916–0,929)"],
+    ["4 pencerenin en iyisi (iyimser)", "0,954 (0,949–0,961)", "0,928 (0,922–0,935)"],
+    ["İç içe, temiz doğrulamaya göre seçim (dürüst)", "0,953 (0,949–0,961)", "0,927 (0,922–0,935)"],
+    ["**Seçim iyimserliği**", "**+0,1 puan**", "**+0,0 puan**"],
+], [6.6, 5.0, 5.0])
+P("Seçimden kaynaklanan şişme yok denecek kadar azdır (13 kişilik ilk sürümde +0,6–0,7 puandı; kişi sayısı arttıkça "
+  "kapandı). Saf doğruluğa göre seçim hep 5 sn'yi seçer. 2 sn ise doğruluk ile tepki gecikmesi arasındaki denge için "
+  "bilerek seçilmiştir (bölüm 10.4): 5 sn bazı geçişlerde 5 sn geç kalır.")
+
+H("Test kişileri ve 1 sn / 2 sn kararı", 3)
+CAP("Sabit test kişileri (K001, K005, K014), son model tüm geliştirme kişileriyle eğitildi")
+T(["Pencere", "Temiz", "Canlıya benzer", "K001", "K005", "K014", "Ortalama tepki gecikmesi"], [
+    ["1 sn", "0,985", "0,981", "0,98", "0,98", "0,98", "0,7 sn"],
+    ["**2 sn (C2sn)**", "**0,994**", "**0,984**", "0,98", "0,98", "0,99", "1,1 sn"],
+], [2.8, 1.8, 2.6, 1.6, 1.6, 1.6, 4.6])
+P("İlk sürümde (13 kişi) 2 sn ile 1 sn eşit bulunmuş ve daha hızlı tepki verdiği için 1 sn önerilmişti. 19 kişide 2 sn "
+  "her ölçümde 1 sn'den biraz daha iyidir (fark anlamlı değil); 1 sn'nin tek kazancı ~0,4 sn daha hızlı tepkidir. "
+  "Bu yüzden **canlı sistem 2 sn'de bırakılmıştır.**")
+NOTE("**Özet:** Veri sızıntısı yoktur ve pencere seçimi sonucu şişirmemiştir. Kişi bazında doğrulamada bulunan %93,1 "
+     "gerçektir. Canlı kullanıma benzer koşullarda yeni bir kişide beklenen doğruluk **~%92**'dir (kişiler arası %95 "
+     "güven aralığı %90–95). Test kişilerinde görülen %99,4, bu üç kişinin kolay olmasından kaynaklanır; genel başarı "
+     "olarak %92–93 rakamı kullanılmalıdır. **Ölçülemeyenler:** kişinin hareket ettiği gerçek geçiş anları, Raspberry Pi "
+     "kamerasının konumu ve hızı, oynanmış değil doğal davranış ve etiket hataları. Bunları yalnızca gerçek kullanımın "
+     "kaydı ölçebilir.", "E2F0D9")
+
 # ================================================================ 11
 H("11. Geliştirme sürecinde karşılaşılan sorunlar ve çözümleri")
 T(["Sorun", "Neden", "Çözüm"], [
@@ -990,7 +1106,9 @@ B([
     "kişiye özel kalibrasyonla telafi edilir.",
     "EYE_GAIN = 2,5 anatomik ortalamaya dayanır; kişiden kişiye değişir.",
     "Sistem Raspberry Pi üzerinde henüz test edilmemiştir.",
-    "Veri seti küçüktür (7 kişi, 1970 fotoğraf); kişi başı süreler kısa ve farklıdır. Sonuçlar katılımcı sayısı arttıkça değişebilir.",
+    "Veri seti küçüktür (19 kişi, 6.604 fotoğraf, 19.186 ölçüm satırı); kişi başı süreler kısa ve farklıdır. Sonuçlar katılımcı sayısı arttıkça değişebilir.",
+    "Kayıtta geçiş anları atıldığı için değerlendirme canlı kullanımdan biraz kolaydır; canlıya benzer puanlamada C2sn "
+    "%93,1 yerine %92,1 verir (bölüm 10.10). Gerçek geçişler ve doğal (oynanmamış) davranış ölçülmemiştir.",
     "Model B'de yüzün yeri MediaPipe landmark'larından alınır; tamamen klasik bir konumlandırma (Haar + LBF landmark) karşılaştırılmamıştır.",
     "Hiperparametre araması yapılmamıştır.",
     "Elle etiketler de insan hatası içerebilir (geç basma); geçiş tamponları bunu azaltır ama tamamen gidermez.",
@@ -1016,10 +1134,9 @@ P("Tek kameralı, gerçek zamanlı bir odak takip sistemi; MediaPipe ile yüz/ir
   "görüntü işleme, MediaPipe öznitelikleri ve CNN tabanlı üç öğrenen model kişi bazında karşılaştırılmıştır "
   "(bölüm 10).")
 N([
-    "Katılımcı sayısını 15'e çıkarıp modelleri yeniden eğitmek (`4_MODEL_EGIT.bat`).",
-    "Takılan 2 sn modelinin Pi 5 üzerinde hızını ve gerçek kullanımda doğruluğunu ölçmek.",
-    "En iyi modelin canlı sisteme takılması (kurallar yerine).",
-    "En iyi modelin sisteme takılması ve Raspberry Pi 5 üzerinde FPS ölçümü.",
+    "Katılımcı sayısını artırıp modelleri yeniden eğitmek (`4_MODEL_EGIT.bat`).",
+    "C2sn modelinin Raspberry Pi 5 üzerinde hızını ölçmek ve gerçek kullanımın (doğal davranış, gerçek geçişler) "
+    "kaydıyla doğruluğunu ölçmek.",
     "YOLO'nun telefon için ince ayarı (kendi telefon görüntülerimizle).",
     "Daha yüksek çözünürlük veya göz bölgesi kırpıntısıyla daha hassas bakış tahmini.",
 ])

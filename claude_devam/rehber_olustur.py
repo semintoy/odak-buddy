@@ -617,6 +617,38 @@ NOTE("Hoca \"neden sizinki daha iyi?\" derse: \"Üç nedeni var. Birincisi, öl�
      "veriyor. Üçüncüsü, tek kareye değil son 2 saniyeye bakıyor; dikkat dağınıklığı zamana yayılan bir durum. CNN "
      "fotoğraftan kendi öğrenmeye çalıştığı için bu kadar az veriyle kişileri ezberledi.\"", "FFF4CE")
 
+H("7.3 Sonuçlarımız şişik mi? Bağımsız kontrol", 2)
+P("%99,4 gibi yüksek bir rakam görünce hoca ilk olarak \"bir hata mı var?\" diye sorar. Bunu ekip arkadaşımız "
+  "bağımsız olarak kontrol etti (`test/leak_check.py`, `test/nested_cv.py`); biz de 19 kişiyle yeniden çalıştırdık. "
+  "Testler hiçbir modeli ve veriyi değiştirmez, sadece okur.")
+T(["Ne kontrol edildi?", "Nasıl? (basitçe)", "Sonuç"], [
+    ["**Sızıntı** var mı? (model cevabı bir açıktan mı öğreniyor?)",
+     "Eğitimde etiketleri her kişinin kendi içinde rastgele karıştırdık. Gerçekten öğreniyorsa başarı şansa düşmeli.",
+     "%93 → **%27** (şans %32). **Sızıntı yok.**"],
+    ["Değerlendirme canlıdan **kolay** mı?",
+     "Kayıtta geçiş anları atıldığı için pencere hiç iki durumu birlikte görmüyor. Canlıdaki gibi sıfırlamadan ölçtük.",
+     "%93,1 → **%92,1**. Biraz kolaymış, fark 1 puan."],
+    ["2 sn'yi aynı kişilere bakıp seçmek sonucu **şişirdi** mi?",
+     "İç içe doğrulama: pencereyi yalnızca eğitim kişileriyle seçip, hiç görülmemiş kişilerde ölçtük.",
+     "Şişme **~0 puan**."],
+    ["Farklar **gerçek** mi, şans mı?",
+     "Her kişi için bir doğruluk; aynı kişilerde iki pencereyi Wilcoxon testiyle karşılaştırdık.",
+     "Pencere > tek kare kesin. 2 sn ile 1 sn arasındaki fark anlamlı değil."],
+], [4.2, 7.4, 5.0])
+B([
+    "**Dürüst rakam:** yeni bir kişide, canlıya benzer koşullarda **~%92** (kişiler arası %90–95). Test kişilerindeki %99,4, "
+    "o üç kişinin kolay olmasından.",
+    "**Neden 2 sn'de kaldık?** Arkadaşımız eski veriyle 1 sn'yi önermişti (aynı doğruluk, daha hızlı tepki). 19 kişide "
+    "2 sn her ölçümde biraz daha iyi çıktı (%92,1'e karşı %91,2), 1 sn yalnız 0,4 sn daha hızlı. Değiştirmedik.",
+    "**Kişiler arası fark, modeller arası farktan büyük:** tek karede bir kişide %69, başka birinde %99. Pencere en çok "
+    "zor kişilere yardım ediyor (%69 → %83).",
+    "Ayrıntılı tablolar: proje raporu bölüm 10.10 ve `test/SONUC_19_KISI.md`.",
+])
+NOTE("Hoca \"%99 çok yüksek, hile yok mu?\" derse: \"Kontrol ettik. Etiketleri karıştırınca başarı %27'ye, yani şans "
+     "düzeyine düşüyor; demek ki model gerçekten bakıştan öğreniyor. Pencereyi seçerken kendimizi kandırıp kandırmadığımızı "
+     "iç içe doğrulamayla ölçtük, şişme sıfır. %99,4 üç kolay test kişisinden; asıl rakamımız yeni bir kişide yaklaşık "
+     "%92.\"", "FFF4CE")
+
 H("8. Raspberry Pi 5 (4 GB) için neler yaptık?")
 B([
     "YOLO'yu ONNX'e çevirip OpenCV ile çalıştırdık: PyTorch'a gerek yok, 3 kat hızlı.",
@@ -654,6 +686,10 @@ for q, a in [
     ("Overfitting'i nasıl önlediniz?",
      "Kişi bazında bölme, ayrı test seti, PCA ile boyut azaltma, Random Forest'ta yaprak başına en az 2 örnek, SVM'de "
      "düzenleme, CNN'de transfer öğrenme + veri artırma + etiket yumuşatma."),
+    ("Sonuçlarınız gerçek mi? Veri sızıntısı olmadığından nasıl eminsiniz?",
+     "Ekip arkadaşımız bağımsız test yazdı. Etiketleri karıştırınca başarı %93'ten %27'ye (şans) düştü. İç içe "
+     "doğrulamada pencere seçiminin sonucu şişirmediği (~0 puan) görüldü. Canlıya benzer koşullarda dürüst rakam ~%92 "
+     "(bölüm 7.3)."),
     ("Sınıflar dengesiz mi, nasıl ele aldınız?",
      "Evet, 'kişi yok' daha az. Sınıf ağırlıkları kullandık ve makro F1'e baktık."),
     ("Neden doğruluk değil de makro F1?",
