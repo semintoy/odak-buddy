@@ -4,6 +4,8 @@ Bilgisayarlı Görü dersi projesi. Bir kamera masada çalışan kişiyi izler v
 
 Hedef cihaz: **Raspberry Pi 5 (4 GB) + USB kamera + küçük ekran**. Veri şimdilik laptop kamerasıyla toplanıyor.
 
+> **Hazır teslim paketi (rapor + veri seti + çalışan program):** sağdaki **Releases** bölümünden `Odak_Buddy_Teslim.zip` dosyasını indir, aç ve `BENI_OKU.txt` dosyasını oku.
+
 | No / tuş | Etiket | Ne zaman? | Ekrandaki yüz |
 |---|---|---|---|
 | **1** | `ODAKLI` | Ekrana ya da klavyeye bakıyor | 😊 gülen (yeşil) |
